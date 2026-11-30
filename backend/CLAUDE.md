@@ -74,13 +74,15 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   (`data-reference-geojson` in `readonly_map.js`).
 - `apps/sync/simulation/` (T071, D-109) builds the season for `simulate_season` (`plan.py` makes push-format mutations, `send.py` sends them through
   the HTTP API or `sync.services.push`, `walk.py` walks the transects, `ecology.py`, `photo.py`, `gpx.py`); `simulator/simweather` (stdlib only, mounted at
-  `/simulator`) is the shared weather, also for T079. Ids are uuid5 of project, seed and key, so a rerun is a no-op.
+  `/simulator`) is the shared weather, also used by the sensor simulator `simulator/sensorsim` (T079, D-120; its own image, ruff with `--config backend/pyproject.toml`). Ids are uuid5 of project, seed and key, so a rerun is a no-op.
 - `apps/environment/` holds `EnvironmentalSnapshot` (server-only, T063) and `refresh_manual_snapshots`, which
   `save_visit` calls for a finished visit (D-076). It also holds `SensorStationLink` (T078, D-119): a simulated station,
   pulled by the phone read-only (`signals.py` re-saves it when its transect links change). `frost.py` is the FROST client
   (it sets ids on the instance and never saves). The admin actions "Register in FROST" (`services.register_station`, the
   only writer of the FROST ids), "Check FROST status" and "Copy to another project" (`services.copy_station`; a saved
   station's project is read-only). `static/environment/station_project.js` fills the add page's habitat and transect lists.
+  `views.py` is `GET /api/v1/stations?project=` for the sensor simulator (T079): admins, JWT or personal token;
+  `services.project_weather_point` must keep computing what `simulate_season` computes.
 - `apps/exports/` (T064, D-077) builds the admin-only exports: `datasets.py` defines the datasets and columns, `writers.py` the
   CSV/GeoJSON/JSON streams, `service.py` is the single implementation (`export`, `bundle`) that the API views and T065's admin
   actions call. A new exportable table is a `Dataset` there, with `help_text` on its model fields. `geopackage.py` (T066, D-103) runs
@@ -107,7 +109,7 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   (`project_closed`, 409) for a change the phone made after the close: `sync.services._apply` calls it for every update, delete and resent create, the `build_new_*` functions for creates,
   `push_track_points` for track points, and the REST `update_*` services with `None`. `made_at` is the mutation's `client_created_at` (`sync.handlers.current_client_time`). Django admin saves do not call it.
 - `apps/accounts/` has `OgcVerifyView` (`/api/v1/auth/verify`, T069, D-080): nginx `auth_request` calls it for `/ogc`, and
-  `authentication.py` adds Basic auth with its own failed-login counter. Personal tokens (`rest_framework.authtoken`) are accepted there only.
+  `authentication.py` adds Basic auth with its own failed-login counter. Personal tokens (`rest_framework.authtoken`) are accepted there and by `GET /api/v1/stations` (T079) only.
 - Business rules go in `apps/<name>/services.py`. Views, serializers, admin and sync push all
   call these service functions; they do not hold rules themselves. Visibility goes through
   `projects.services.projects_for(user)`.

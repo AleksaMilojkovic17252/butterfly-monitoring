@@ -18,7 +18,8 @@ Three ways to send credentials, all in the `Authorization` header:
 | `Bearer <jwt>` | The 15-minute access token from `POST /api/v1/auth/login`. Fine for a quick `curl`, useless in QGIS. |
 | `Basic <base64 of email:password>` | Fallback for tools without a custom header. The password travels with every request. |
 
-A personal token opens **only** `/ogc` and `/sta`. It is not accepted by the sync or REST API.
+A personal token opens **only** `/ogc`, `/sta` and `GET /api/v1/stations` (the sensor simulator, T079,
+[sensor-simulator.md](sensor-simulator.md)). It is not accepted by the sync or any other REST path.
 
 ## Create and revoke a token
 

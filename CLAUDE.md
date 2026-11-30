@@ -29,7 +29,7 @@ Key directories (T002 created the layout; app code arrives with T003 and T006):
 | `pygeoapi/config/` | pygeoapi configuration |
 | `infrastructure/` | `compose.yaml`, `compose.dev.yaml`, `nginx/`, `db-init/` |
 | `scripts/` | backup/restore (T010) |
-| `simulator/` | `simweather` (T071, shared with the T079 sensor simulator in Phase 2) |
+| `simulator/` | `simweather` (T071), shared with `sensorsim/`, the sensor data simulator (T079, its own image), and `plot_week.py` |
 | `docs/` | requirements, architecture, setup, evaluation notes |
 
 **Per-folder guides:** [backend/CLAUDE.md](backend/CLAUDE.md) (Django commands, models, migrations,
@@ -67,6 +67,12 @@ scripts/create-frost-db.fish
 
 # Simulated season (T071, D-109; docs/setup/simulation.md). Dev only; same project and seed again changes nothing.
 $DC exec -u $(id -u) -e HOME=/tmp django python manage.py simulate_season --project <uuid> --seed 42 [--direct] [--planted-effects]
+
+# Sensor values in FROST (T079, D-120; docs/setup/sensor-simulator.md). Needs SIMULATOR_API_TOKEN and SIMULATOR_PROJECT
+# in .env and registered stations. Rerun skips the times already there. OGC_AUTH as for ogc-smoke.sh below.
+$DC run --rm --build sensor-sim simulate --from 2026-05-01 --to 2026-08-31   # backfill
+$DC --profile live up -d --build sensor-sim        # live: a value per Datastream every 10 min; `stop sensor-sim` ends it
+OGC_AUTH='Token <key>' evaluation/.venv/bin/python simulator/plot_week.py --project <uuid>   # evaluation/simulator/*.png
 
 # OGC collections, filters and paging (T068). OGC_AUTH is an admin credential (T069; docs/setup/ogc-access.md)
 OGC_AUTH='Token <key>' scripts/ogc-smoke.sh [base-url]

@@ -33,6 +33,7 @@ Phone (Flutter, Android) ──HTTPS──► Tailscale (tailscale serve, https:
 django ──► PostgreSQL 17 + PostGIS 3.5 (+ MobilityDB 1.3 in Phase 2)   [image: mobilitydb/mobilitydb]
 django ──► MinIO (S3 API) via django-storages; the phone never talks to MinIO directly
 QGIS / R / Python on the laptop ──► http://localhost:8080/ogc/  (admin token or Basic auth)
+sensor-sim (Phase 2, compose profile `live`) ──► django :8000 /api/v1/stations (admin token), FROST :8080 (inside the Compose network)
 ```
 
 - **Tailscale** is a free personal plan (6 users, unlimited devices; no traffic cap documented). It needs the Tailscale app on the phone and "HTTPS certificates" enabled once in the admin console. Command: `sudo tailscale serve --bg https / http://localhost:8080` (check the `--bg` flag in your installed version: VERIFY).
@@ -43,7 +44,7 @@ QGIS / R / Python on the laptop ──► http://localhost:8080/ogc/  (admin tok
 
 | Component | Target | Note |
 |---|---|---|
-| Python | 3.12 | |
+| Python | 3.12 | also the sensor simulator's image, `python:3.12-slim-bookworm` (T079) |
 | Django | 5.2 LTS | LTS until April 2028; safer than 6.x for a thesis |
 | djangorestframework | 3.16.x | VERIFY Django 5.2 support |
 | djangorestframework-simplejwt | 5.5.x | uses the `token_blacklist` app for logout |
@@ -52,7 +53,8 @@ QGIS / R / Python on the laptop ──► http://localhost:8080/ogc/  (admin tok
 | django-import-export | 4.4.1 | CSV import/export of catalogues (T023); approved for T023 |
 | django-storages[s3] + boto3 | 1.14.x | |
 | psycopg | 3.2.x | |
-| requests | 2.34.x | GBIF calls of the seed commands (T024); approved for T024 |
+| requests | 2.34.x | GBIF calls of the seed commands (T024); approved for T024. The sensor simulator pins the same version (T079) |
+| numpy (P2) | 2.5.5 (exact) | the sensor simulator's series (`simulator/`, T079, D-120); approved for T079. Its random streams are not promised across versions, so an upgrade changes the values |
 | Pillow | 12.3.0 | thumbnails of uploaded photos (T049); approved for T049 |
 | pygeoapi | 0.24.x | 0.24.0 released mid-2026 |
 | OGC CITE suite (test profile only) | `ogccite/ets-ogcapi-features10:1.8-teamengine-5.7` | OGC API – Features 1.0 conformance run (T070, D-113); newest stable tag, 1.9 is a release candidate |

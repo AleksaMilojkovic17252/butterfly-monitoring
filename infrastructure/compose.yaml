@@ -84,7 +84,8 @@ services:
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set in .env}
       DJANGO_DEBUG: ${DJANGO_DEBUG:-false}
-      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      # `django` is the name the sensor simulator calls it by inside the Compose network (T079).
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1},django
       CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
       DB_HOST: ${DB_HOST:-db}
       DB_PORT: ${DB_PORT:-5432}
@@ -146,6 +147,28 @@ services:
       timeout: 5s
       retries: 10
       start_period: 60s
+    restart: unless-stopped
+
+  # Sensor data simulator (T079, D-120): 10-minute values of the registered stations, posted to FROST.
+  # Profile `live`, never started by a plain `up`; its default command posts the current values on a
+  # schedule. Backfill: `run --rm sensor-sim simulate --from <day> --to <day>`.
+  sensor-sim:
+    build: ./simulator
+    profiles: [live]
+    command: ["live"]
+    environment:
+      DJANGO_URL: http://django:8000
+      FROST_URL: ${FROST_URL:-http://frost:8080/FROST-Server/v1.1}
+      # An admin's API token and the project. Empty is allowed here so the other services start
+      # without them; the simulator stops with a message.
+      SIMULATOR_API_TOKEN: ${SIMULATOR_API_TOKEN:-}
+      SIMULATOR_PROJECT: ${SIMULATOR_PROJECT:-}
+      SIMULATOR_SEED: ${SIMULATOR_SEED:-42}
+    depends_on:
+      django:
+        condition: service_healthy
+      frost:
+        condition: service_healthy
     restart: unless-stopped
 
   # OGC CITE (T070, D-113): profile `test`, never started by a plain `up`. A second pygeoapi (same image, config and

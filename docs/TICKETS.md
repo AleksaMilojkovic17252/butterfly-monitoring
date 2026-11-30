@@ -116,7 +116,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T076 | [#93](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/93) | Standards study: SensorThings API | P2 | must | — | 1 d | done |
 | T077 | [#94](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/94) | FROST-Server deployment | P2 | must | T002, T069, T076 | 1.5 d | done |
 | T078 | [#95](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/95) | Sensor station links and registration in FROST from Django admin | P2 | must | T021, T077 | 2 d | done |
-| T079 | [#96](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/96) | Sensor data simulator | P2 | must | T071, T078 | 2.5 d | todo |
+| T079 | [#96](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/96) | Sensor data simulator | P2 | must | T071, T078 | 2.5 d | done |
 | T080 | [#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) | Station map layer and OGC collections | P2 | should | T068, T078, T079 | 1.5 d | todo |
 | T081 | [#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) | Environmental snapshots from SensorThings | P2 | must | T063, T079 | 2 d | todo |
 | T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | todo |
@@ -1633,20 +1633,24 @@ Note (T078, 2026-11-25): built as D-119; where it differs from the text above, D
 Checked by hand on the developer's stack: register, re-register after a rename and a move (no duplicates), entities deleted in FROST, FROST stopped and unanswered, a pull as a member and a non-member, a refused push, and on the phone (schema 20) the three demo stations matching the server. Admin pages were driven through Django's test client and the add page's script in headless Chromium; the developer tried the pages in a browser. Left open: D-119 point 9.
 
 ### T079 · Sensor data simulator
-[#96](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/96) · E12 · P2 · must · labels: `backend`, `infra`, `must` · implements F69 · est. 2.5 d · **todo**
+[#96](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/96) · E12 · P2 · must · labels: `backend`, `infra`, `must` · implements F69 · est. 2.5 d · **done**
 
 Depends on: T071, T078
 
-- [ ] `simulator/` container (Python 3.12, `requests`, `numpy`), reading stations and datastream ids from Django (`GET /api/v1/stations?project=`, admin token).
-- [ ] **Models**, all deterministic from a seed and consistent with `simweather` daily weather (T071):
+- [x] `simulator/` container (Python 3.12, `requests`, `numpy`), reading stations and datastream ids from Django (`GET /api/v1/stations?project=`, admin token).
+- [x] **Models**, all deterministic from a seed and consistent with `simweather` daily weather (T071):
   - **temperature:** daily mean from `simweather`, plus a diurnal sine (peak about 15:00), plus a habitat offset (dry grassland +1.5 °C, forest edge −1.0 °C, etc.), plus AR(1) noise
   - **relative humidity:** inversely related to temperature, plus noise, clamped to 20–100 %
   - **wind speed:** Weibull (k = 2) with a scale from the daily wind, rising in the afternoon
   - **solar radiation:** clear-sky estimate from solar elevation (date, lat, lon) × a cloud factor from the daily cloud cover, 0 at night
-- [ ] **Backfill mode:** `simulate --from 2026-05-01 --to 2026-08-31` posts in batches using the FROST `CreateObservations` dataArray extension (VERIFY support in the deployed version). It is idempotent per (datastream, phenomenonTime): skip if present.
-- [ ] **Live mode:** posts the current 10-minute values on a schedule (compose profile `live`).
-- [ ] Every Datastream has `properties.simulated = true`, and the Sensor description says "simulated".
-- [ ] Plots of one week per station are saved in `evaluation/simulator/` as a sanity check.
+- [x] **Backfill mode:** `simulate --from 2026-05-01 --to 2026-08-31` posts in batches using the FROST `CreateObservations` dataArray extension (VERIFY support in the deployed version). It is idempotent per (datastream, phenomenonTime): skip if present.
+- [x] **Live mode:** posts the current 10-minute values on a schedule (compose profile `live`).
+- [x] Every Datastream has `properties.simulated = true`, and the Sensor description says "simulated".
+- [x] Plots of one week per station are saved in `evaluation/simulator/` as a sanity check.
+
+Note (T079, 2026-11-30): built as D-120; where it differs from the text above, D-120 wins (`resultTime` is sent, equal to `phenomenonTime`). The station list also leaves out stations with `is_simulated` off. VERIFY: FROST 2.8.2 **accepts** the `CreateObservations` dataArray extension (201 with a list of selfLinks; a refused row is a text starting `error ` inside that 201; duplicate times are stored, so the simulator skips them itself).
+
+Checked by hand on the developer's stack: the backfill of May to August on the three demo stations (12 Datastreams × 17,712 = 212,544 values; the text above assumes four stations), a rerun that posted 0 and skipped all of them, every stored value equal to what seed 42 generates, live ticks at 10:50 and 11:00 UTC with 12 values each, the endpoint (200 with an admin token, 401 without, 400 and 404 for a missing, malformed or unknown project) and the week plots. A 403 for a non-admin was not tried. How to run and demo: `docs/setup/sensor-simulator.md`. Known limits: D-120.
 
 ### T080 · Station map layer and OGC collections
 [#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) · E12 · P2 · should · labels: `ogc`, `mobile`, `should` · implements F49 · est. 1.5 d · **todo**

@@ -82,3 +82,8 @@ request and uploads photos through the three attachment endpoints. `--direct` ca
 
 `database/seeds/transects.gpx` has one `<trk>` per transect (named by its code), walked at 1 m/s
 without noise, with a timestamp every protocol interval. T072 replays it in the app.
+
+## Sensor values (T079)
+
+The sensor data simulator posts 10-minute station values to FROST from the same daily weather:
+[sensor-simulator.md](sensor-simulator.md).

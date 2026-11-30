@@ -10,6 +10,7 @@ urlpatterns = [
     path("api/v1/", include("apps.observations.urls")),
     path("api/v1/", include("apps.resources.urls")),
     path("api/v1/", include("apps.exports.urls")),
+    path("api/v1/", include("apps.environment.urls")),
     path("api/v1/", include("apps.sync.urls")),
     path("api/v1/", include("apps.core.urls")),
 ]

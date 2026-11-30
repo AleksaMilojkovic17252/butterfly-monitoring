@@ -18,6 +18,7 @@ from apps.environment.models import (
     SourceType,
 )
 from apps.projects.services import projects_for
+from apps.transects.models import Transect
 
 # Advisory lock key: one registration in FROST at a time (727274 and 727275 belong to sync).
 REGISTER_LOCK_KEY = 727276
@@ -126,6 +127,42 @@ def stations_for(user):
 def pull_stations(_user, project):
     """The project's stations, deleted rows included, so tombstones reach the phone."""
     return SensorStationLink.objects.filter(project=project).prefetch_related("transects")
+
+
+def project_weather_point(project):
+    """`(lat, lon)`, the mean centroid of the project's active live transects, or None.
+
+    Worked out as `simulate_season` does it (same order, same arithmetic), so the sensor
+    simulator gives `simweather` the same inputs and its values agree with the weather written
+    on the simulated visits (T079, D-120).
+    """
+    transects = Transect.objects.alive().filter(project=project, active=True).order_by("code")
+    centroids = [transect.geometry.centroid for transect in transects]
+    if not centroids:
+        return None
+    lats = [point.y for point in centroids]
+    lons = [point.x for point in centroids]
+    return sum(lats) / len(lats), sum(lons) / len(lons)
+
+
+def _is_registered(station):
+    thing_id, datastream_ids, foi_id = _frost_ids(station)
+    return bool(
+        thing_id and foi_id and all(datastream_ids.get(key) for key in frost.OBSERVED_PROPERTIES)
+    )
+
+
+def simulated_stations(project):
+    """The stations the sensor simulator writes values for (T079): live, active, simulated and
+    registered in FROST. A deleted station keeps its FROST entities, so it is left out (D-119).
+    """
+    stations = (
+        SensorStationLink.objects.alive()
+        .filter(project=project, active=True, is_simulated=True)
+        .select_related("habitat_type")
+        .order_by("code")
+    )
+    return [station for station in stations if _is_registered(station)]
 
 
 def station_link_errors(project, habitat_feature, transects):
