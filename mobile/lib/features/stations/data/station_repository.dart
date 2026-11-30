@@ -26,6 +26,13 @@ class StationRepository {
     return query.watch();
   }
 
+  /// The station [stationId], or null when it is not on this phone or deleted.
+  Stream<SensorStationLink?> watchStation(String stationId) {
+    final query = _db.select(_db.sensorStationLinks)
+      ..where((s) => s.id.equals(stationId) & s.deletedAt.isNull());
+    return query.watchSingleOrNull();
+  }
+
   /// The newest values of the station [stationId] from the server.
   ///
   /// Never throws: every failure becomes a [StationLatest.unavailable] with a
@@ -101,9 +108,18 @@ final projectStationsProvider = StreamProvider.autoDispose
           ref.watch(stationRepositoryProvider).watchProjectStations(projectId),
     );
 
+/// One station, live from the local database. `autoDispose`: the query stops
+/// when nothing follows the station any more.
+final stationProvider = StreamProvider.autoDispose
+    .family<SensorStationLink?, String>(
+      (ref, stationId) =>
+          ref.watch(stationRepositoryProvider).watchStation(stationId),
+    );
+
 /// The latest values of one station. `autoDispose`: they are asked again each
-/// time a station is opened. Nothing refreshes them by itself (that is T115);
-/// the refresh button invalidates the provider.
+/// time a station is opened. The refresh button invalidates the provider, and
+/// so does `LiveStationController` when its MQTT connection opens or is lost
+/// (T115); live values are laid over this answer.
 final stationLatestProvider = FutureProvider.autoDispose
     .family<StationLatest, String>(
       (ref, stationId) =>

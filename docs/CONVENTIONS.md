@@ -77,6 +77,9 @@ sensor-sim (Phase 2, compose profile `live`) ──► django :8000 /api/v1/stat
 | flutter_compass | 0.8.1 (exact) | the phone's heading for the flight direction dial's "you face" line (T046, D-082); approved for T046. Reads the magnetometer, needs no permission; the heading is only meaningful with the phone held flat |
 | timezone | 0.11.2 (exact) | IANA zone database for rule W07 (T104); approved for T104. Full database, about 440 KB |
 | fl_chart | ^1.3.0 | weekly phenology bar chart (T062); approved for T062 |
+| mqtt_client (P2) | 10.14.0 (exact) | the phone's MQTT client over a WebSocket (T115, D-124); approved for T115. Brings `event_bus` as a transitive package |
+| flutter_local_notifications (P2) | 23.0.4 (exact) | the survey-condition notification during a visit (T115, D-124); approved for T115. Needs `compileSdk` 37 and core library desugaring (next row) |
+| desugar_jdk_libs (P2) | 2.1.4 (exact) | `coreLibraryDesugaring` in `app/build.gradle.kts`, required by flutter_local_notifications; approved for T115. The version the plugin builds with |
 
 ## A.5 Database conventions (apply to every table ticket)
 

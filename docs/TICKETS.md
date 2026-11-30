@@ -28,7 +28,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 - **5 · Photos, environment, export, OGC:** T049, T105, T106, T050, T063, T064, T067, T068, T069, T059
 - **5b · Should/Could fill (moved before stage 6 on 2026-10-30: Must work is ahead of schedule):** T046, T107, T048, T109, T051, T052, T053, T054, T058, T057, T056, T104, T100, T047, T110, T108, T061, T101, T102, T062, T065, T023, T060, T066, T099, T103, T111, T112, T113
 - **6 · Simulation and evaluation:** T071, T072, T070, T073, T074
-- **Deferred (not in the build order until the developer picks them up):** T075 (needs a biologist and an outdoor walk) and T114 (can wait; Phase 1 is treated as finished); D-116
+- **Deferred (not in the build order until the developer picks them up):** T075 (needs a biologist and an outdoor walk) and T114 (can wait; Phase 1 is treated as finished), D-116; T116 (full reorganisation of the active visit screen)
 - **7 · SensorThings (Phase 2):** T076, T077, T078, T079, T081, T080, T115
 - **8 · EDR (Phase 2):** T082, T083, T084, T085
 - **9 · Moving Features + MobilityDB (Phase 2):** T086, T087, T089, T088, T090, T092, T091, T093, T094
@@ -152,7 +152,8 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T112 | [#129](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/129) | Project members see each other's plants, habitat features and observations | P1 | could | T051, T052, T053, T054, T059, T062 | 6 d | done |
 | T113 | [#130](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/130) | Admin adds a butterfly observation to a visit, with photos | P1 | could | T043, T110, T111 | 3 d | done |
 | T114 | [#131](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/131) | Spatial index benchmark with a larger plant and habitat table | P1 | could | T071, T102 | 1 d | deferred |
-| T115 | [#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) | Live station values and survey-condition alerts on the phone over MQTT | P2 | must | T077, T078, T079, T080 | 3 d | in progress |
+| T115 | [#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) | Live station values and survey-condition alerts on the phone over MQTT | P2 | must | T077, T078, T079, T080 | 3 d | done |
+| T116 | [#133](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/133) | Reorganise the active visit screen so the map is its main part | P2 | should | T115 | — | deferred |
 
 ## Acceptance criteria
 
@@ -2350,10 +2351,14 @@ Why: T102 (D-111) found no benefit from a `geography` expression index or a `&&`
 Out of scope: more transects or visits (T102 covered those); general claims (one laptop, synthetic data); tests (D-021).
 
 ### T115 · Live station values and survey-condition alerts on the phone over MQTT
-[#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) · E12 · added 2026-11-25 during T076 · P2 · must · labels: `mobile`, `backend`, `infra`, `ogc`, `must` · implements F51 (reinstated) · est. 3 d · **in progress**
+[#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) · E12 · added 2026-11-25 during T076 · P2 · must · labels: `mobile`, `backend`, `infra`, `ogc`, `must` · implements F51 (reinstated) · est. 3 d · **done**
 
 Depends on: T077, T078, T079, T080
 Notes: the last E12 ticket. F51 (MQTT) was removed in v4 (CONVENTIONS A.1); the developer reinstated it on 2026-11-25 during T076. During T076 the developer also chose to keep MQTT **on** from T077 (ports inside the Compose network only, see docs/standards/sensorthings.md §7); this ticket exposes it to the phone. The issue (#132) is created on GitHub by the developer.
+
+Notes (2026-11-30, D-123, D-124): built in two halves (server, then phone). No criterion asks for automated tests only, so none is skipped. Two changes from the text: an alert needs two evaluations in a row **from the same property** (temperature or wind), the developer's choice, so one gust raises nothing; and the demo posts **two** Observations (after a baseline), not one, because of that rule. A paused visit does not stay connected in the background. Checked on the phone over USB on 2026-11-30 (D-124). The station strip and alert banner add to an already crowded active visit screen; its reorganisation is T116.
+
+Deferred: with the developer's agreement (2026-11-30). (1) The criterion "Latency, for the thesis": the developer does not wish to measure it; the method is written down in `evaluation/results/mqtt-latency.md`, which holds no numbers. (2) The check over Tailscale (`wss`) of the "nginx `/mqtt`" and "Shown by hand" criteria; the phone was checked over USB only.
 
 Why: A Pollard walk is only valid in suitable weather (protocol thresholds, rule W06). T081 attaches station values to a visit *after* it is completed, so it can't help the researcher decide *when* to walk. With the SensorThings MQTT extension, FROST publishes every new Observation, and the phone can subscribe, show the nearby station's values live and say when conditions become suitable or unsuitable. The station data already lives on the server (FROST), so the phone only listens. It sends nothing back, and T081 stays the source of the stored snapshots.
 
@@ -2371,3 +2376,21 @@ Why: A Pollard walk is only valid in suitable weather (protocol thresholds, rule
 Limitations: nginx sees only the WebSocket handshake, not the MQTT topics, so any logged-in member could subscribe to any station's topics, including another project's (the data is simulated and read-only; per-project rules would need FROST 2.8's fine-grained MQTT auth with `modelLoader` security files). A token that expires while the connection is open is not re-checked until the next reconnect. Nothing reaches the phone when the app is closed.
 
 Out of scope: push notifications with the app closed (FCM); the phone publishing anything; a separate MQTT broker; per-project topic rules (fine-grained MQTT auth); MQTT for entities other than Observations; using live values to fill the visit's weather (T081 stores station values on the server); iOS; tests (D-021).
+
+### T116 · Reorganise the active visit screen so the map is its main part
+[#133](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/133) · E04 · added 2026-11-30 during the T115 phone check · P2 · should · labels: `mobile`, `should` · est. — · **deferred**
+
+Depends on: T115
+Notes: a reminder from the developer: the screen should be **fully** reorganised, not only the station values. Left as it is for T115. The issue (#133) is not on GitHub yet; the developer creates it.
+
+Why: The map should be the main part of the screen, but it keeps losing space, and the buttons at the bottom have grown too big. Seen on a Galaxy S24 during T115 (no banner showing): the map had about 40 % of the height; the app bar, the Time/Distance header and the station strip about 25 %; the bottom buttons about 25 %. Every banner takes more from the map: with the station's alert banner showing and the strip wrapped to three lines, the map was under 30 %.
+
+Today, top to bottom (`mobile/lib/features/visits/ui/widgets/active_visit_view.dart`): app bar (battery saver, keep screen on) · `VisitHeader` (time, distance, section, observations) · `PausedBanner` · the "route is not recorded here" row · `TrackingMessages` · `GpsGapBanner` · `StationConditionBanner` and `StationStrip` (T115) · the map · `VisitButtons` (Add butterfly, Add plant, Add habitat, Pause, Finish) or `ClosedVisitBar`.
+
+- [ ] A new layout for the whole screen is proposed (a sketch or mock-up) and approved by the developer before any code.
+- [ ] The map is the largest part of the screen, also while a banner shows.
+- [ ] The actions take clearly less height and are still easy to hit while walking.
+- [ ] Everything the screen shows and does today is still there or one tap away, including the station values labelled "Simulated station" and the survey-condition alert (T115).
+- [ ] Checked on the phone, also with a large system font.
+
+Out of scope: new features on the screen; other screens; tests (D-021).

@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/features/stations/data/station_repository.dart';
+import 'package:mobile/features/stations/domain/live_station_controller.dart';
 import 'package:mobile/features/stations/domain/station_latest.dart';
 import 'package:mobile/features/stations/domain/station_properties.dart';
-import 'package:mobile/features/visits/domain/local_time.dart';
 
 /// The latest values of a sensor station (T080), asked from the server each
 /// time this appears: a heading with a refresh button, then the values in a
-/// 2×2 grid with their time, or a box saying why there are none. Nothing
-/// refreshes by itself.
+/// 2×2 grid with their time, or a box saying why there are none.
 ///
-/// It needs only the station's id, so another screen can show it too (T115, the
-/// active visit screen).
+/// While the phone follows this station over MQTT (T115), newer live values
+/// replace the server's answer as they arrive, and a "Live" chip shows that the
+/// connection is open.
+///
+/// It needs only the station's id, so another screen can show it too.
 class StationLatestValues extends ConsumerWidget {
   const StationLatestValues({super.key, required this.stationId});
   final String stationId;
@@ -34,7 +36,12 @@ class StationLatestValues extends ConsumerWidget {
     // `request` is the state of asking; `latest` is the last answer. While the
     // refresh button's request runs, Riverpod keeps the previous answer.
     final request = ref.watch(stationLatestProvider(stationId));
-    final latest = request.value;
+    final live = ref.watch(liveStationControllerProvider);
+    final followed = live.stationId == stationId;
+    final latest = overlayLive(
+      request.value,
+      followed ? live.readings : const {},
+    );
     void refresh() => ref.invalidate(stationLatestProvider(stationId));
 
     final Widget body;
@@ -56,9 +63,18 @@ class StationLatestValues extends ConsumerWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
-                'Latest values',
-                style: Theme.of(context).textTheme.titleSmall,
+              // Wraps the chip onto a second line in a large font.
+              child: Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Latest values',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  if (followed && live.connection == LiveConnection.connected)
+                    _liveChip(context),
+                ],
               ),
             ),
             IconButton(
@@ -70,6 +86,36 @@ class StationLatestValues extends ConsumerWidget {
         ),
         body,
       ],
+    );
+  }
+
+  /// The small label shown while new values arrive by themselves.
+  Widget _liveChip(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        // Only as wide as its content.
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.circle,
+            size: 8,
+            color: theme.colorScheme.onPrimaryContainer,
+          ),
+          const SizedBox(width: 4),
+          Text(
+            'Live',
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: theme.colorScheme.onPrimaryContainer,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -194,7 +240,7 @@ class StationLatestValues extends ConsumerWidget {
             child: Text(
               newest == null
                   ? 'Nothing measured yet'
-                  : 'Measured ${_clock(newest)} · ${_ago(newest)}',
+                  : 'Measured ${formatStationTime(newest)} · ${_ago(newest)}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
@@ -210,10 +256,12 @@ class StationLatestValues extends ConsumerWidget {
     final theme = Theme.of(context);
     final info = stationProperties[reading.property]!;
     final value = reading.value;
-    final text = value == null
-        ? '–'
-        : '${value.toStringAsFixed(info.decimals)} ${reading.unit}';
-    final time = reading.time == null ? null : _clock(reading.time!);
+    final text = formatStationValue(
+      property: reading.property,
+      value: value,
+      unit: reading.unit,
+    );
+    final time = reading.time == null ? null : formatStationTime(reading.time!);
     return Semantics(
       // Read as one sentence, for example "Temperature 21.4 °C, at 14:30".
       container: true,
@@ -273,13 +321,6 @@ class StationLatestValues extends ConsumerWidget {
         ],
       ),
     );
-  }
-
-  /// "14:30" for a time today, with the date for any other day.
-  static String _clock(DateTime time) {
-    final local = time.toLocal();
-    final today = DateUtils.isSameDay(local, DateTime.now());
-    return today ? formatLocalTime(local) : formatLocalDateTime(local);
   }
 
   /// "8 min ago"; "just now" under a minute, which includes a time a little

@@ -5,9 +5,11 @@ import 'package:mobile/core/db/projects.dart';
 /// microclimate station of a project (T078). A read-only reference table written
 /// only by pull, so it has no `syncStatus` column (D-042).
 ///
-/// The server's FROST ids are not here: the phone never calls FROST.
 /// `transectIds` is the server's many-to-many link flattened to a JSON array of
-/// transect ids.
+/// transect ids. `sensorthingsDatastreamIds` is a JSON object of FROST
+/// Datastream ids by property key (`air_temperature`, ...), `{}` while the
+/// station is not registered. The phone builds its MQTT topics from them
+/// (T115); the server's other FROST ids are not sent.
 class SensorStationLinks extends Table {
   TextColumn get id => text()();
   TextColumn get projectId => text().references(Projects, #id)();
@@ -19,6 +21,8 @@ class SensorStationLinks extends Table {
   TextColumn get transectIds => text().withDefault(const Constant('[]'))();
   BoolColumn get isSimulated => boolean().withDefault(const Constant(true))();
   BoolColumn get active => boolean()();
+  TextColumn get sensorthingsDatastreamIds =>
+      text().withDefault(const Constant('{}'))();
 
   @override
   Set<Column> get primaryKey => {id};

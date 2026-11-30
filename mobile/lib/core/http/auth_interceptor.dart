@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:mobile/features/auth/data/auth_repository.dart';
 import 'package:mobile/features/auth/data/token_storage.dart';
@@ -18,7 +16,6 @@ class AuthInterceptor extends Interceptor {
   final void Function() onSessionExpired;
 
   static const _retriedKey = 'auth_retried';
-  Future<String>? _refreshing;
 
   @override
   Future<void> onRequest(
@@ -49,9 +46,8 @@ class AuthInterceptor extends Interceptor {
       if (current != null && 'Bearer $current' != sentAuth) {
         token = current;
       } else {
-        token = await (_refreshing ??= refresh().whenComplete(
-          () => _refreshing = null,
-        ));
+        // `AuthRepository.refresh` lets several 401s share one refresh.
+        token = await refresh();
       }
       request.headers['Authorization'] = 'Bearer $token';
       request.extra[_retriedKey] = true;

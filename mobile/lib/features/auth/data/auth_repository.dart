@@ -73,10 +73,25 @@ class AuthRepository {
     }
   }
 
+  /// The refresh that is running now, or null.
+  Future<String>? _refreshing;
+
+  /// True while [logout] runs: no refresh may start then.
+  bool _loggingOut = false;
+
   /// Exchanges the refresh token for new tokens (the server rotates them).
   /// Returns the new access token. Throws [AuthException]; `network` is false
   /// when the server rejected the refresh token.
+  ///
+  /// Callers that ask while a refresh is running (dio after a 401, the MQTT
+  /// connection of T115) get that one's result, so the refresh token is never
+  /// used twice at once. During a [logout] there is no session to refresh.
   Future<String> refresh() async {
+    if (_loggingOut) throw const AuthException('No session');
+    return _refreshing ??= _refresh().whenComplete(() => _refreshing = null);
+  }
+
+  Future<String> _refresh() async {
     final refresh = await _storage.readRefresh();
     if (refresh == null) throw const AuthException('No session');
     try {
@@ -99,18 +114,30 @@ class AuthRepository {
   /// Revokes the refresh token on the server (best effort) and clears the
   /// stored session. Never touches the local database.
   Future<void> logout() async {
-    final refresh = await _storage.readRefresh();
-    if (refresh != null) {
+    _loggingOut = true;
+    try {
+      // A refresh still running would save its new tokens after they were
+      // cleared, so it is waited for, and its token is the one revoked.
       try {
-        await _dio.post<void>(
-          '/api/v1/auth/logout',
-          data: {'refresh': refresh},
-        );
-      } on DioException catch (_) {
-        // Offline logout is fine; the token expires on its own.
+        await _refreshing;
+      } catch (_) {
+        // Whoever asked for it handles the failure.
       }
+      final refresh = await _storage.readRefresh();
+      if (refresh != null) {
+        try {
+          await _dio.post<void>(
+            '/api/v1/auth/logout',
+            data: {'refresh': refresh},
+          );
+        } on DioException catch (_) {
+          // Offline logout is fine; the token expires on its own.
+        }
+      }
+      await _storage.clear();
+    } finally {
+      _loggingOut = false;
     }
-    await _storage.clear();
   }
 
   AuthException _toAuthException(DioException e) {

@@ -482,8 +482,9 @@ class PullApplier {
     );
   }
 
-  /// A sensor station (T078). The geometry is a GeoJSON Point (`[lon, lat]`),
-  /// and `transects`, a list of transect ids, is kept as JSON text.
+  /// A sensor station (T078). The geometry is a GeoJSON Point (`[lon, lat]`).
+  /// `transects`, a list of transect ids, and `sensorthings_datastream_ids`,
+  /// ids by property key (T115), are kept as JSON text.
   static SensorStationLinksCompanion _sensorStationLink(_Json json) {
     final coordinates = (json['geometry']['coordinates'] as List).cast<num>();
     return SensorStationLinksCompanion.insert(
@@ -499,6 +500,9 @@ class PullApplier {
       transectIds: Value(jsonEncode(json['transects'])),
       isSimulated: Value(json['is_simulated'] as bool),
       active: json['active'] as bool,
+      sensorthingsDatastreamIds: Value(
+        jsonEncode(json['sensorthings_datastream_ids'] ?? const {}),
+      ),
       serverVersion: Value(json['server_version'] as int?),
       deletedAt: const Value(null),
     );

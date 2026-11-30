@@ -1,8 +1,8 @@
-# Live station values over MQTT (T115): the server
+# Live station values over MQTT (T115)
 
 FROST publishes every new SensorThings Observation over MQTT. nginx serves FROST's MQTT **WebSocket** at
 `/mqtt` to project members, so the phone can follow a station's values while the researcher is deciding
-whether to walk. Design and checks: D-123.
+whether to walk. Design and checks: D-123 (server) and D-124 (phone). The server comes first below, then [the phone](#the-phone).
 
 ```
 sensor-sim ──POST (FROST user: create)──► FROST ──MQTT over WebSocket :9876──► nginx /mqtt ──► phone
@@ -158,8 +158,59 @@ A topic that is not allowed:
 $MQ mosquitto_sub -h frost -i demo-sub2 -E -d -t 'v1.1/Things'   # All subscription requests were denied.
 ```
 
+## The phone
+
+The app only listens. Code: `mobile/lib/features/stations/`.
+
+**Which station.** One at a time, and only an active, registered one:
+
+| Situation | Followed |
+|---|---|
+| A visit in progress on this phone | the visit's station, chosen as for the snapshots (D-121): of those linked to the transect, one in its main habitat, else the nearest; with none linked, the nearest within 5 km of the line |
+| No visit, a station's map popup open | that station |
+| Otherwise | none: nothing is connected |
+
+**Values.** The popup and a strip on the active visit screen show temperature, humidity, wind and solar radiation
+with their time, labelled "Simulated station". They start with `GET /api/v1/stations/{id}/latest` ("Latest values
+need a connection" without one), and each live value replaces an older one. The popup shows "Live" while
+connected. A message is used only when it names the followed station and the topic's property (the owner check
+above), and its time is no more than 30 minutes old and no more than 5 minutes ahead of the phone's clock.
+
+**Condition.** From the newest temperature and wind and the project protocol, in this order:
+
+| Test | Condition |
+|---|---|
+| wind above `max_wind_beaufort` | unsuitable |
+| temperature ≥ `sunny_temperature_c` | suitable |
+| temperature < `min_temperature_c` | unsuitable |
+| otherwise | check cloud cover: the station has no cloud value |
+
+Precipitation is not measured, so nothing is said about it. The station's wind in m/s becomes a Beaufort force with
+B = round((v / 0.836)^(2/3)), at most 12: the inverse of v = 0.836 · B^1.5 (Icelandic Meteorological Office), which
+the sensor simulator uses.
+
+**Alert.** The condition is evaluated after each temperature or wind message. It holds when two evaluations in a row
+**caused by the same property** agree. The first one that holds after connecting is the baseline, silently; each later
+change raises one alert. It shows as a banner on the active visit screen until it is closed. When the app is not in
+front during a visit, it is also a notification ("Survey conditions"), which opens the app. Closing the banner, or
+ending or pausing the visit, removes the notification. With live mode the baseline
+takes two posts (10 to 20 minutes after connecting), and a change alerts with the second post that shows it.
+
+**Connection.** Open only while the app is in front, or in the background during a visit that is not paused (the GPS
+foreground service keeps the app running). It counts as open once FROST granted all four topics. A failed or lost
+connection is tried again after 2, 4, 8 … 60 s, and at once when the app comes to the front. The access token is sent as a header and refreshed first when it expires within 2
+minutes. A ping every 30 s finds a dead network within about 40 s. A lost connection clears the live values, the
+condition and the banner.
+
+**In logcat** (debug builds): `Live station: connecting to …`, `connected to …`, `connection lost`, `off`,
+`left out …` (a value too old or ahead of the clock), and
+`MQTT_ARRIVAL <time> datastream=<id> phenomenonTime=<time>` for every message (the latency measurement,
+`evaluation/results/mqtt-latency.md`).
+
 ## Limitations
 
+- A change while the phone is disconnected raises no alert: the next connection starts with a new baseline.
+- The map popup shows live values but no alert.
 - nginx sees the WebSocket handshake, not the MQTT topics. **Any member can subscribe to any station's
   topics**, also another project's. The data is simulated and read-only. Per-project rules would need
   FROST's fine-grained MQTT auth with `modelLoader` security files.
@@ -181,3 +232,6 @@ $MQ mosquitto_sub -h frost -i demo-sub2 -E -d -t 'v1.1/Things'   # All subscript
 | `Connection Refused: identifier rejected` | Give the client an id (`-i`) |
 | `Connection Refused: bad user name or password` | `/mqtt` and 1883 need no login; remove it |
 | `All subscription requests were denied` | The topic is not `v1.1/Datastreams(<id>)/Observations` |
+| Phone: no "Live" chip and no new values | Sync once (the station row needs its Datastream ids); `adb logcat` shows `Live station: could not connect` with the reason |
+| Phone: `Live station: left out …` for every value | Set the phone's clock to automatic |
+| Phone: `Dropped MQTT messages on …` | The stored Datastream id is not this station's (a new `frost` database): run "Register in FROST", then sync |

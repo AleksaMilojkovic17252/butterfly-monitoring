@@ -8,6 +8,7 @@ import 'package:mobile/features/resources/domain/captured_geometry.dart';
 import 'package:mobile/features/map/ui/widgets/map_feature_dialog.dart';
 import 'package:mobile/features/map/ui/widgets/station_popup_dialog.dart';
 import 'package:mobile/features/observations/domain/behaviour_json.dart';
+import 'package:mobile/features/stations/domain/live_station_controller.dart';
 import 'package:mobile/features/transects/domain/geo_line.dart';
 import 'package:mobile/features/transects/domain/section_with_habitat.dart';
 import 'package:mobile/features/visits/domain/local_time.dart';
@@ -191,13 +192,18 @@ Future<void> showHabitatPopup(
 /// [habitatName] is null when the station has no habitat type on this phone,
 /// [transectCodes] are the transects it serves. No Open: a station has no
 /// screen of its own.
+///
+/// [live] is told while the popup is open, so the values update as they are
+/// measured (T115; not during a visit, which follows its own station).
 Future<void> showStationPopup(
   BuildContext context, {
+  required LiveStationController live,
   required SensorStationLink station,
   required String? habitatName,
   required List<String> transectCodes,
-}) {
-  return showDialog<void>(
+}) async {
+  live.openPopupStation(station.id);
+  await showDialog<void>(
     context: context,
     builder: (_) => StationPopupDialog(
       station: station,
@@ -205,4 +211,5 @@ Future<void> showStationPopup(
       transectCodes: transectCodes,
     ),
   );
+  live.closePopupStation();
 }

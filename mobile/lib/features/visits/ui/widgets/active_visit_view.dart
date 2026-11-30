@@ -22,6 +22,8 @@ import 'package:mobile/features/visits/domain/tracking_controller.dart';
 import 'package:mobile/features/visits/ui/widgets/closed_visit_bar.dart';
 import 'package:mobile/features/visits/ui/widgets/gps_gap_banner.dart';
 import 'package:mobile/features/visits/ui/widgets/paused_banner.dart';
+import 'package:mobile/features/visits/ui/widgets/station_condition_banner.dart';
+import 'package:mobile/features/visits/ui/widgets/station_strip.dart';
 import 'package:mobile/features/visits/ui/widgets/tracking_messages.dart';
 import 'package:mobile/features/visits/ui/widgets/visit_buttons.dart';
 import 'package:mobile/features/visits/ui/widgets/visit_header.dart';
@@ -368,6 +370,9 @@ class _ActiveVisitViewState extends ConsumerState<ActiveVisitView> {
           const TrackingMessages(),
           if (tracked)
             GpsGapBanner(gpsGapS: protocol?.gpsGapS ?? _defaultGpsGapS),
+          // Both show nothing for a visit without a sensor station (T115).
+          StationConditionBanner(visitId: visit.id),
+          StationStrip(visitId: visit.id),
           Expanded(
             // The buttons below keep clear of the system navigation bar.
             // Without this the map's attribution leaves room for it too, and

@@ -4,6 +4,7 @@ import 'package:mobile/core/router.dart';
 import 'package:mobile/core/sync/sync_triggers.dart';
 import 'package:mobile/core/theme/app_theme.dart';
 import 'package:mobile/features/proposals/domain/route_recorder.dart';
+import 'package:mobile/features/stations/domain/live_station_controller.dart';
 import 'package:mobile/features/visits/domain/tracking_controller.dart';
 
 class App extends ConsumerWidget {
@@ -16,6 +17,9 @@ class App extends ConsumerWidget {
     ref.watch(trackingControllerProvider);
     // Records the route proposal in progress (T108), also after a restart.
     ref.watch(routeRecorderProvider);
+    // Follows the visit's station over MQTT and raises its alerts (T115). The
+    // notifier only: new values must not rebuild the whole app.
+    ref.watch(liveStationControllerProvider.notifier);
     return MaterialApp.router(
       title: 'Butterfly Monitoring',
       theme: AppTheme.light,

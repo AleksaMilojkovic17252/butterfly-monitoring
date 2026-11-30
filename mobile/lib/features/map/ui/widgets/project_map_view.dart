@@ -27,6 +27,7 @@ import 'package:mobile/features/resources/domain/habitat_names.dart';
 import 'package:mobile/core/geo/polygon_math.dart';
 import 'package:mobile/features/resources/domain/plant_taxon_search.dart';
 import 'package:mobile/features/stations/data/station_repository.dart';
+import 'package:mobile/features/stations/domain/live_station_controller.dart';
 import 'package:mobile/features/transects/data/transect_repository.dart';
 import 'package:mobile/features/transects/domain/geo_line.dart';
 import 'package:mobile/features/transects/domain/section_with_habitat.dart';
@@ -539,6 +540,7 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
     final linked = (jsonDecode(station.transectIds) as List).toSet();
     showStationPopup(
       context,
+      live: ref.read(liveStationControllerProvider.notifier),
       station: station,
       habitatName: habitat == null ? null : habitatTypeTitle(habitat),
       transectCodes: [

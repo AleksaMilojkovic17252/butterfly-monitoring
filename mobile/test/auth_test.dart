@@ -37,6 +37,31 @@ class _FakeAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
+/// Answers `/auth/refresh` with the token `new`, after a moment, and counts.
+class _RefreshAdapter implements HttpClientAdapter {
+  int calls = 0;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<List<int>>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    calls++;
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    return ResponseBody.fromString(
+      '{"access":"new","refresh":"r2"}',
+      200,
+      headers: {
+        Headers.contentTypeHeader: ['application/json'],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
 void main() {
   group('login form validation', () {
     Future<void> pumpLogin(WidgetTester tester) async {
@@ -84,18 +109,19 @@ void main() {
     final dio = Dio(BaseOptions(baseUrl: 'http://x'))
       ..httpClientAdapter = adapter;
 
-    var refreshes = 0;
+    // The real repository: sharing one refresh is its job (T115).
+    final refreshAdapter = _RefreshAdapter();
+    final repository = AuthRepository(
+      Dio(BaseOptions(baseUrl: 'http://x'))..httpClientAdapter = refreshAdapter,
+      () => dio,
+      storage,
+    );
     var expired = false;
     dio.interceptors.add(
       AuthInterceptor(
         dio: dio,
         storage: storage,
-        refresh: () async {
-          refreshes++;
-          await Future<void>.delayed(const Duration(milliseconds: 20));
-          await storage.saveTokens(access: 'new');
-          return 'new';
-        },
+        refresh: repository.refresh,
         onSessionExpired: () => expired = true,
       ),
     );
@@ -107,7 +133,7 @@ void main() {
     ]);
 
     expect(responses.map((r) => r.statusCode), everyElement(200));
-    expect(refreshes, 1);
+    expect(refreshAdapter.calls, 1);
     expect(expired, isFalse);
   });
 

@@ -19912,6 +19912,18 @@ class $SensorStationLinksTable extends SensorStationLinks
       'CHECK ("active" IN (0, 1))',
     ),
   );
+  static const VerificationMeta _sensorthingsDatastreamIdsMeta =
+      const VerificationMeta('sensorthingsDatastreamIds');
+  @override
+  late final GeneratedColumn<String> sensorthingsDatastreamIds =
+      GeneratedColumn<String>(
+        'sensorthings_datastream_ids',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('{}'),
+      );
   static const VerificationMeta _serverVersionMeta = const VerificationMeta(
     'serverVersion',
   );
@@ -19946,6 +19958,7 @@ class $SensorStationLinksTable extends SensorStationLinks
     transectIds,
     isSimulated,
     active,
+    sensorthingsDatastreamIds,
     serverVersion,
     deletedAt,
   ];
@@ -20041,6 +20054,15 @@ class $SensorStationLinksTable extends SensorStationLinks
     } else if (isInserting) {
       context.missing(_activeMeta);
     }
+    if (data.containsKey('sensorthings_datastream_ids')) {
+      context.handle(
+        _sensorthingsDatastreamIdsMeta,
+        sensorthingsDatastreamIds.isAcceptableOrUnknown(
+          data['sensorthings_datastream_ids']!,
+          _sensorthingsDatastreamIdsMeta,
+        ),
+      );
+    }
     if (data.containsKey('server_version')) {
       context.handle(
         _serverVersionMeta,
@@ -20105,6 +20127,10 @@ class $SensorStationLinksTable extends SensorStationLinks
         DriftSqlType.bool,
         data['${effectivePrefix}active'],
       )!,
+      sensorthingsDatastreamIds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sensorthings_datastream_ids'],
+      )!,
       serverVersion: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}server_version'],
@@ -20134,6 +20160,7 @@ class SensorStationLink extends DataClass
   final String transectIds;
   final bool isSimulated;
   final bool active;
+  final String sensorthingsDatastreamIds;
   final int? serverVersion;
   final DateTime? deletedAt;
   const SensorStationLink({
@@ -20147,6 +20174,7 @@ class SensorStationLink extends DataClass
     required this.transectIds,
     required this.isSimulated,
     required this.active,
+    required this.sensorthingsDatastreamIds,
     this.serverVersion,
     this.deletedAt,
   });
@@ -20165,6 +20193,9 @@ class SensorStationLink extends DataClass
     map['transect_ids'] = Variable<String>(transectIds);
     map['is_simulated'] = Variable<bool>(isSimulated);
     map['active'] = Variable<bool>(active);
+    map['sensorthings_datastream_ids'] = Variable<String>(
+      sensorthingsDatastreamIds,
+    );
     if (!nullToAbsent || serverVersion != null) {
       map['server_version'] = Variable<int>(serverVersion);
     }
@@ -20188,6 +20219,7 @@ class SensorStationLink extends DataClass
       transectIds: Value(transectIds),
       isSimulated: Value(isSimulated),
       active: Value(active),
+      sensorthingsDatastreamIds: Value(sensorthingsDatastreamIds),
       serverVersion: serverVersion == null && nullToAbsent
           ? const Value.absent()
           : Value(serverVersion),
@@ -20213,6 +20245,9 @@ class SensorStationLink extends DataClass
       transectIds: serializer.fromJson<String>(json['transectIds']),
       isSimulated: serializer.fromJson<bool>(json['isSimulated']),
       active: serializer.fromJson<bool>(json['active']),
+      sensorthingsDatastreamIds: serializer.fromJson<String>(
+        json['sensorthingsDatastreamIds'],
+      ),
       serverVersion: serializer.fromJson<int?>(json['serverVersion']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
     );
@@ -20231,6 +20266,9 @@ class SensorStationLink extends DataClass
       'transectIds': serializer.toJson<String>(transectIds),
       'isSimulated': serializer.toJson<bool>(isSimulated),
       'active': serializer.toJson<bool>(active),
+      'sensorthingsDatastreamIds': serializer.toJson<String>(
+        sensorthingsDatastreamIds,
+      ),
       'serverVersion': serializer.toJson<int?>(serverVersion),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
     };
@@ -20247,6 +20285,7 @@ class SensorStationLink extends DataClass
     String? transectIds,
     bool? isSimulated,
     bool? active,
+    String? sensorthingsDatastreamIds,
     Value<int?> serverVersion = const Value.absent(),
     Value<DateTime?> deletedAt = const Value.absent(),
   }) => SensorStationLink(
@@ -20262,6 +20301,8 @@ class SensorStationLink extends DataClass
     transectIds: transectIds ?? this.transectIds,
     isSimulated: isSimulated ?? this.isSimulated,
     active: active ?? this.active,
+    sensorthingsDatastreamIds:
+        sensorthingsDatastreamIds ?? this.sensorthingsDatastreamIds,
     serverVersion: serverVersion.present
         ? serverVersion.value
         : this.serverVersion,
@@ -20285,6 +20326,9 @@ class SensorStationLink extends DataClass
           ? data.isSimulated.value
           : this.isSimulated,
       active: data.active.present ? data.active.value : this.active,
+      sensorthingsDatastreamIds: data.sensorthingsDatastreamIds.present
+          ? data.sensorthingsDatastreamIds.value
+          : this.sensorthingsDatastreamIds,
       serverVersion: data.serverVersion.present
           ? data.serverVersion.value
           : this.serverVersion,
@@ -20305,6 +20349,7 @@ class SensorStationLink extends DataClass
           ..write('transectIds: $transectIds, ')
           ..write('isSimulated: $isSimulated, ')
           ..write('active: $active, ')
+          ..write('sensorthingsDatastreamIds: $sensorthingsDatastreamIds, ')
           ..write('serverVersion: $serverVersion, ')
           ..write('deletedAt: $deletedAt')
           ..write(')'))
@@ -20323,6 +20368,7 @@ class SensorStationLink extends DataClass
     transectIds,
     isSimulated,
     active,
+    sensorthingsDatastreamIds,
     serverVersion,
     deletedAt,
   );
@@ -20340,6 +20386,7 @@ class SensorStationLink extends DataClass
           other.transectIds == this.transectIds &&
           other.isSimulated == this.isSimulated &&
           other.active == this.active &&
+          other.sensorthingsDatastreamIds == this.sensorthingsDatastreamIds &&
           other.serverVersion == this.serverVersion &&
           other.deletedAt == this.deletedAt);
 }
@@ -20355,6 +20402,7 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
   final Value<String> transectIds;
   final Value<bool> isSimulated;
   final Value<bool> active;
+  final Value<String> sensorthingsDatastreamIds;
   final Value<int?> serverVersion;
   final Value<DateTime?> deletedAt;
   final Value<int> rowid;
@@ -20369,6 +20417,7 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
     this.transectIds = const Value.absent(),
     this.isSimulated = const Value.absent(),
     this.active = const Value.absent(),
+    this.sensorthingsDatastreamIds = const Value.absent(),
     this.serverVersion = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -20384,6 +20433,7 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
     this.transectIds = const Value.absent(),
     this.isSimulated = const Value.absent(),
     required bool active,
+    this.sensorthingsDatastreamIds = const Value.absent(),
     this.serverVersion = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -20405,6 +20455,7 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
     Expression<String>? transectIds,
     Expression<bool>? isSimulated,
     Expression<bool>? active,
+    Expression<String>? sensorthingsDatastreamIds,
     Expression<int>? serverVersion,
     Expression<DateTime>? deletedAt,
     Expression<int>? rowid,
@@ -20420,6 +20471,8 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
       if (transectIds != null) 'transect_ids': transectIds,
       if (isSimulated != null) 'is_simulated': isSimulated,
       if (active != null) 'active': active,
+      if (sensorthingsDatastreamIds != null)
+        'sensorthings_datastream_ids': sensorthingsDatastreamIds,
       if (serverVersion != null) 'server_version': serverVersion,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (rowid != null) 'rowid': rowid,
@@ -20437,6 +20490,7 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
     Value<String>? transectIds,
     Value<bool>? isSimulated,
     Value<bool>? active,
+    Value<String>? sensorthingsDatastreamIds,
     Value<int?>? serverVersion,
     Value<DateTime?>? deletedAt,
     Value<int>? rowid,
@@ -20452,6 +20506,8 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
       transectIds: transectIds ?? this.transectIds,
       isSimulated: isSimulated ?? this.isSimulated,
       active: active ?? this.active,
+      sensorthingsDatastreamIds:
+          sensorthingsDatastreamIds ?? this.sensorthingsDatastreamIds,
       serverVersion: serverVersion ?? this.serverVersion,
       deletedAt: deletedAt ?? this.deletedAt,
       rowid: rowid ?? this.rowid,
@@ -20491,6 +20547,11 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
     if (active.present) {
       map['active'] = Variable<bool>(active.value);
     }
+    if (sensorthingsDatastreamIds.present) {
+      map['sensorthings_datastream_ids'] = Variable<String>(
+        sensorthingsDatastreamIds.value,
+      );
+    }
     if (serverVersion.present) {
       map['server_version'] = Variable<int>(serverVersion.value);
     }
@@ -20516,6 +20577,7 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
           ..write('transectIds: $transectIds, ')
           ..write('isSimulated: $isSimulated, ')
           ..write('active: $active, ')
+          ..write('sensorthingsDatastreamIds: $sensorthingsDatastreamIds, ')
           ..write('serverVersion: $serverVersion, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('rowid: $rowid')
@@ -33193,6 +33255,7 @@ typedef $$SensorStationLinksTableCreateCompanionBuilder =
       Value<String> transectIds,
       Value<bool> isSimulated,
       required bool active,
+      Value<String> sensorthingsDatastreamIds,
       Value<int?> serverVersion,
       Value<DateTime?> deletedAt,
       Value<int> rowid,
@@ -33209,6 +33272,7 @@ typedef $$SensorStationLinksTableUpdateCompanionBuilder =
       Value<String> transectIds,
       Value<bool> isSimulated,
       Value<bool> active,
+      Value<String> sensorthingsDatastreamIds,
       Value<int?> serverVersion,
       Value<DateTime?> deletedAt,
       Value<int> rowid,
@@ -33296,6 +33360,11 @@ class $$SensorStationLinksTableFilterComposer
 
   ColumnFilters<bool> get active => $composableBuilder(
     column: $table.active,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sensorthingsDatastreamIds => $composableBuilder(
+    column: $table.sensorthingsDatastreamIds,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -33387,6 +33456,11 @@ class $$SensorStationLinksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get sensorthingsDatastreamIds => $composableBuilder(
+    column: $table.sensorthingsDatastreamIds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get serverVersion => $composableBuilder(
     column: $table.serverVersion,
     builder: (column) => ColumnOrderings(column),
@@ -33463,6 +33537,11 @@ class $$SensorStationLinksTableAnnotationComposer
   GeneratedColumn<bool> get active =>
       $composableBuilder(column: $table.active, builder: (column) => column);
 
+  GeneratedColumn<String> get sensorthingsDatastreamIds => $composableBuilder(
+    column: $table.sensorthingsDatastreamIds,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get serverVersion => $composableBuilder(
     column: $table.serverVersion,
     builder: (column) => column,
@@ -33538,6 +33617,7 @@ class $$SensorStationLinksTableTableManager
                 Value<String> transectIds = const Value.absent(),
                 Value<bool> isSimulated = const Value.absent(),
                 Value<bool> active = const Value.absent(),
+                Value<String> sensorthingsDatastreamIds = const Value.absent(),
                 Value<int?> serverVersion = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -33552,6 +33632,7 @@ class $$SensorStationLinksTableTableManager
                 transectIds: transectIds,
                 isSimulated: isSimulated,
                 active: active,
+                sensorthingsDatastreamIds: sensorthingsDatastreamIds,
                 serverVersion: serverVersion,
                 deletedAt: deletedAt,
                 rowid: rowid,
@@ -33568,6 +33649,7 @@ class $$SensorStationLinksTableTableManager
                 Value<String> transectIds = const Value.absent(),
                 Value<bool> isSimulated = const Value.absent(),
                 required bool active,
+                Value<String> sensorthingsDatastreamIds = const Value.absent(),
                 Value<int?> serverVersion = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -33582,6 +33664,7 @@ class $$SensorStationLinksTableTableManager
                 transectIds: transectIds,
                 isSimulated: isSimulated,
                 active: active,
+                sensorthingsDatastreamIds: sensorthingsDatastreamIds,
                 serverVersion: serverVersion,
                 deletedAt: deletedAt,
                 rowid: rowid,

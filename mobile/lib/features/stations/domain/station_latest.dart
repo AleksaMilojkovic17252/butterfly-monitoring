@@ -1,5 +1,8 @@
+import 'package:mobile/features/stations/domain/station_properties.dart';
+
 /// One property a sensor station measures, with its newest value (T080), as
-/// `GET /api/v1/stations/{id}/latest` sends it.
+/// `GET /api/v1/stations/{id}/latest` sends it or a live MQTT message brings it
+/// (T115).
 class StationReading {
   const StationReading({
     required this.property,
@@ -26,7 +29,8 @@ class StationReading {
 }
 
 /// The latest values of a station, or why there are none (T080). Made by
-/// `StationRepository.latest`; nothing of it is stored on the phone.
+/// `StationRepository.latest` and [overlayLive]; nothing of it is stored on the
+/// phone.
 class StationLatest {
   /// The values the server sent.
   const StationLatest.values(this.readings) : message = null, canRetry = false;
@@ -62,4 +66,30 @@ class StationLatest {
     }
     return newest;
   }
+}
+
+/// [latest], what `/latest` answered, with the newer of the [live] readings laid
+/// over it (T115). Without live readings it is [latest] as it is. With some, the
+/// result always holds values, one per known property, also when `/latest` has
+/// not answered yet or could not.
+StationLatest? overlayLive(
+  StationLatest? latest,
+  Map<String, StationReading> live,
+) {
+  if (live.isEmpty) return latest;
+  final readings = {
+    for (final reading in latest?.readings ?? const <StationReading>[])
+      reading.property: reading,
+  };
+  for (final reading in live.values) {
+    final time = readings[reading.property]?.time;
+    if (time == null || reading.time!.isAfter(time)) {
+      readings[reading.property] = reading;
+    }
+  }
+  return StationLatest.values([
+    for (final MapEntry(:key, :value) in stationProperties.entries)
+      readings[key] ??
+          StationReading(property: key, name: value.name, unit: value.unit),
+  ]);
 }

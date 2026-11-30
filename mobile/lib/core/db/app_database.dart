@@ -63,7 +63,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 20;
+  int get schemaVersion => 21;
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'butterfly');
@@ -254,6 +254,19 @@ class AppDatabase extends _$AppDatabase {
         // pull skipped them and moved its cursor past them. Start every pull
         // from the beginning, as from15To16 did. Rows waiting in the queue are
         // not touched.
+        await m.database.customStatement(
+          "DELETE FROM sync_state WHERE key LIKE 'cursor:%'",
+        );
+      },
+      from20To21: (m, schema) async {
+        await m.addColumn(
+          schema.sensorStationLink,
+          schema.sensorStationLink.sensorthingsDatastreamIds,
+        );
+        // Stations already here were pulled without their Datastream ids, and
+        // an unchanged row is not sent again. Start every pull from the
+        // beginning, as from19To20 did. Rows waiting in the queue are not
+        // touched.
         await m.database.customStatement(
           "DELETE FROM sync_state WHERE key LIKE 'cursor:%'",
         );
