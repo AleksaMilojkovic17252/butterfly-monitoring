@@ -117,7 +117,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T077 | [#94](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/94) | FROST-Server deployment | P2 | must | T002, T069, T076 | 1.5 d | done |
 | T078 | [#95](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/95) | Sensor station links and registration in FROST from Django admin | P2 | must | T021, T077 | 2 d | done |
 | T079 | [#96](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/96) | Sensor data simulator | P2 | must | T071, T078 | 2.5 d | done |
-| T080 | [#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) | Station map layer and OGC collections | P2 | should | T068, T078, T079 | 1.5 d | todo |
+| T080 | [#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) | Station map layer and OGC collections | P2 | should | T068, T078, T079 | 1.5 d | done |
 | T081 | [#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) | Environmental snapshots from SensorThings | P2 | must | T063, T079 | 2 d | done |
 | T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | todo |
 | T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | todo |
@@ -1653,14 +1653,18 @@ Note (T079, 2026-11-30): built as D-120; where it differs from the text above, D
 Checked by hand on the developer's stack: the backfill of May to August on the three demo stations (12 Datastreams × 17,712 = 212,544 values; the text above assumes four stations), a rerun that posted 0 and skipped all of them, every stored value equal to what seed 42 generates, live ticks at 10:50 and 11:00 UTC with 12 values each, the endpoint (200 with an admin token, 401 without, 400 and 404 for a missing, malformed or unknown project) and the week plots. A 403 for a non-admin was not tried. How to run and demo: `docs/setup/sensor-simulator.md`. Known limits: D-120.
 
 ### T080 · Station map layer and OGC collections
-[#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) · E12 · P2 · should · labels: `ogc`, `mobile`, `should` · implements F49 · est. 1.5 d · **todo**
+[#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) · E12 · P2 · should · labels: `ogc`, `mobile`, `should` · implements F49 · est. 1.5 d · **done**
 
 Depends on: T068, T078, T079
 
-- [ ] View `geo.sensor_stations` (id, project, code, name, habitat type, simulated, geometry) and pygeoapi collection **`sensor-stations`** (PostgreSQL provider), giving the outline §9.1 collection.
-- [ ] A second collection, **`sta-datastreams`**, uses pygeoapi's **SensorThings** Features provider directly on FROST (`data: http://frost:8080/FROST-Server/v1.1/`, `entity: Datastreams`, `expand: Thing/Locations,Observations($orderby=phenomenonTime desc;$top=1)`). This shows pygeoapi as an STA bridge.
-- [ ] App map layer "Sensor stations" (from pulled `sensor_station_links`). The popup shows the latest values online via `GET /api/v1/stations/{id}/latest`, where Django queries FROST. When offline it shows "Latest values need a connection".
-- [ ] Both collections open in QGIS.
+- [x] View `geo.sensor_stations` (id, project, code, name, habitat type, simulated, geometry) and pygeoapi collection **`sensor-stations`** (PostgreSQL provider), giving the outline §9.1 collection.
+- [x] A second collection, **`sta-datastreams`**, uses pygeoapi's **SensorThings** Features provider directly on FROST (`data: http://frost:8080/FROST-Server/v1.1/`, `entity: Datastreams`, `expand: Thing/Locations,Observations($orderby=phenomenonTime desc;$top=1)`). This shows pygeoapi as an STA bridge.
+- [x] App map layer "Sensor stations" (from pulled `sensor_station_links`). The popup shows the latest values online via `GET /api/v1/stations/{id}/latest`, where Django queries FROST. When offline it shows "Latest values need a connection".
+- [x] Both collections open in QGIS.
+
+Note (T080, 2026-11-30): built as D-122. VERIFY: FROST 2.8.2 **accepts** the nested `$expand`; pygeoapi 0.24.0's SensorThings Features provider takes `time_field` from the config (only its EDR provider fixes `resultTime`); `depends_on: frost` (healthy) **is needed**, pygeoapi cannot start without FROST. No criterion asks only for tests or CI.
+
+Checked on the developer's stack: the endpoint's answers (values, 401, 404 for a non-member and a deleted station, not registered, a foreign Datastream, 502, 503 with FROST stopped and paused, no value after the request's time), `ogc-smoke.sh` with eight collections, both collections opened with GDAL, OGC CITE (1165 passed, 0 failed, 61 skipped) and a clean `flutter analyze`. From the developer's phone the server got 40 requests for latest values (39 answered 200, one 503). The developer loaded both collections in QGIS 4.2.3 and read their features with Identify (29 requests, all 200). The two later fixes to `/latest` (no future value, matching ObservedProperty) were checked in the Django shell, not over HTTP. Left open from the code review: on `sta-datastreams` a text property filter answers 500 and a CQL2 `filter=` is ignored (not among the documented limits), and `docs/setup/sensor-simulator.md` still says the phone shows no sensor values.
 
 ### T081 · Environmental snapshots from SensorThings
 [#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) · E12 · P2 · must · labels: `backend`, `ogc`, `must`, `p2-compat` · implements F50 · est. 2 d · **done**

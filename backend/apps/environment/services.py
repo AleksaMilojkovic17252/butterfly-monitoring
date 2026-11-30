@@ -166,6 +166,33 @@ def simulated_stations(project):
     return [station for station in stations if is_registered(station)]
 
 
+def latest_values(station, timeout):
+    """The station's newest value of each observed property, as `GET /stations/{id}/latest`
+    sends them (T080), or None when the station is not registered in FROST.
+
+    Always one row per property, in the order of `frost.OBSERVED_PROPERTIES`; `value` and
+    `phenomenon_time` are None when there is no observation. Raises `frost.FrostError`.
+    """
+    if not is_registered(station):
+        return None
+    latest = frost.fetch_latest(station, timeout)
+    if latest is None:
+        return None
+    rows = []
+    for key, prop in frost.OBSERVED_PROPERTIES.items():
+        time, value = latest[key] or (None, None)
+        rows.append(
+            {
+                "property": key,
+                "name": prop["name"],
+                "unit": prop["unit"]["symbol"],
+                "value": value,
+                "phenomenon_time": time,
+            }
+        )
+    return rows
+
+
 def station_link_errors(project, habitat_feature, transects):
     """What is wrong with a station's links, as `{field: message}`; empty when they are fine.
 

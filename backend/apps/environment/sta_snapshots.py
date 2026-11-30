@@ -8,7 +8,6 @@ makes HTTP calls, so nothing calls it inside a transaction that holds locks.
 
 import logging
 from bisect import bisect_left
-from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.conf import settings
@@ -105,16 +104,8 @@ def choose_station(visit):
 
 def _series(pages):
     """`[(time, value)]` of the numeric results in the response pages, oldest first."""
-    series = []
-    for page in pages:
-        for row in page["value"]:
-            result = row.get("result")
-            if isinstance(result, bool) or not isinstance(result, int | float):
-                continue
-            # An interval `start/end` counts at its start.
-            time = datetime.fromisoformat(row["phenomenonTime"].split("/")[0])
-            series.append((time, Decimal(str(result))))
-    return sorted(series)
+    points = (frost.parse_observation(row) for page in pages for row in page["value"])
+    return sorted(point for point in points if point is not None)
 
 
 def _mean(series):

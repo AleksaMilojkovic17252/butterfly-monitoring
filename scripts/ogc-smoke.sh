@@ -8,8 +8,9 @@
 # 'Bearer <jwt>' or 'Basic <base64>'. Without it every request would get a 401.
 #
 # Prints PASS or FAIL per check and exits 1 if any failed. Expects the demo seed data
-# (docs/setup/seed-data.md) and at least one observation. The next links come from server.url in the
-# pygeoapi config, so the paging walk only reaches the laptop's own address.
+# (docs/setup/seed-data.md), at least one observation and at least one sensor station registered in
+# FROST. The next links come from server.url in the pygeoapi config, so the paging walk only reaches
+# the laptop's own address.
 set -uo pipefail
 
 : "${OGC_AUTH:?set OGC_AUTH, for example OGC_AUTH='Token <key>'}"
@@ -23,6 +24,8 @@ obs=$base/collections/butterfly-observations/items
 plants=$base/collections/plant-resources/items
 habitats=$base/collections/habitat-features/items
 hexgrid=$base/collections/observation-hexgrid/items
+stations=$base/collections/sensor-stations/items
+datastreams=$base/collections/sta-datastreams/items
 failed=0
 
 pass() { echo "PASS  $1"; }
@@ -67,8 +70,8 @@ first_id=$(jq -r .id <<<"$first")
 day=$(jq -r '.properties.observed_at[:10]' <<<"$first")
 
 echo "== Collections"
-expect "the six collections, no skeleton" \
-  '[.collections[].id] | (contains(["transects", "transect-sections", "butterfly-observations", "plant-resources", "habitat-features", "observation-hexgrid"]) and index("skeleton-pings") == null)' \
+expect "the eight collections, no skeleton" \
+  '[.collections[].id] | (contains(["transects", "transect-sections", "butterfly-observations", "plant-resources", "habitat-features", "observation-hexgrid", "sensor-stations", "sta-datastreams"]) and index("skeleton-pings") == null)' \
   "$base/collections"
 expect "observations have spatial and temporal extents" \
   '.extent.spatial.bbox[0] != null and .extent.temporal.interval[0][0] != null' \
@@ -85,6 +88,8 @@ expect "OpenAPI lists the plant records" \
   '.paths | keys | any(contains("plant-resources"))' "$base/openapi"
 expect "OpenAPI lists the habitat features" \
   '.paths | keys | any(contains("habitat-features"))' "$base/openapi"
+expect "OpenAPI lists the sensor stations and the datastreams" \
+  '.paths | keys | (any(contains("sensor-stations")) and any(contains("sta-datastreams")))' "$base/openapi"
 
 echo "== bbox"
 expect "bbox around Fruška Gora: some transects, not all" \
@@ -141,6 +146,20 @@ expect "every hexagon is a polygon of 100 m with at least one observation" \
 expect "a bbox around Fruška Gora returns hexagons" \
   '.numberMatched > 0' \
   "$hexgrid" --data-urlencode 'bbox=19.8,45.1,19.9,45.2'
+
+echo "== Sensor stations (T080)"
+expect "every station is a point with a code" \
+  '.numberMatched > 0 and (.features | all(.geometry.type == "Point" and .properties.code != null))' \
+  "$stations"
+expect "every datastream is a point with at most its newest Observation" \
+  '.numberReturned > 0 and (.features | all(.geometry.type == "Point" and (.properties.Observations | length) <= 1))' \
+  "$datastreams"
+expect "a bbox far from every station returns no datastreams" \
+  '.numberReturned == 0' \
+  "$datastreams" --data-urlencode 'bbox=-10,35,-9,36'
+expect "a window before any value returns no datastreams" \
+  '.numberReturned == 0' \
+  "$datastreams" --data-urlencode 'datetime=2000-01-01T00:00:00Z/2000-12-31T23:59:59Z'
 
 echo "== Property filter"
 expect "effective_family=Lycaenidae returns only that family" \

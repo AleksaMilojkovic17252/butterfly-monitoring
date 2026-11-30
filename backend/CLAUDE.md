@@ -89,7 +89,10 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   only writer of the FROST ids), "Check FROST status" and "Copy to another project" (`services.copy_station`; a saved
   station's project is read-only). `static/environment/station_project.js` fills the add page's habitat and transect lists.
   `views.py` is `GET /api/v1/stations?project=` for the sensor simulator (T079): admins, JWT or personal token;
-  `services.project_weather_point` must keep computing what `simulate_season` computes.
+  `services.project_weather_point` must keep computing what `simulate_season` computes. It also has
+  `GET /api/v1/stations/{id}/latest` (T080, D-122) for the phone: project members, JWT; `services.latest_values` reads
+  FROST at the time of the request. The view `geo.sensor_stations` (`environment/0005`) feeds the `sensor-stations`
+  collection.
 - `apps/exports/` (T064, D-077) builds the admin-only exports: `datasets.py` defines the datasets and columns, `writers.py` the
   CSV/GeoJSON/JSON streams, `service.py` is the single implementation (`export`, `bundle`) that the API views and T065's admin
   actions call. A new exportable table is a `Dataset` there, with `help_text` on its model fields. `geopackage.py` (T066, D-103) runs

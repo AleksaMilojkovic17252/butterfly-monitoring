@@ -73,3 +73,24 @@ class StationListSerializer(serializers.Serializer):
 
 class StationListQuerySerializer(serializers.Serializer):
     project = serializers.UUIDField()
+
+
+class StationValueSerializer(serializers.Serializer):
+    """One observed property's newest value (T080)."""
+
+    property = serializers.ChoiceField(choices=list(frost.OBSERVED_PROPERTIES))
+    name = serializers.CharField(help_text="Name of the property, in English")
+    unit = serializers.CharField(help_text="Unit symbol, e.g. °C")
+    value = serializers.FloatField(allow_null=True, help_text="Null when there is no observation")
+    phenomenon_time = serializers.DateTimeField(
+        allow_null=True,
+        help_text="Time the value refers to (UTC, ISO 8601); null when there is no observation",
+    )
+
+
+class StationLatestSerializer(serializers.Serializer):
+    station_id = serializers.UUIDField()
+    registered = serializers.BooleanField(help_text="Whether the station has its entities in FROST")
+    values = StationValueSerializer(
+        many=True, help_text="One row per observed property; empty when not registered"
+    )

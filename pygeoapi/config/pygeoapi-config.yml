@@ -168,3 +168,41 @@ resources:
         # The newest observation counted in the cell, so `datetime` means "newest record in the window" (T070, D-113).
         time_field: last_observed_at
         title_field: id
+
+  sensor-stations:
+    type: collection
+    title: Sensor stations
+    description: Simulated microclimate stations as points, with their habitat type and whether they are in use
+    keywords: [sensors, stations, microclimate, simulated]
+    extents:
+      spatial: *spatial_extent
+    providers:
+      - type: feature
+        name: PostgreSQL
+        data: *database
+        id_field: id
+        table: sensor_stations
+        geom_field: geometry
+        # As for transects: the row's creation time (T070, D-113; T080, D-122).
+        time_field: created_at
+        title_field: name
+
+  # The same stations through pygeoapi as a SensorThings bridge (T080, D-122): read live from FROST, so pygeoapi
+  # needs it at start. One feature per Datastream, at the station point (the Thing's Location).
+  sta-datastreams:
+    type: collection
+    title: Sensor datastreams (SensorThings)
+    description: SensorThings Datastreams of the stations, one per measured property, with the newest Observation of each (simulated values)
+    keywords: [sensors, sensorthings, datastreams, microclimate, simulated]
+    extents:
+      spatial: *spatial_extent
+    providers:
+      - type: feature
+        name: SensorThings
+        # FROST on the Compose network (D-118). Read-only: the collection is not `editable`.
+        data: http://frost:8080/FROST-Server/v1.1/
+        entity: Datastreams
+        expand: Thing/Locations,Observations($orderby=phenomenonTime desc;$top=1)
+        # `datetime` keeps the Datastreams with an Observation in the window; the Observation shown stays the newest one.
+        time_field: Observations/phenomenonTime
+        title_field: name

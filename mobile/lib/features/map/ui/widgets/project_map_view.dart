@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
@@ -14,6 +16,7 @@ import 'package:mobile/features/map/domain/map_layers.dart';
 import 'package:mobile/features/map/domain/map_taxa.dart';
 import 'package:mobile/features/map/ui/map_popups.dart';
 import 'package:mobile/features/map/ui/widgets/basemap_layers.dart';
+import 'package:mobile/features/map/ui/widgets/station_marker.dart';
 import 'package:mobile/features/observations/data/observation_repository.dart';
 import 'package:mobile/features/observations/data/photo_repository.dart';
 import 'package:mobile/features/observations/ui/free_observation_entry.dart';
@@ -23,6 +26,7 @@ import 'package:mobile/features/resources/data/plant_repository.dart';
 import 'package:mobile/features/resources/domain/habitat_names.dart';
 import 'package:mobile/core/geo/polygon_math.dart';
 import 'package:mobile/features/resources/domain/plant_taxon_search.dart';
+import 'package:mobile/features/stations/data/station_repository.dart';
 import 'package:mobile/features/transects/data/transect_repository.dart';
 import 'package:mobile/features/transects/domain/geo_line.dart';
 import 'package:mobile/features/transects/domain/section_with_habitat.dart';
@@ -34,7 +38,8 @@ import 'package:mobile/features/visits/domain/tracking_controller.dart';
 /// The map of the project map screen (T059): transects, sections, the
 /// observations as clusters, the user's plant records (T052: green markers for
 /// points, filled areas for patches), the user's habitat features (T054: brown
-/// markers, lines and areas), the route of the visit chosen in the filters and
+/// markers, lines and areas), the project's sensor stations (T080: teal
+/// squares with their code), the route of the visit chosen in the filters and
 /// the basemap (OpenStreetMap and the offline MBTiles file), each as a layer that can be switched off.
 /// On top: the user's own position as a blue dot, and a button that moves the
 /// map there.
@@ -79,6 +84,11 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
   Map<String, HabitatFeature> _habitatsById = const {};
   List<Polygon<Object>> _habitatPolygons = const [];
   List<Polyline<Object>> _habitatLines = const [];
+
+  // Memo of the sensor station markers, the same way (T080).
+  List<SensorStationLink>? _stationsSource;
+  List<Marker> _stationMarkers = const [];
+  Map<String, SensorStationLink> _stationsById = const {};
 
   // Memo of the markers. The cluster layer builds its whole cluster tree again
   // whenever it gets a different list instance, which is slow with thousands
@@ -284,6 +294,28 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
     _habitatLines = lines;
   }
 
+  /// The markers of the sensor stations. Built again only when [stations] is a
+  /// different list than last time.
+  void _updateStations(List<SensorStationLink> stations) {
+    if (identical(stations, _stationsSource)) return;
+    _stationsSource = stations;
+    _stationsById = {for (final station in stations) station.id: station};
+    _stationMarkers = [
+      for (final station in stations)
+        Marker(
+          point: LatLng(station.lat, station.lon),
+          width: StationMarker.width,
+          height: StationMarker.height,
+          alignment: StationMarker.alignment,
+          child: StationMarker(
+            code: station.code,
+            active: station.active,
+            onTap: () => _onStationTap(station.id),
+          ),
+        ),
+    ];
+  }
+
   /// Parses the transect and section lines again only when the lists changed.
   void _updateLines(List<Transect> transects, List<SectionWithHabitat> all) {
     if (identical(transects, _transectsSource) &&
@@ -333,8 +365,10 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
     ];
   }
 
-  /// The camera that shows every transect, section and observation. The lines
-  /// are the parsed ones from [_updateLines], so nothing is parsed twice.
+  /// The camera that shows every transect, section and record. The lines are
+  /// the parsed ones from [_updateLines], so nothing is parsed twice. Sensor
+  /// stations are left out: one far from the transects would zoom the whole map
+  /// out.
   CameraFit? _computeFit(
     List<ButterflyObservation> observations,
     List<PlantResourceObservation> plants,
@@ -487,6 +521,33 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
     );
   }
 
+  /// A tap on a sensor station: its popup, with the name of its habitat type
+  /// (read once) and the codes of the live transects it serves.
+  Future<void> _onStationTap(String id) async {
+    final station = _stationsById[id];
+    if (station == null) return;
+    final habitatTypes = await ref
+        .read(habitatRepositoryProvider)
+        .watchHabitatTypes()
+        .first;
+    if (!mounted) return;
+    final habitat = habitatTypes
+        .where((t) => t.id == station.habitatTypeId)
+        .firstOrNull;
+    // `transectIds` is a JSON list of ids. It can name deleted transects, which
+    // the map's transects do not include.
+    final linked = (jsonDecode(station.transectIds) as List).toSet();
+    showStationPopup(
+      context,
+      station: station,
+      habitatName: habitat == null ? null : habitatTypeTitle(habitat),
+      transectCodes: [
+        for (final transect in _transectsSource ?? const <Transect>[])
+          if (linked.contains(transect.id)) transect.code,
+      ],
+    );
+  }
+
   /// A tap on a plant marker or patch: its popup, with the primary photo and
   /// the plant's name (read once).
   Future<void> _onPlantTap(PlantResourceObservation record) async {
@@ -587,10 +648,17 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
     final taxa = ref.watch(projectTaxaProvider(projectId));
     _taxaById = {for (final t in taxa) t.id: t};
 
+    // The map does not wait for the stations: they appear when the query
+    // answers. `const` keeps the list the same instance until then.
+    final stations =
+        ref.watch(projectStationsProvider(projectId)).value ??
+        const <SensorStationLink>[];
+
     // The camera is fitted once, on the first data, to everything unfiltered.
     _updateLines(allTransects, allSections);
     _updatePlants(allPlants);
     _updateHabitats(allHabitats);
+    _updateStations(stations);
     final fit = _fit ??= _computeFit(allObservations, allPlants, allHabitats);
     if (fit == null) {
       return const Center(
@@ -832,6 +900,12 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
               ),
             ),
           ),
+        // Sensor stations are not clustered, a project has only a few. They are
+        // above the other records, but below the user's own observations, so
+        // none of those is ever hidden.
+        if (layers.contains(MapLayer.sensorStations) &&
+            _stationMarkers.isNotEmpty)
+          MarkerLayer(markers: _stationMarkers),
         if (layers.contains(MapLayer.observations))
           MarkerClusterLayerWidget(
             options: MarkerClusterLayerOptions(

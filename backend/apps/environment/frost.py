@@ -1,15 +1,17 @@
-"""FROST-Server (SensorThings API 1.1) calls for sensor stations (T078, D-117) and the values a
-visit takes from one (T081).
+"""FROST-Server (SensorThings API 1.1) calls for sensor stations (T078, D-117), the values a
+visit takes from one (T081) and a station's latest values (T080).
 
 One station is a Thing with its Location, four Datastreams and a FeatureOfInterest. The Sensor and
 the four ObservedProperties are shared by all stations. FROST gives internal clients internal links
 (D-118), so entity URLs are built from `settings.FROST_URL`. Registration reaches this through
-`apps.environment.services`, the snapshots through `apps.environment.sta_snapshots`.
+`apps.environment.services` (as do the latest values), the snapshots through
+`apps.environment.sta_snapshots`.
 """
 
 import json
 import re
-from datetime import UTC
+from datetime import UTC, datetime
+from decimal import Decimal
 
 import requests
 from django.conf import settings
@@ -147,6 +149,16 @@ def fetch_observations(datastream_id, start, end, timeout=TIMEOUT):
     return url, pages
 
 
+def parse_observation(row):
+    """`(time, value)` of an Observation whose result is a number, otherwise None. A
+    `phenomenonTime` that is an interval `start/end` counts at its start."""
+    result = row.get("result")
+    if isinstance(result, bool) or not isinstance(result, int | float):
+        return None
+    time = datetime.fromisoformat(row["phenomenonTime"].split("/")[0])
+    return time, Decimal(str(result))
+
+
 def _is_of(station, entity):
     """Whether a Thing or FeatureOfInterest was made for this station. A stored id alone proves
     nothing: ids start again when FROST's database is made anew."""
@@ -181,6 +193,51 @@ def check_datastream(station, key, timeout=TIMEOUT):
             f"Datastream {datastream_id} in FROST is not station {station.code}'s "
             f"{prop['name'].lower()}. Run “Register in FROST” for the station."
         )
+
+
+def fetch_latest(station, timeout=TIMEOUT):
+    """The newest Observation up to now of each of the station's Datastreams, read in one request
+    (T080). Later ones do not count: a simulator backfill up to today also posts the hours still
+    to come.
+
+    Returns `{observed property: (time, value) or None}` in the order of `OBSERVED_PROPERTIES`,
+    or None when the station's Thing is missing from FROST or is another station's. A property
+    gives None when its stored Datastream is missing, is another station's or measures something
+    else (as `check_datastream` requires), or has no number up to now. Raises `FrostError`.
+    """
+    observations = (
+        f"Observations($filter=phenomenonTime le {_utc(datetime.now(UTC))};"
+        "$orderby=phenomenonTime desc;$top=1;$select=result,phenomenonTime)"
+    )
+    thing = _get(
+        _entity("Things", station.sensorthings_thing_id),
+        params={
+            "$select": "id,properties",
+            "$expand": (
+                "Datastreams($select=id,properties;"
+                f"$expand=ObservedProperty($select=definition),{observations})"
+            ),
+        },
+        timeout=timeout,
+    )
+    if thing is None or not _is_of(station, thing):
+        return None
+    own = {
+        str(datastream["@iot.id"]): datastream
+        for datastream in thing["Datastreams"]
+        if _is_of(station, datastream)
+    }
+    latest = {}
+    for key, prop in OBSERVED_PROPERTIES.items():
+        datastream = own.get(str(station.sensorthings_datastream_ids[key]))
+        # The id alone could be another property's: humidity would look like a temperature.
+        measures_it = (
+            datastream is not None
+            and datastream["ObservedProperty"]["definition"] == prop["definition"]
+        )
+        rows = datastream["Observations"] if measures_it else []
+        latest[key] = parse_observation(rows[0]) if rows else None
+    return latest
 
 
 def _list(path, **params):

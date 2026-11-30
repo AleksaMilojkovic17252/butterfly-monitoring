@@ -56,6 +56,7 @@ The current views and the migration that creates each:
 | `geo.butterfly_observations` | `observations/0004_geo_views` |
 | `geo.plant_resources` | `resources/0002_geo_views` |
 | `geo.habitat_features` | `resources/0004_habitat_geo_view`, `0005_habitat_view_visit` (adds `survey_visit_id`) |
+| `geo.sensor_stations` | `environment/0005_geo_sensor_stations` |
 
 A view's migration lives in the
 app that owns its main table. Views hide soft-deleted rows and the rows of soft-deleted parents (D-078).

@@ -110,9 +110,20 @@ resp <- request("http://localhost:8080/ogc/collections/transects/items") |>
 features <- resp_body_json(resp)$features
 ```
 
+## Sensor stations (T080)
+
+The stations are two collections: `sensor-stations` (from the database: code, name, habitat type, whether
+simulated and active) and `sta-datastreams` (pygeoapi reading FROST: one feature per measured property of a
+station, at the station point, with its newest Observation).
+
 ## Known limits
 
-- `datetime=` means something different per collection. On `butterfly-observations`, `plant-resources` and `habitat-features` it filters on `observed_at`. On `transects` and `transect-sections` it filters on the row's creation time (`created_at`), and on `observation-hexgrid` on the newest observation in the cell (`last_observed_at`). Those three have no static temporal extent (D-113).
+- `sta-datastreams` is pygeoapi 0.24.0's SensorThings provider over FROST (D-122). Its `@iot.selfLink` and
+  navigation links point at `http://frost:8080`, which only containers reach (use `/sta/` from outside). A
+  list has no `numberMatched` (`resulttype=hits` gives the count), an unknown item id and a `datetime` that is
+  a date without a time both answer 500, and it fails while FROST is down, which also keeps pygeoapi from
+  starting. It lists every Datastream in FROST, also those of stations deleted in Django.
+- `datetime=` means something different per collection. On `butterfly-observations`, `plant-resources` and `habitat-features` it filters on `observed_at`. On `transects` and `transect-sections` it filters on the row's creation time (`created_at`), and on `observation-hexgrid` on the newest observation in the cell (`last_observed_at`), on `sensor-stations` on the row's creation time, and on `sta-datastreams` it keeps the Datastreams with a value in the window (the Observation shown is still the newest one). Those five have no static temporal extent (D-113, D-122).
 - Up to 60 s of delay after a revocation, a deactivation, a group change or a password change (above).
 - Basic auth sends the password with every request. Failed Basic logins are limited to 5 in 15 minutes per
   email, with a counter separate from the app login (the answer is 401 while locked; a token or JWT still works). The counter is per

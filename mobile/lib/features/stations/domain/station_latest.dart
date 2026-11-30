@@ -1,0 +1,65 @@
+/// One property a sensor station measures, with its newest value (T080), as
+/// `GET /api/v1/stations/{id}/latest` sends it.
+class StationReading {
+  const StationReading({
+    required this.property,
+    required this.name,
+    required this.unit,
+    this.value,
+    this.time,
+  });
+
+  /// The server's key of the property, for example `air_temperature`.
+  final String property;
+
+  /// The server's English name, for example "Air temperature".
+  final String name;
+
+  /// The unit symbol, for example "°C".
+  final String unit;
+
+  /// The newest value, or null when the station has none.
+  final double? value;
+
+  /// When [value] was measured (UTC), or null when there is no value.
+  final DateTime? time;
+}
+
+/// The latest values of a station, or why there are none (T080). Made by
+/// `StationRepository.latest`; nothing of it is stored on the phone.
+class StationLatest {
+  /// The values the server sent.
+  const StationLatest.values(this.readings) : message = null, canRetry = false;
+
+  /// No values: [message] says why, and [canRetry] whether asking again can
+  /// help.
+  const StationLatest.unavailable(String this.message, {this.canRetry = true})
+    : readings = const [];
+
+  /// The sentence shown without a connection (the ticket's wording).
+  static const offlineMessage = 'Latest values need a connection';
+
+  /// One per measured property; empty when unavailable.
+  final List<StationReading> readings;
+
+  /// Why there are no values, or null when [readings] holds them.
+  final String? message;
+
+  /// Whether a Try again button makes sense. Only used with [message].
+  final bool canRetry;
+
+  /// True when the values are missing because there is no connection.
+  bool get isOffline => message == offlineMessage;
+
+  /// The time of the newest reading (UTC), or null when no reading has one.
+  DateTime? get newestTime {
+    DateTime? newest;
+    for (final reading in readings) {
+      final time = reading.time;
+      if (time != null && (newest == null || time.isAfter(newest))) {
+        newest = time;
+      }
+    }
+    return newest;
+  }
+}

@@ -20,6 +20,10 @@ x-pygeoapi: &pygeoapi
   depends_on:
     db:
       condition: service_healthy
+    # The `sta-datastreams` collection reads FROST when pygeoapi starts, and the image refuses to start
+    # with a collection it cannot reach (T080, D-122).
+    frost:
+      condition: service_healthy
   healthcheck:
     test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/ogc/', timeout=3)"]
     interval: 10s
@@ -208,7 +212,8 @@ services:
         condition: service_healthy
       pygeoapi:
         condition: service_healthy
-      # Only the hostname must resolve at nginx start; Java is slow, so don't wait for its health.
+      # For `/sta/` only the hostname must resolve at nginx start. Since T080 nginx waits for FROST's health
+      # all the same, through pygeoapi.
       frost:
         condition: service_started
     healthcheck:

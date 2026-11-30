@@ -6,6 +6,7 @@ import 'package:mobile/core/validation/observation_values.dart';
 import 'package:mobile/core/validation/plant_values.dart';
 import 'package:mobile/features/resources/domain/captured_geometry.dart';
 import 'package:mobile/features/map/ui/widgets/map_feature_dialog.dart';
+import 'package:mobile/features/map/ui/widgets/station_popup_dialog.dart';
 import 'package:mobile/features/observations/domain/behaviour_json.dart';
 import 'package:mobile/features/transects/domain/geo_line.dart';
 import 'package:mobile/features/transects/domain/section_with_habitat.dart';
@@ -13,7 +14,8 @@ import 'package:mobile/features/visits/domain/local_time.dart';
 import 'package:mobile/features/visits/domain/visit_status.dart';
 
 /// The popups of the project map (T059), one function per kind of feature.
-/// Each shows a [MapFeatureDialog]. Open closes the dialog and then pushes the
+/// Each shows a [MapFeatureDialog], a sensor station its own
+/// [StationPopupDialog] (T080). Open closes the dialog and then pushes the
 /// feature's screen, so Back returns to the map with its camera and filters
 /// as they were.
 
@@ -183,4 +185,24 @@ Future<void> showHabitatPopup(
     if (shape != null && shape.mode == GeometryMode.line)
       ('Length', formatLength(shape.lengthM)),
   ], '/projects/${record.projectId}/habitats/${record.id}');
+}
+
+/// A sensor station (T080): what it is and its latest values from the server.
+/// [habitatName] is null when the station has no habitat type on this phone,
+/// [transectCodes] are the transects it serves. No Open: a station has no
+/// screen of its own.
+Future<void> showStationPopup(
+  BuildContext context, {
+  required SensorStationLink station,
+  required String? habitatName,
+  required List<String> transectCodes,
+}) {
+  return showDialog<void>(
+    context: context,
+    builder: (_) => StationPopupDialog(
+      station: station,
+      habitatName: habitatName,
+      transectCodes: transectCodes,
+    ),
+  );
 }
