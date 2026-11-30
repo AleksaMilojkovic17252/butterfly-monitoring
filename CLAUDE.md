@@ -74,6 +74,9 @@ $DC run --rm --build sensor-sim simulate --from 2026-05-01 --to 2026-08-31   # b
 $DC --profile live up -d --build sensor-sim        # live: a value per Datastream every 10 min; `stop sensor-sim` ends it
 OGC_AUTH='Token <key>' evaluation/.venv/bin/python simulator/plot_week.py --project <uuid>   # evaluation/simulator/*.png
 
+# Station snapshots for finished visits (T081, D-121): fetched on completion; this fills the gaps or fetches again.
+$DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --missing [--project <uuid>]   # or --visit <uuid>; --at-observation
+
 # OGC collections, filters and paging (T068). OGC_AUTH is an admin credential (T069; docs/setup/ogc-access.md)
 OGC_AUTH='Token <key>' scripts/ogc-smoke.sh [base-url]
 

@@ -1,3 +1,4 @@
+import json
 import uuid
 
 from django import forms
@@ -125,7 +126,8 @@ class SensorStationLinkAdmin(HistoryAdmin, SyncableAdmin, MapAdmin):
         return obj.geometry.x, obj.geometry.y
 
     # The habitat polygons and transects offered are those of the station's project. On the add
-    # page station_project.js fetches the same lists when a project is chosen.
+    # page station_project.js fetches the same lists when a project is chosen, and draws the
+    # project's transects on the map.
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == "habitat_feature":
@@ -155,17 +157,28 @@ class SensorStationLinkAdmin(HistoryAdmin, SyncableAdmin, MapAdmin):
         return [choices, *super().get_urls()]
 
     def project_choices(self, request, pk):
-        """The habitat polygons and transects of project `pk`, for station_project.js."""
+        """For station_project.js: the habitat polygons and transects of project `pk`, the
+        transects with their lines for the map, and the project area to zoom to without any."""
         if not self.has_view_or_change_permission(request):
             raise PermissionDenied
-        querysets = {
-            "transects": self._transects(request, pk),
-            "habitat_features": self._habitat_polygons(request, pk),
-        }
+        project = projects_for(request.user).filter(pk=pk).first()
+        area = project.area if project is not None else None
         return JsonResponse(
             {
-                name: [{"id": str(row.pk), "label": str(row)} for row in rows]
-                for name, rows in querysets.items()
+                "transects": [
+                    {
+                        "id": str(transect.pk),
+                        "label": str(transect),
+                        "code": transect.code,
+                        "geometry": json.loads(transect.geometry.geojson),
+                    }
+                    for transect in self._transects(request, pk)
+                ],
+                "habitat_features": [
+                    {"id": str(habitat.pk), "label": str(habitat)}
+                    for habitat in self._habitat_polygons(request, pk)
+                ],
+                "area": json.loads(area.geojson) if area and not area.empty else None,
             }
         )
 

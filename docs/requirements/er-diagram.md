@@ -42,6 +42,7 @@ erDiagram
     butterfly_observation ||--o{ photo : has
     plant_resource_observation ||--o{ photo : has
     butterfly_observation ||--o{ environmental_snapshot : "conditions at"
+    sensor_station_link ||--o{ environmental_snapshot : "measured by"
     butterfly_observation ||--o{ validation_event : "decided in"
     app_user ||--o{ validation_event : decides
 
@@ -183,6 +184,7 @@ erDiagram
         uuid id PK
         uuid survey_visit_id FK
         uuid observation_id FK
+        uuid station_link_id FK
         string source_type
         string moment
     }
@@ -208,5 +210,5 @@ erDiagram
     }
 ```
 
-Not shown: the `geo` views (T067), `report_transect_indicators` (T061), and the Phase 2 tables
-`sensor_station_link`, `focal_follow_*` and `trajectory_event`.
+Not shown: the `geo` views (T067), `report_transect_indicators` (T061), the columns and other relations of
+the Phase 2 table `sensor_station_link` (T078), and the Phase 2 tables `focal_follow_*` and `trajectory_event`.

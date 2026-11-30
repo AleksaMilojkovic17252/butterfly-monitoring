@@ -11,6 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import APIException, ValidationError
 
 from apps.core.admin import _RULE_ID, HistoryAdmin, SyncableAdmin, add_validation_errors
+from apps.environment import frost, sta_snapshots
 from apps.environment.models import EnvironmentalSnapshot
 from apps.exports.admin_actions import ExportActionsMixin
 from apps.observations.models import ButterflyObservation
@@ -199,14 +200,16 @@ class ObservationInline(admin.TabularInline):
 
 
 class EnvironmentalSnapshotInline(admin.TabularInline):
-    """The visit's environmental snapshots (T063), read-only: they are derived from the visit's
-    weather when it is saved, so they are never edited by hand."""
+    """The visit's environmental snapshots, read-only and never edited by hand: manual rows are
+    derived from the visit's weather when it is saved (T063), sensorthings rows are read from a
+    station (T081)."""
 
     model = EnvironmentalSnapshot
     fk_name = "survey_visit"
     fields = [
         "moment",
         "source_type",
+        "station_link",
         "phenomenon_time_start",
         "temperature_c",
         "wind_speed_m_s",
@@ -297,6 +300,7 @@ class SurveyVisitAdmin(ExportActionsMixin, HistoryAdmin, SyncableAdmin):
         "lock_selected",
         "unlock_selected",
         "recompute_flags",
+        "fetch_station_weather_selected",
         *ExportActionsMixin.export_actions,
     ]
 
@@ -510,6 +514,33 @@ class SurveyVisitAdmin(ExportActionsMixin, HistoryAdmin, SyncableAdmin):
             )
             % counts,
         )
+
+    @admin.action(description=_("Fetch station weather (SensorThings)"), permissions=["change"])
+    def fetch_station_weather_selected(self, request, queryset):
+        """Read the station values of the selected visits from FROST again (T081). A locked visit
+        is included: the snapshots are not the visit's own data (D-121)."""
+        ids = list(
+            queryset.filter(
+                deleted_at__isnull=True, project__in=projects_for(request.user)
+            ).values_list("pk", flat=True)
+        )
+        visits = SurveyVisit.objects.filter(pk__in=ids).select_related("transect", "observer")
+        for visit in visits.order_by("started_at"):
+            try:
+                outcome = sta_snapshots.fetch_visit_snapshots(visit.pk, timeout=frost.TIMEOUT)
+            except frost.FrostUnreachable as error:
+                self.message_user(
+                    request,
+                    _("%(visit)s: %(error)s Stopped.") % {"visit": visit, "error": error},
+                    messages.ERROR,
+                )
+                return
+            except frost.FrostError as error:
+                self.message_user(request, f"{visit}: {error}", messages.ERROR)
+                continue
+            stored = outcome.startswith(sta_snapshots.STORED)
+            level = messages.SUCCESS if stored else messages.WARNING
+            self.message_user(request, f"{visit}: {outcome}", level)
 
     @admin.action(description=_("Lock…"), permissions=["change"])
     def lock_selected(self, request, queryset):

@@ -118,7 +118,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T078 | [#95](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/95) | Sensor station links and registration in FROST from Django admin | P2 | must | T021, T077 | 2 d | done |
 | T079 | [#96](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/96) | Sensor data simulator | P2 | must | T071, T078 | 2.5 d | done |
 | T080 | [#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) | Station map layer and OGC collections | P2 | should | T068, T078, T079 | 1.5 d | todo |
-| T081 | [#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) | Environmental snapshots from SensorThings | P2 | must | T063, T079 | 2 d | todo |
+| T081 | [#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) | Environmental snapshots from SensorThings | P2 | must | T063, T079 | 2 d | done |
 | T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | todo |
 | T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | todo |
 | T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | todo |
@@ -1663,12 +1663,12 @@ Depends on: T068, T078, T079
 - [ ] Both collections open in QGIS.
 
 ### T081 · Environmental snapshots from SensorThings
-[#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) · E12 · P2 · must · labels: `backend`, `ogc`, `must`, `p2-compat` · implements F50 · est. 2 d · **todo**
+[#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) · E12 · P2 · must · labels: `backend`, `ogc`, `must`, `p2-compat` · implements F50 · est. 2 d · **done**
 
 Depends on: T063, T079
 
-- [ ] Station choice: a station linked to the visit's transect. Otherwise the nearest active station within 5 km, else none (logged).
-- [ ] For each datastream, query FROST:
+- [x] Station choice: a station linked to the visit's transect. Otherwise the nearest active station within 5 km, else none (logged).
+- [x] For each datastream, query FROST:
 
   ```
   Datastreams(<id>)/Observations?$filter=phenomenonTime ge <start> and phenomenonTime le <end>&$orderby=phenomenonTime&$top=1000
@@ -1679,10 +1679,16 @@ Depends on: T063, T079
   - `start` and `end` snapshots (nearest values)
 
   All with `source_type = sensorthings`, `source_uri` = the exact query URL, `is_simulated = true`, and the raw response in `raw_payload_json`.
-- [ ] Adds a nullable `station_link` FK to `environmental_snapshot` (additive migration).
-- [ ] Trigger: `transaction.on_commit` after a visit becomes `completed`, with a 5 s timeout. Failures are logged and left for the backfill command `manage.py fetch_sta_snapshots --missing`, and an admin action is also available.
-- [ ] Optional (Should): an `at_observation` snapshot per observation (value interpolated at `observed_at`), behind a flag.
-- [ ] The export (T064) includes the new rows. The thesis table compares manual vs station values per visit.
+- [x] Adds a nullable `station_link` FK to `environmental_snapshot` (additive migration).
+- [x] Trigger: `transaction.on_commit` after a visit becomes `completed`, with a 5 s timeout. Failures are logged and left for the backfill command `manage.py fetch_sta_snapshots --missing`, and an admin action is also available.
+- [x] Optional (Should): an `at_observation` snapshot per observation (value interpolated at `observed_at`), behind a flag.
+- [x] The export (T064) includes the new rows. The thesis table compares manual vs station values per visit.
+
+Note (T081, 2026-11-30): built as D-121; where it differs from the text above, D-121 wins (several linked stations: habitat match first; `source_uri` holds four query URLs, one per line; locked visits included). The optional `at_observation` snapshots are built, off by default. No criterion asks only for tests or CI.
+
+Checked on the developer's stack (demo project) with the command and throwaway scripts: the station choice cases (those the demo data lacks made in a rolled-back transaction); a fetch run twice (same three rows, the stored URLs giving the stored means); completion by REST and by push, a rejected push and a later edit fetching nothing; FROST stopped (answer after about 4 s) and paused (about 5 s), both with a warning and then filled by `--missing`; the admin action through the admin views (Django's test client), a locked visit and an unreachable FROST included; the command's errors; the per-observation rows against an independent interpolation; a query of two pages; `station_link_id` in the CSV, JSON and GeoPackage exports; and `evaluation/sta/manual-vs-station.csv` (29 visits; temperature mean difference +0.07 °C, largest −2.9 °C; wind +0.89 m/s, largest +8.6 m/s). Not tried: a completion from the phone itself, `simulate_season`, and the admin pages in a browser. Ten throwaway visits (notes `T081 check…`) were soft-deleted afterwards. How to run and demo: `docs/setup/sensor-simulator.md`.
+
+Fixed after a code review (2026-11-30): an unexpected error in the fetch could answer a saved completion with 500; a station's stored Datastream ids are now checked before reading; the command exits 1 when a visit fails. Each was checked on the stack in rolled-back transactions. The developer also tested the ticket by hand (before these fixes).
 
 ### T082 · Standards study: OGC API – EDR
 [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) · E13 · P2 · must · labels: `research`, `docs`, `must` · implements F89 · est. 1 d · **todo**

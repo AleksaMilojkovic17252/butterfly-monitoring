@@ -1,9 +1,16 @@
+import json
+import uuid
+
 from django import forms
 from django.contrib import admin, messages
+from django.contrib.admin.widgets import ForeignKeyRawIdWidget
+from django.core.exceptions import PermissionDenied
 from django.core.validators import MinValueValidator
 from django.db import transaction
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
 from django.template.response import TemplateResponse
-from django.urls import reverse
+from django.urls import path, reverse
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from rest_framework.exceptions import APIException, ValidationError
@@ -24,6 +31,8 @@ from apps.observations.models import (
     UploadStatus,
 )
 from apps.projects.services import projects_for
+from apps.resources.rules import PLANT_LINK_ROLES
+from apps.surveys.services import visits_for
 from apps.surveys.state import VisitLocked
 from apps.validation.filters import FlagFilter
 from apps.validation.inlines import ValidationEventInline
@@ -367,6 +376,19 @@ class PhotoAdmin(HistoryAdmin, SyncableAdmin):
         return {}
 
 
+class AddableVisitWidget(ForeignKeyRawIdWidget):
+    """The add page's visit field. Its lookup lists only the visits a butterfly can be added to:
+    not the deleted ones, which look like any other there, nor drafts, cancelled or locked ones
+    (`services.check_admin_add` refuses them all)."""
+
+    def url_parameters(self):
+        return {
+            **super().url_parameters(),
+            "deleted": "no",
+            "status__in": ",".join(sorted(services.ADDABLE_VISIT_STATUSES)),
+        }
+
+
 @admin.register(ButterflyObservation)
 class ButterflyObservationAdmin(
     PhotoInlinesMixin, ExportActionsMixin, HistoryAdmin, SyncableAdmin, MapAdmin
@@ -449,6 +471,52 @@ class ButterflyObservationAdmin(
         "send_back_to_queue",
         "recompute_flags",
     ]
+
+    class Media:
+        js = ("observations/visit_context.js",)
+
+    def get_urls(self):
+        context = path(
+            "visit-context/<uuid:pk>/",
+            self.admin_site.admin_view(self.visit_context),
+            name="observations_butterflyobservation_visit_context",
+        )
+        return [context, *super().get_urls()]
+
+    def visit_context(self, request, pk):
+        """What the add page needs once a visit is chosen (visit_context.js): the transect's
+        line for the map, and for the section and plant record lookups the list filters that leave
+        only what the visit allows. The service checks the same again on save."""
+        if not self.has_add_permission(request):
+            raise PermissionDenied
+        visit = get_object_or_404(visits_for(request.user).select_related("transect"), pk=pk)
+        lookups = {
+            "transect_section": {"transect__id__exact": str(visit.transect_id), "deleted": "no"}
+        }
+        for field, resource_types in PLANT_LINK_ROLES.items():
+            lookups[field] = {
+                "project__id__exact": str(visit.project_id),
+                "resource_type__in": ",".join(resource_types),
+                "deleted": "no",
+            }
+        return JsonResponse(
+            {
+                "transect": str(visit.transect_id),
+                "project": str(visit.project_id),
+                "geometry": json.loads(visit.transect.geometry.geojson),
+                "lookups": lookups,
+            }
+        )
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        field = super().formfield_for_foreignkey(db_field, request, **kwargs)
+        if db_field.name == "survey_visit":
+            field.widget = AddableVisitWidget(db_field.remote_field, self.admin_site)
+            # visit_context.js swaps the zero UUID for the chosen visit's id.
+            field.widget.attrs["data-context-url"] = reverse(
+                "admin:observations_butterflyobservation_visit_context", args=[uuid.UUID(int=0)]
+            )
+        return field
 
     def get_fields(self, request, obj=None):
         if obj is None:

@@ -118,6 +118,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # FROST-Server (SensorThings) as containers reach it; station registration (T078) writes to it.
 FROST_URL = os.environ.get("FROST_URL", "http://frost:8080/FROST-Server/v1.1")
+# Also store the station values at the time of each observation (T081), not only for the visit.
+STA_AT_OBSERVATION_SNAPSHOTS = (
+    os.environ.get("STA_AT_OBSERVATION_SNAPSHOTS", "false").lower() == "true"
+)
 
 # Photos live in MinIO and are reached only through Django (D-013).
 AWS_S3_ENDPOINT_URL = os.environ.get("AWS_S3_ENDPOINT_URL", "http://minio:9000")

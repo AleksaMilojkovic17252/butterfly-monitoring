@@ -10,15 +10,17 @@ covered.
 
 import json
 from decimal import Decimal
+from functools import partial
 
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.db import connection
+from django.db import connection, transaction
 from django.shortcuts import get_object_or_404
 from rest_framework import exceptions, serializers
 
 from apps.accounts.services import is_admin
 from apps.core.history import save_with_reason
 from apps.environment import services as environment_services
+from apps.environment import sta_snapshots
 from apps.projects.services import ensure_project_open, is_member, projects_for
 from apps.surveys import coverage, rules
 from apps.surveys.models import CancelReason, SurveyTrackPoint, SurveyVisit, VisitStatus
@@ -172,6 +174,11 @@ def save_visit(visit, user, history_reason, check_rules=True):
     visit.refresh_from_db(fields=["server_version"])
     if visit.status in SNAPSHOT_STATUSES:
         environment_services.refresh_manual_snapshots(visit)
+    if getattr(visit, "_became_completed", False):
+        visit._became_completed = False
+        # The station values (T081) are read from FROST after the commit, so a slow FROST never
+        # holds the transaction; a change that rolls back drops the call.
+        transaction.on_commit(partial(sta_snapshots.fetch_after_commit, visit.pk))
     return visit
 
 

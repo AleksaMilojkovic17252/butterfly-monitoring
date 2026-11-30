@@ -37,6 +37,10 @@ $DC exec -u $(id -u) -e HOME=/tmp django python manage.py simulate_season --proj
 # Quality flags (T056, D-093) and route coverage (T100, D-095): work them out again for a project (<uuid>); after
 # changing a protocol threshold, the project area or a transect line. Locked visits are skipped.
 $DC exec django python manage.py recompute_flags --project <uuid>   # also redoes the route coverage of visits (T100)
+
+# Station snapshots (T081, D-121; docs/setup/sensor-simulator.md): sensorthings rows for finished visits, read from FROST.
+# --missing: visits without them; --visit <uuid> (repeatable) fetches again; --at-observation adds a row per observation.
+$DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --missing [--project <uuid>] [--timeout 10]
 ```
 
 Dependencies are pip + `requirements.txt`, installed in the image: after a change, rebuild with
@@ -76,7 +80,10 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   the HTTP API or `sync.services.push`, `walk.py` walks the transects, `ecology.py`, `photo.py`, `gpx.py`); `simulator/simweather` (stdlib only, mounted at
   `/simulator`) is the shared weather, also used by the sensor simulator `simulator/sensorsim` (T079, D-120; its own image, ruff with `--config backend/pyproject.toml`). Ids are uuid5 of project, seed and key, so a rerun is a no-op.
 - `apps/environment/` holds `EnvironmentalSnapshot` (server-only, T063) and `refresh_manual_snapshots`, which
-  `save_visit` calls for a finished visit (D-076). It also holds `SensorStationLink` (T078, D-119): a simulated station,
+  `save_visit` calls for a finished visit (D-076). `sta_snapshots.py` (T081, D-121) chooses a visit's station, reads its
+  values from FROST and writes the `sensorthings` rows; `save_visit` calls it `on_commit` for a visit that
+  `transition()` has just completed, and the admin action and `fetch_sta_snapshots` call it directly. It makes HTTP
+  calls, so never call it inside a transaction. It also holds `SensorStationLink` (T078, D-119): a simulated station,
   pulled by the phone read-only (`signals.py` re-saves it when its transect links change). `frost.py` is the FROST client
   (it sets ids on the instance and never saves). The admin actions "Register in FROST" (`services.register_station`, the
   only writer of the FROST ids), "Check FROST status" and "Copy to another project" (`services.copy_station`; a saved

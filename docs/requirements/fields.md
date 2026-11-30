@@ -120,7 +120,8 @@ allowed (T020). The sync entity type is `habitat_feature`. A habitat feature has
 Mandatory: `source_type`, `moment`, `phenomenon_time_start`, and `survey_visit` or `observation`.
 Optional: `source_uri`, `phenomenon_time_end`, `temperature_c`, `relative_humidity_pct`,
 `wind_speed_m_s`, `wind_direction_deg`, `cloud_cover_pct`, `precipitation_mm`,
-`solar_radiation_w_m2`, `raw_payload_json`. `is_simulated` D false · `retrieved_at` S.
+`solar_radiation_w_m2`, `raw_payload_json`, `station_link` (T081: set on `sensorthings` rows, whose `source_uri` holds one
+query URL per line and whose `is_simulated` is true). `is_simulated` D false · `retrieved_at` S.
 
 ## ValidationEvent (T058)
 Mandatory: `observation`, `decision`, `previous_status`, `new_status`, `decided_by`;

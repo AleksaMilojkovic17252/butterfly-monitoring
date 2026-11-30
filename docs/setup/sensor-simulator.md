@@ -151,9 +151,109 @@ $DC --profile live stop sensor-sim
 
 Times are UTC. Stop it at the end: otherwise it starts again with the stack and keeps adding values.
 
+## Station snapshots for visits (T081)
+
+When a visit is completed, Django reads the values a station measured between the visit's start and end from
+FROST and stores them as `sensorthings` environmental snapshots, next to the manual weather. Design: D-121.
+
+| Rows per visit | Values |
+|---|---|
+| `visit_mean` | Mean of each property over the visit |
+| `start`, `end` | Per property, the value in the visit's window nearest the start (the end) |
+| `at_observation`, one per observation (off by default) | Linear interpolation at `observed_at` |
+
+Every row names the station, is marked simulated, and keeps the four query URLs (`source_uri`, one per line)
+and what FROST answered (`raw_payload_json`).
+
+**Which station.** Only live, active, registered stations of the visit's project count.
+
+1. A station linked to the visit's transect. With several, one whose habitat type equals the transect's main
+   habitat (the longest total section length), else the nearest linked one. A linked station wins however far
+   away it is.
+2. With none linked, the nearest station within 5 km of the transect line.
+3. Otherwise no rows, and a warning in the log.
+
+**When.** Right after the change that completes the visit (push, REST, `simulate_season`) is committed. Each
+FROST request may take 5 s, and the first one that gets no answer ends the fetch, so the change always
+succeeds; a push that completes several visits waits for each of them. A failure is a warning in
+`$DC logs django` and the visit waits for the command or the admin action. Nothing retries by itself.
+
+**A fresh season** needs this order, because a visit completed before its sensor values exist gets no rows:
+
+```fish
+set DC docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml
+set P <project uuid>
+$DC exec -u (id -u) -e HOME=/tmp django python manage.py simulate_season --project $P --seed 42
+$DC run --rm --build sensor-sim simulate --from 2026-05-01 --to 2026-08-31
+$DC exec -u (id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --missing --project $P
+```
+
+**The command** (`--missing`, `--visit`, or both):
+
+| Option | Meaning |
+|---|---|
+| `--missing` | Every finished visit with no `sensorthings` snapshot of its own |
+| `--visit <uuid>` | This visit, again even when it has rows (the values are replaced); may be repeated |
+| `--project <uuid>` | Only visits of this project |
+| `--at-observation` | Also the per-observation rows, whatever the setting says |
+| `--timeout <s>` | Per FROST request, default 10 |
+
+It stops with exit code 1 when FROST does not answer. When FROST refuses a visit's request, or a station's
+Datastream is not its own, it goes on with the others and ends with exit code 1. Finished visits are completed,
+synced, reviewed or locked, with a start and an end time.
+
+**In the admin:** select visits → **Fetch station weather (SensorThings)**. A message per visit says what
+happened; for a whole season use the command. The rows are on the visit's page, and in the
+`environmental_snapshots` export (project page → export), with `station_link_id`.
+
+**Per-observation rows** on every completion: set `STA_AT_OBSERVATION_SNAPSHOTS=true` in `.env` and run
+`$DC up -d`. Only the observations the server has when the visit is fetched get one, and `--missing` does not
+look for these rows: use `--visit <uuid> --at-observation`.
+
+**Known limits.** Only values inside the visit's window are read, so `start` can be up to 10 minutes after the
+start although an earlier value was closer, and a visit shorter than 10 minutes may get no values. Rows are
+not removed when a visit's times, its station or an observation change: a new fetch replaces the visit's rows
+and those of the observations still in the window.
+
+### Manual against station values
+
+```fish
+$DC exec -T db sh -c 'psql -X -q -v ON_ERROR_STOP=1 -v project=2e3a7d63-d3d5-4535-975d-b829ac1294f2 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+    < evaluation/sta/manual_vs_station.sql > evaluation/sta/manual-vs-station.csv
+```
+
+One line per visit that has station values: manual start and end temperature and wind, the station's start, end
+and mean, the differences (station minus manual) and the station code. On the demo project (2026-11-30: 29
+simulated visits, 13 May to 25 August, start and end taken together, 58 pairs):
+
+| Station minus manual | Mean | Mean absolute | Largest |
+|---|---|---|---|
+| Temperature, °C | +0.07 | 0.97 | −2.9 |
+| Wind speed, m/s | +0.89 | 1.81 | +8.6 |
+
+Both sides are simulated from the same daily weather, so this shows the two models, not a real sensor's
+accuracy. The temperature difference per station follows the simulator's habitat offset: S01 (dry grassland)
++1.41 °C, S02 (mesic grassland) −0.07 °C, S03 (forest edge) −1.03 °C. Manual wind is a Beaufort midpoint, and
+the simulated station wind jumps from one value to the next.
+
+### Demo
+
+Needs the one-time setup and the backfill above.
+
+1. Admin → **Survey visits**, select a few synced visits of May to August, run **Fetch station weather
+   (SensorThings)**. Open one: manual and sensorthings rows side by side.
+2. `$DC exec -u (id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --visit <uuid> --at-observation`
+   on a visit with observations, then reload its page.
+3. Stop FROST (`$DC stop frost`), run the action again: an error says FROST cannot be reached. Start it again
+   (`$DC start frost`).
+4. Completing a visit: on the phone, finish a visit and sync. It gets rows only when its window has sensor
+   values, so run live mode during the walk, or backfill up to today first.
+5. The comparison query above.
+
 ## Showing the data
 
-How to show what is in FROST on the laptop. The phone app and Django admin do not show sensor values yet.
+How to show what is in FROST on the laptop. The phone app does not show sensor values yet; Django admin shows
+only those stored with a visit (see above).
 
 ### In a browser
 
@@ -231,6 +331,10 @@ put on a slide or in the thesis. A chart does not update by itself: run [step 6]
 | `Station S0x left out: … not this station's` or a 404 | FROST was made anew or the entity deleted: **Register in FROST** again |
 | Nothing new in the live log | Wait for the next 10-minute mark |
 | Different values at step 5 | The seed, a station's point or habitat, or the project's transects changed since the backfill |
+| `no station linked or within 5 km` | Link a registered, active station to the transect |
+| `has no values in the window` | Backfill the visit's dates, then `fetch_sta_snapshots --missing` |
+| `station values not fetched: … cannot be reached` | Start FROST, then `fetch_sta_snapshots --missing` |
+| `Datastream … in FROST is not station …'s …` | **Register in FROST** for the station, backfill, then `fetch_sta_snapshots --missing` |
 
 **Making one Datastream's values again** (deletes that Datastream and all its values; its id changes):
 

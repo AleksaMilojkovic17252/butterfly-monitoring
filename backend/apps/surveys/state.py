@@ -137,6 +137,10 @@ def transition(visit, to, actor, reason=None):
         visit.locked_at = None
         visit.locked_by = None
         visit.lock_reason = ""
+    if to == VisitStatus.COMPLETED:
+        # Read by `save_visit` (T081). A push goes on to `synced` before the save, so the status
+        # alone would not show that the visit was completed now.
+        visit._became_completed = True
     visit.status = to
 
 

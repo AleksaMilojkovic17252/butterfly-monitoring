@@ -1,13 +1,15 @@
-"""FROST-Server (SensorThings API 1.1) calls for sensor stations (T078, D-117).
+"""FROST-Server (SensorThings API 1.1) calls for sensor stations (T078, D-117) and the values a
+visit takes from one (T081).
 
 One station is a Thing with its Location, four Datastreams and a FeatureOfInterest. The Sensor and
 the four ObservedProperties are shared by all stations. FROST gives internal clients internal links
-(D-118), so entity URLs are built from `settings.FROST_URL`. Admin actions reach this through
-`apps.environment.services`.
+(D-118), so entity URLs are built from `settings.FROST_URL`. Registration reaches this through
+`apps.environment.services`, the snapshots through `apps.environment.sta_snapshots`.
 """
 
 import json
 import re
+from datetime import UTC
 
 import requests
 from django.conf import settings
@@ -81,10 +83,10 @@ def _entity(entity_set, entity_id):
     return _url(f"{entity_set}({entity_id})")
 
 
-def _request(method, url, *, missing_ok=False, **kwargs):
+def _request(method, url, *, missing_ok=False, timeout=TIMEOUT, **kwargs):
     """The response, or None for a 404 when `missing_ok`."""
     try:
-        response = requests.request(method, url, timeout=TIMEOUT, **kwargs)
+        response = requests.request(method, url, timeout=timeout, **kwargs)
     except requests.RequestException as error:
         raise FrostUnreachable(
             f"FROST at {settings.FROST_URL} cannot be reached ({type(error).__name__})."
@@ -109,6 +111,42 @@ def _get(url, **kwargs):
         raise FrostError(f"FROST sent no JSON for {url}.") from error
 
 
+def _utc(moment):
+    """ISO 8601 in UTC ending in `Z`, as FROST writes times."""
+    return moment.astimezone(UTC).isoformat().replace("+00:00", "Z")
+
+
+def fetch_observations(datastream_id, start, end, timeout=TIMEOUT):
+    """The Datastream's Observations from `start` to `end`, both included, oldest first (T081).
+
+    Returns `(url, pages)`: the exact URL of the query, and every response body as received, one
+    per page (D-117: `@iot.nextLink` is followed to the end). `timeout` applies to each request.
+    Raises `FrostError`, also when the Datastream does not exist.
+    """
+    url = (
+        requests.Request(
+            "GET",
+            _url(f"Datastreams({datastream_id})/Observations"),
+            params={
+                "$filter": (f"phenomenonTime ge {_utc(start)} and phenomenonTime le {_utc(end)}"),
+                "$orderby": "phenomenonTime",
+                "$top": 1000,
+            },
+        )
+        .prepare()
+        .url
+    )
+    pages = []
+    next_url = url
+    while next_url:
+        page = _get(next_url, timeout=timeout)
+        if page is None:
+            raise FrostError(f"FROST has no {next_url}.")
+        pages.append(page)
+        next_url = page.get("@iot.nextLink")
+    return url, pages
+
+
 def _is_of(station, entity):
     """Whether a Thing or FeatureOfInterest was made for this station. A stored id alone proves
     nothing: ids start again when FROST's database is made anew."""
@@ -120,6 +158,29 @@ def _own_entity_exists(station, entity_set, entity_id):
         return False
     entity = _get(_entity(entity_set, entity_id))
     return entity is not None and _is_of(station, entity)
+
+
+def check_datastream(station, key, timeout=TIMEOUT):
+    """Raise `FrostError` unless the station's stored Datastream for `key` is its own and measures
+    that property. Call it before reading values (T081): the id alone proves nothing, and another
+    station's values, or humidity as temperature, would look like any others.
+    """
+    datastream_id = station.sensorthings_datastream_ids[key]
+    prop = OBSERVED_PROPERTIES[key]
+    entity = _get(
+        _entity("Datastreams", datastream_id),
+        params={"$expand": "ObservedProperty($select=definition)"},
+        timeout=timeout,
+    )
+    if (
+        entity is None
+        or not _is_of(station, entity)
+        or entity["ObservedProperty"]["definition"] != prop["definition"]
+    ):
+        raise FrostError(
+            f"Datastream {datastream_id} in FROST is not station {station.code}'s "
+            f"{prop['name'].lower()}. Run “Register in FROST” for the station."
+        )
 
 
 def _list(path, **params):

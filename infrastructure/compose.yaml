@@ -99,6 +99,8 @@ services:
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?set in .env (scripts/minio-setup.sh)}
       # Station registration (T078). No depends_on: the admin actions report a FROST that is down.
       FROST_URL: ${FROST_URL:-http://frost:8080/FROST-Server/v1.1}
+      # Per-observation station snapshots (T081), off by default.
+      STA_AT_OBSERVATION_SNAPSHOTS: ${STA_AT_OBSERVATION_SNAPSHOTS:-false}
     volumes:
       - staticfiles:/app/staticfiles
     depends_on:

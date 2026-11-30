@@ -26,8 +26,9 @@ class SnapshotMoment(models.TextChoices):
 
 class EnvironmentalSnapshot(models.Model):
     """Environmental values stored with a visit or an observation (T063), so an analysis can be
-    repeated even if a remote source changes. Phase 1 fills it from the visit's manual start and
-    end weather; Phase 2 adds SensorThings (T081) and EDR (T084) rows with no schema change.
+    repeated even if a remote source changes. Manual rows come from the visit's own start and end
+    weather (`services.refresh_manual_snapshots`); SensorThings rows come from a sensor station's
+    values in FROST (`sta_snapshots`, T081) and name it in `station_link`. EDR rows are T084.
     Server-only derived data: not a `SyncableModel`, no trigger, no history.
     """
 
@@ -59,6 +60,14 @@ class EnvironmentalSnapshot(models.Model):
         help_text="Moment described: start, end, visit_mean or at_observation",
     )
     source_uri = models.TextField(blank=True, help_text="URI the values were read from, if remote")
+    station_link = models.ForeignKey(
+        "environment.SensorStationLink",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="snapshots",
+        help_text="Sensor station the values came from; empty for manual rows",
+    )
     retrieved_at = models.DateTimeField(
         auto_now_add=True, help_text="When the server stored the snapshot (UTC, ISO 8601)"
     )

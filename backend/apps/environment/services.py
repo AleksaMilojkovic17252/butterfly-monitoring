@@ -145,7 +145,8 @@ def project_weather_point(project):
     return sum(lats) / len(lats), sum(lons) / len(lons)
 
 
-def _is_registered(station):
+def is_registered(station):
+    """Whether every FROST id of the station is stored."""
     thing_id, datastream_ids, foi_id = _frost_ids(station)
     return bool(
         thing_id and foi_id and all(datastream_ids.get(key) for key in frost.OBSERVED_PROPERTIES)
@@ -162,7 +163,7 @@ def simulated_stations(project):
         .select_related("habitat_type")
         .order_by("code")
     )
-    return [station for station in stations if _is_registered(station)]
+    return [station for station in stations if is_registered(station)]
 
 
 def station_link_errors(project, habitat_feature, transects):
