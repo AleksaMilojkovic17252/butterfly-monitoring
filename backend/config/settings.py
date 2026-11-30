@@ -118,6 +118,9 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # FROST-Server (SensorThings) as containers reach it; station registration (T078) writes to it.
 FROST_URL = os.environ.get("FROST_URL", "http://frost:8080/FROST-Server/v1.1")
+# FROST's admin user (T115, infrastructure/frost/users.sh). Writes need it; reads work without it.
+FROST_ADMIN_USER = os.environ.get("FROST_ADMIN_USER", "")
+FROST_ADMIN_PASSWORD = os.environ.get("FROST_ADMIN_PASSWORD", "")
 # Also store the station values at the time of each observation (T081), not only for the visit.
 STA_AT_OBSERVATION_SNAPSHOTS = (
     os.environ.get("STA_AT_OBSERVATION_SNAPSHOTS", "false").lower() == "true"

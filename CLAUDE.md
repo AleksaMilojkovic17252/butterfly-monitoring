@@ -27,7 +27,7 @@ Key directories (T002 created the layout; app code arrives with T003 and T006):
 | `backend/` | Django project: `config/` (settings, urls, wsgi) and `apps/<name>/` for `core accounts projects catalogues transects surveys observations resources sync validation exports environment reports`. Import as `apps.<name>`; the app label stays `<name>` (so `accounts.User`, table names and migrations are unaffected) |
 | `mobile/` | Flutter app: `lib/core/` (config, http, db, location), `lib/features/<feature>/{data,domain,ui}`, `drift_schemas/` |
 | `pygeoapi/config/` | pygeoapi configuration |
-| `infrastructure/` | `compose.yaml`, `compose.dev.yaml`, `nginx/`, `db-init/` |
+| `infrastructure/` | `compose.yaml`, `compose.dev.yaml`, `nginx/`, `db-init/`, `frost/` (FROST's users, T115) |
 | `scripts/` | backup/restore (T010) |
 | `simulator/` | `simweather` (T071), shared with `sensorsim/`, the sensor data simulator (T079, its own image), and `plot_week.py` |
 | `docs/` | requirements, architecture, setup, evaluation notes |
@@ -62,8 +62,13 @@ scripts/restore.sh <backup-dir>
 scripts/minio-setup.sh
 
 # FROST's database and role on a volume older than T077 (fresh volumes get them from db-init). Rerun after
-# changing FROST_DB_PASSWORD, then `$DC up -d frost`.
+# changing FROST_DB_PASSWORD, then `$DC up -d`.
 scripts/create-frost-db.fish
+
+# FROST's two users (T115, D-123; docs/setup/mqtt.md): needs FROST_ADMIN_* and FROST_SIM_* in .env. Every `up` writes
+# them (service `frost-users`; nginx waits for it), also after a change. The script is for a `frost` database made
+# anew under a running stack.
+scripts/frost-users.fish
 
 # Simulated season (T071, D-109; docs/setup/simulation.md). Dev only; same project and seed again changes nothing.
 $DC exec -u $(id -u) -e HOME=/tmp django python manage.py simulate_season --project <uuid> --seed 42 [--direct] [--planted-effects]

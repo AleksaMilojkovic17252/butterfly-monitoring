@@ -85,10 +85,19 @@ def _entity(entity_set, entity_id):
     return _url(f"{entity_set}({entity_id})")
 
 
+def admin_credentials():
+    """`(user, password)` of FROST's admin user (T115), or None when they are not set."""
+    if settings.FROST_ADMIN_USER and settings.FROST_ADMIN_PASSWORD:
+        return settings.FROST_ADMIN_USER, settings.FROST_ADMIN_PASSWORD
+    return None
+
+
 def _request(method, url, *, missing_ok=False, timeout=TIMEOUT, **kwargs):
     """The response, or None for a 404 when `missing_ok`."""
     try:
-        response = requests.request(method, url, timeout=timeout, **kwargs)
+        response = requests.request(
+            method, url, timeout=timeout, auth=admin_credentials(), **kwargs
+        )
     except requests.RequestException as error:
         raise FrostUnreachable(
             f"FROST at {settings.FROST_URL} cannot be reached ({type(error).__name__})."

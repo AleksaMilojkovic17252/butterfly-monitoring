@@ -1,10 +1,12 @@
 """`simulate` (backfill a period) and `live` (one value per Datastream every 10 minutes).
 
 Configuration from the environment: DJANGO_URL, FROST_URL, SIMULATOR_API_TOKEN (an admin's DRF
-token), SIMULATOR_PROJECT and SIMULATOR_SEED (also `--project` and `--seed`).
+token), SIMULATOR_PROJECT, SIMULATOR_SEED (also `--project` and `--seed`), and FROST_SIM_USER and
+FROST_SIM_PASSWORD (FROST's create-only user, T115).
 """
 
 import argparse
+import base64
 import logging
 import os
 import signal
@@ -29,8 +31,10 @@ class Simulator:
         self.season_start = options.season_start
         self.django_url = os.environ.get("DJANGO_URL", "http://django:8000")
         self.authorization = f"Token {os.environ['SIMULATOR_API_TOKEN']}"
+        user = f"{os.environ['FROST_SIM_USER']}:{os.environ['FROST_SIM_PASSWORD']}"
         self.frost = Frost(
             os.environ.get("FROST_URL") or "http://frost:8080/FROST-Server/v1.1",
+            authorization=f"Basic {base64.b64encode(user.encode()).decode()}",
         )
 
     def load(self):
@@ -147,7 +151,15 @@ class Simulator:
                         skipped.append(name)
                         continue
                     value = float(values[-1])
+                    sent = datetime.now(UTC)
                     self.frost.create_observation(datastream, station["foi_id"], moment, value)
+                    # The start of the phone's latency measurement (T115).
+                    log.info(
+                        "POST sent %s: Datastream %s, phenomenonTime %s.",
+                        sent.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                        datastream,
+                        iso(moment),
+                    )
                     posted.append(f"{name} {value}")
                 log.info(
                     "%s %s: posted %s; skipped %s.",
@@ -213,6 +225,8 @@ def parse(argv):
         parser.error("--project must be a project id (UUID)")
     if not os.environ.get("SIMULATOR_API_TOKEN"):
         parser.error("set SIMULATOR_API_TOKEN to an admin's API token")
+    if not (os.environ.get("FROST_SIM_USER") and os.environ.get("FROST_SIM_PASSWORD")):
+        parser.error("set FROST_SIM_USER and FROST_SIM_PASSWORD (docs/setup/mqtt.md)")
     if options.mode == "simulate":
         if options.first < options.season_start:
             parser.error("--from is before --season-start")

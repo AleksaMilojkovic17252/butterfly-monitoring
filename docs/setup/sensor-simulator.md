@@ -7,7 +7,7 @@ simulated visits ([simulation.md](simulation.md)). A statistical toy, not a micr
 Formulas and design: D-120.
 
 ```
-Django  GET /api/v1/stations (admin token) ──► sensor-sim ──► FROST (CreateObservations / POST)
+Django  GET /api/v1/stations (admin token) ──► sensor-sim ──► FROST (CreateObservations / POST, FROST user with create)
                                                                   │
                                          plot_week.py ◄── nginx /sta/ (admin token)
 ```
@@ -25,8 +25,14 @@ Needed on a new machine, or after the database volume was made anew.
    SIMULATOR_API_TOKEN=<an admin's API token>
    SIMULATOR_PROJECT=2e3a7d63-d3d5-4535-975d-b829ac1294f2
    SIMULATOR_SEED=42
+   FROST_ADMIN_USER=frost-admin
+   FROST_ADMIN_PASSWORD=<openssl rand -hex 24>
+   FROST_SIM_USER=frost-sim
+   FROST_SIM_PASSWORD=<openssl rand -hex 24>
    ```
 
+   The FROST users are those FROST asks for since T115 ([mqtt.md](mqtt.md)); the simulator writes with
+   `FROST_SIM_USER`.
    The token: Django admin → **Authtoken → Tokens → Add token** ([ogc-access.md](ogc-access.md)).
    The seed must be the one given to `simulate_season`.
 2. Start the stack:
@@ -35,6 +41,8 @@ Needed on a new machine, or after the database volume was made anew.
    set DC docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml
    $DC up -d --build
    ```
+
+   The service `frost-users` writes FROST's users; the stack does not finish starting without them.
 
 3. In Django admin, **Environment → Sensor station links**: create the stations, select them and run
    **Register in FROST**, then **Check FROST status**.
@@ -317,6 +325,9 @@ put on a slide or in the thesis. A chart does not update by itself: run [step 6]
   changes nothing at times already filled. Run one backfill at a time.
 - Temperature, humidity and wind step at local midnight, where the daily weather changes, and wind jumps from
   one value to the next.
+- Live mode logs a `POST sent <UTC time>: Datastream <id>, phenomenonTime …` line for every value it posts;
+  the latency measurement of T115 starts there. A time already filled (a backfill up to today fills today's
+  remaining hours too) is skipped and logs none.
 - Live mode also runs outside May to August: the seasonal curve of `simweather` simply continues.
 - Deleted, inactive, unregistered and non-simulated stations are not read.
 - The code is copied into the image: after changing it, use `--build`.
@@ -327,6 +338,8 @@ put on a slide or in the thesis. A chart does not update by itself: run [step 6]
 |---|---|
 | `set SIMULATOR_API_TOKEN …` or `give --project …` | Fill `.env`, then run the command again (live: `up -d` recreates the container) |
 | `Django answered 401` or `403` | The token is wrong, or its user is not in the admin group |
+| `set FROST_SIM_USER and FROST_SIM_PASSWORD …` | Fill `.env`, then run the command again (live: `up -d` recreates the container) |
+| `FROST answered 401` or `403` | `up -d`, so FROST has the users of `.env`; wait a minute after a password change |
 | `No registered station` | Run **Register in FROST** in Django admin |
 | `Station S0x left out: … not this station's` or a 404 | FROST was made anew or the entity deleted: **Register in FROST** again |
 | Nothing new in the live log | Wait for the next 10-minute mark |
@@ -336,9 +349,10 @@ put on a slide or in the thesis. A chart does not update by itself: run [step 6]
 | `station values not fetched: … cannot be reached` | Start FROST, then `fetch_sta_snapshots --missing` |
 | `Datastream … in FROST is not station …'s …` | **Register in FROST** for the station, backfill, then `fetch_sta_snapshots --missing` |
 
-**Making one Datastream's values again** (deletes that Datastream and all its values; its id changes):
+**Making one Datastream's values again** (deletes that Datastream and all its values; its id changes).
+curl asks for `FROST_ADMIN_PASSWORD`; use your `FROST_ADMIN_USER` if it is not `frost-admin`:
 
 ```fish
-$DC exec -T frost curl -sS -X DELETE 'http://localhost:8080/FROST-Server/v1.1/Datastreams(10)'
+$DC exec frost curl -sS -u frost-admin -X DELETE 'http://localhost:8080/FROST-Server/v1.1/Datastreams(10)'
 # Django admin: Register in FROST for the station, then run the backfill again.
 ```

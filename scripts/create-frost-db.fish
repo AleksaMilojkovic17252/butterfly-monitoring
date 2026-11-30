@@ -6,7 +6,7 @@
 # For volumes created before T077; a fresh volume gets them from infrastructure/db-init/02-frost.sh.
 # Recreates the db container if it does not have FROST_DB_USER / FROST_DB_PASSWORD from .env yet (the
 # data volume is kept) and runs that same init script inside it. Also run it after changing the
-# password, then recreate frost (`docker compose ... up -d frost`).
+# password, then run `docker compose ... up -d`, which also writes FROST's users (T115).
 
 set -l root (path resolve (status dirname)/..)
 cd $root; or exit 1

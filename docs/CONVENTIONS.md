@@ -7,7 +7,7 @@ Shared decisions every ticket refers to ("Part A" in the tickets). Copied from G
 - **Phase 1 (thesis Part 1):** F1–F4, F6–F37 (except F5), F39–F41, F43–F46, F61 (P1 part), F62–F64, F66–F68, F71–F74, F77–F80, F87.
 - **Phase 2 (thesis Part 2):** F47–F53, F55–F60, F61 (P2 part), F69, F70, F89.
 - **Removed (no tickets):** F5, F38, F42, F54, F65, F75, F76, F81, F82, F83, F84, F85, F86, F88.
-- **Reinstated after v4:** F51 (MQTT), 2026-11-25, Phase 2 (T115, D-117). FROST has MQTT on from T077, reachable only inside the Compose network until T115.
+- **Reinstated after v4:** F51 (MQTT), 2026-11-25, Phase 2 (T115, D-117). FROST has MQTT on from T077. From T115 (D-123) project members subscribe through nginx `/mqtt`, read-only; port 1883 stays inside the Compose network.
 - **v4 changes:** two roles (F2, F62); admins create projects and add members (F3); validation, conflicts, exports and pygeoapi are admin-only; lock/unlock lives in Django admin and the API enforces it (F13, F66); MobilityDB is the Phase 2 target (F57 Must; F70 becomes a research and design spike, with plain PostGIS as the fallback); F89 [PROPOSED] adds a Phase 2 study per standard; the laptop is the only server, reached over **Tailscale**.
 
 ## A.2 Roles (F2)
@@ -29,11 +29,12 @@ Phone (Flutter, Android) ──HTTPS──► Tailscale (tailscale serve, https:
                                                 ├─ /static/*         → collected static files
                                                 ├─ /manual/*         → the user manuals, plain files from docs/manual (no login)
                                                 ├─ /ogc/*            → pygeoapi :5000 (auth_request → django /api/v1/auth/verify)
-                                                └─ /sta/* (Phase 2)  → FROST :8080 (auth_request, admin-only)
+                                                ├─ /sta/* (Phase 2)  → FROST :8080 (auth_request, admin-only; nginx sends FROST's admin user)
+                                                └─ /mqtt (Phase 2)   → FROST :9876, MQTT over WebSocket (auth_request → django /api/v1/auth/mqtt-verify, project members)
 django ──► PostgreSQL 17 + PostGIS 3.5 (+ MobilityDB 1.3 in Phase 2)   [image: mobilitydb/mobilitydb]
 django ──► MinIO (S3 API) via django-storages; the phone never talks to MinIO directly
 QGIS / R / Python on the laptop ──► http://localhost:8080/ogc/  (admin token or Basic auth)
-sensor-sim (Phase 2, compose profile `live`) ──► django :8000 /api/v1/stations (admin token), FROST :8080 (inside the Compose network)
+sensor-sim (Phase 2, compose profile `live`) ──► django :8000 /api/v1/stations (admin token), FROST :8080 (inside the Compose network, FROST user with create)
 ```
 
 - **Tailscale** is a free personal plan (6 users, unlimited devices; no traffic cap documented). It needs the Tailscale app on the phone and "HTTPS certificates" enabled once in the admin console. Command: `sudo tailscale serve --bg https / http://localhost:8080` (check the `--bg` flag in your installed version: VERIFY).
@@ -60,6 +61,7 @@ sensor-sim (Phase 2, compose profile `live`) ──► django :8000 /api/v1/stat
 | OGC CITE suite (test profile only) | `ogccite/ets-ogcapi-features10:1.8-teamengine-5.7` | OGC API – Features 1.0 conformance run (T070, D-113); newest stable tag, 1.9 is a release candidate |
 | PostgreSQL / PostGIS / MobilityDB | 17 / 3.5 / 1.3 | image `mobilitydb/mobilitydb:17-3.5-1.3` (built on `postgis/postgis`) |
 | FROST-Server (P2) | 2.8.2 | image `fraunhoferiosb/frost-server:2.8.2` (HTTP and MQTT in one); approved for T077 (D-117, D-118) |
+| eclipse-mosquitto (manual test only) | `eclipse-mosquitto:2.1.4-alpine` | throwaway MQTT client of the checks in `docs/setup/mqtt.md`, not part of the stack; approved for T115 |
 | Flutter | current stable | VERIFY |
 | drift / drift_flutter | 2.x | |
 | flutter_map + latlong2 | 8.3.2 / 0.9.1 | transect map (T033); approved for T033. latlong2 stepped down from 0.10.1 in T059 because flutter_map_marker_cluster 8.2.2 requires `^0.9.1` (D-081); go back to 0.10 when the cluster package allows it |

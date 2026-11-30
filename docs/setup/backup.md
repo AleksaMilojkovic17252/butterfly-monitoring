@@ -37,7 +37,9 @@ scripts/restore.sh /path/to/disk/butterfly-backups/butterfly-<time>
 
 **This deletes the current data** (`docker compose down -v`) after you type `restore`. It then starts `db`
 and `minio`, restores the database and the bucket, recreates Django's MinIO user
-(`scripts/minio-setup.sh`, [minio.md](minio.md): `down -v` wiped it), and starts the whole stack. Encrypted backups are
+(`scripts/minio-setup.sh`, [minio.md](minio.md): `down -v` wiped it), and starts the whole stack, which writes
+FROST's users (service `frost-users`, [mqtt.md](mqtt.md)). Before it asks you to confirm, it checks the four
+`FROST_ADMIN_*` / `FROST_SIM_*` variables in `.env` and stops if one is missing or wrong. Encrypted backups are
 decrypted with your gpg private key (gpg asks for the passphrase).
 
 Restoring MobilityDB data in Phase 2 needs the same MobilityDB version (1.3) in the target image.

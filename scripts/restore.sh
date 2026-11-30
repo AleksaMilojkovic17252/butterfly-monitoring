@@ -18,6 +18,8 @@ src=$(cd "$1" && pwd)
 [ -f "$src/manifest.json" ] || { echo "$src has no manifest.json: not a backup folder" >&2; exit 1; }
 [ -f .env ] || { echo "No .env found in $root" >&2; exit 1; }
 set -a; . ./.env; set +a
+# The last `up` stops without FROST's two users (T115): check them before anything is deleted.
+bash infrastructure/frost/users.sh check
 
 dc() {
   docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml "$@"

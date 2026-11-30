@@ -6,8 +6,9 @@ from apps.environment.models import SensorStationLink
 
 
 class SensorStationLinkSyncSerializer(serializers.ModelSerializer):
-    """A station row as pulled to the phone (T078), read-only. The FROST ids and `metadata_json`
-    stay on the server: the phone never calls FROST."""
+    """A station row as pulled to the phone (T078), read-only. The phone subscribes to the
+    Datastream ids over MQTT (T115); it never calls FROST over HTTP. The Thing id and
+    `metadata_json` stay on the server."""
 
     geometry = GeoJSONField()
     transects = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
@@ -18,7 +19,6 @@ class SensorStationLinkSyncSerializer(serializers.ModelSerializer):
             "created_by",
             "updated_by",
             "sensorthings_thing_id",
-            "sensorthings_datastream_ids",
             "metadata_json",
         ]
 

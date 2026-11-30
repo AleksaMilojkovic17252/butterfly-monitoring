@@ -226,7 +226,8 @@ gets `null://` links. Instead, nginx rewrites the links in `/sta/` answers to th
 client used ([D-118](../DECISIONS.md), checked in T077). With an empty root URL,
 `mqtt_exposedEndpoints` must be set, or the service root answers 500. Inside Compose, the service
 root lists its entity sets as paths without a host (`/v1.1/Things`). Internal services reach FROST
-directly without auth.
+directly, and read without a login; since T115 writing needs one of FROST's two users
+([D-123](../DECISIONS.md), [mqtt.md](../setup/mqtt.md)).
 
 ## 6. pygeoapi as a bridge
 

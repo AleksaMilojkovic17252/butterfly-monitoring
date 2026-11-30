@@ -152,7 +152,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T112 | [#129](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/129) | Project members see each other's plants, habitat features and observations | P1 | could | T051, T052, T053, T054, T059, T062 | 6 d | done |
 | T113 | [#130](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/130) | Admin adds a butterfly observation to a visit, with photos | P1 | could | T043, T110, T111 | 3 d | done |
 | T114 | [#131](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/131) | Spatial index benchmark with a larger plant and habitat table | P1 | could | T071, T102 | 1 d | deferred |
-| T115 | [#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) | Live station values and survey-condition alerts on the phone over MQTT | P2 | must | T077, T078, T079, T080 | 3 d | todo |
+| T115 | [#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) | Live station values and survey-condition alerts on the phone over MQTT | P2 | must | T077, T078, T079, T080 | 3 d | in progress |
 
 ## Acceptance criteria
 
@@ -2350,7 +2350,7 @@ Why: T102 (D-111) found no benefit from a `geography` expression index or a `&&`
 Out of scope: more transects or visits (T102 covered those); general claims (one laptop, synthetic data); tests (D-021).
 
 ### T115 · Live station values and survey-condition alerts on the phone over MQTT
-[#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) · E12 · added 2026-11-25 during T076 · P2 · must · labels: `mobile`, `backend`, `infra`, `ogc`, `must` · implements F51 (reinstated) · est. 3 d · **todo**
+[#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) · E12 · added 2026-11-25 during T076 · P2 · must · labels: `mobile`, `backend`, `infra`, `ogc`, `must` · implements F51 (reinstated) · est. 3 d · **in progress**
 
 Depends on: T077, T078, T079, T080
 Notes: the last E12 ticket. F51 (MQTT) was removed in v4 (CONVENTIONS A.1); the developer reinstated it on 2026-11-25 during T076. During T076 the developer also chose to keep MQTT **on** from T077 (ports inside the Compose network only, see docs/standards/sensorthings.md §7); this ticket exposes it to the phone. The issue (#132) is created on GitHub by the developer.

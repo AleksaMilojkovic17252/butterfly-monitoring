@@ -120,6 +120,8 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   `push_track_points` for track points, and the REST `update_*` services with `None`. `made_at` is the mutation's `client_created_at` (`sync.handlers.current_client_time`). Django admin saves do not call it.
 - `apps/accounts/` has `OgcVerifyView` (`/api/v1/auth/verify`, T069, D-080): nginx `auth_request` calls it for `/ogc`, and
   `authentication.py` adds Basic auth with its own failed-login counter. Personal tokens (`rest_framework.authtoken`) are accepted there and by `GET /api/v1/stations` (T079) only.
+  Its 204 carries FROST's admin credential, which nginx sends for `/sta` (T115, D-123), so keep it closed from outside. `MqttVerifyView`
+  (`/api/v1/auth/mqtt-verify`) is the same for `/mqtt`: JWT only, any project member. Both answer 204, 401 or 403 only (nginx turns the rest into a 500).
 - Business rules go in `apps/<name>/services.py`. Views, serializers, admin and sync push all
   call these service functions; they do not hold rules themselves. Visibility goes through
   `projects.services.projects_for(user)`.

@@ -12,6 +12,15 @@ class IsAdminGroup(BasePermission):
         return is_admin(request.user)
 
 
+class IsMemberOfAnyProject(BasePermission):
+    """A logged-in user who can see at least one live project; admins see all of them."""
+
+    def has_permission(self, request, view):
+        from apps.projects.services import projects_for
+
+        return request.user.is_authenticated and projects_for(request.user).exists()
+
+
 def _project_id(request, obj=None):
     if obj is not None:
         return getattr(obj, "project_id", None)

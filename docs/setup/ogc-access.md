@@ -7,8 +7,10 @@ and nginx lets the request through. Researchers get 403, missing or bad credenti
 
 `/sta`, the SensorThings API (FROST-Server, T077, D-118), is closed the same way and takes the same
 credentials. Unlike `/ogc` it is **not read-only**: an admin can create, change and delete SensorThings
-entities through it. Containers on the Compose network reach FROST without credentials at
-`http://frost:8080/FROST-Server/v1.1`.
+entities through it. FROST has users of its own (T115, D-123, [mqtt.md](mqtt.md)): once Django accepts
+your credential, nginx sends FROST its admin user (`FROST_ADMIN_USER`) in its place. Containers on the
+Compose network can read FROST without credentials at `http://frost:8080/FROST-Server/v1.1`, but cannot
+write: that needs a FROST user.
 
 Three ways to send credentials, all in the `Authorization` header:
 
@@ -19,7 +21,8 @@ Three ways to send credentials, all in the `Authorization` header:
 | `Basic <base64 of email:password>` | Fallback for tools without a custom header. The password travels with every request. |
 
 A personal token opens **only** `/ogc`, `/sta` and `GET /api/v1/stations` (the sensor simulator, T079,
-[sensor-simulator.md](sensor-simulator.md)). It is not accepted by the sync or any other REST path.
+[sensor-simulator.md](sensor-simulator.md)). It is not accepted by the sync, any other REST path or
+`/mqtt`.
 
 ## Create and revoke a token
 
@@ -130,4 +133,6 @@ station, at the station point, with its newest Observation).
   process, and production runs two workers, so there the limit can be up to 10.
 - Browser-origin JavaScript clients (CORS) are not supported; use a desktop tool, a script or a server-side client.
 - nginx keeps the `Authorization` header as the cache key in a tmpfs (`/var/cache/nginx/auth`), so it never reaches the disk.
-- `/api/v1/auth/verify` answers 404 from outside: only nginx may call it.
+  The cached answer also holds FROST's admin credential (T115).
+- `/api/v1/auth/verify` answers 404 from outside: only nginx may call it. Its answer carries FROST's admin
+  credential for `/sta`.
