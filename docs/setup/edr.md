@@ -87,3 +87,72 @@ season to show the limit below, and expects 401 without the credential.
 | `weather-grid` extent | The advertised area is all of Europe (as every collection); the grid is much smaller |
 | `weather-grid/cube` | Send `datetime`: without it the answer is the whole season on every cell in the box (3 × 4 cells: 4.9 MB; the whole demo grid would be about 36 million values, not tried). A box outside the grid answers 500 |
 | `weather-grid`, times | A time with an offset (`+02:00`) answers 500; a window wholly outside the configured range 400 |
+
+## EDR snapshots for visits (T084)
+
+For each finished visit Django asks `weather-grid` for the weather halfway along the transect and stores three
+`edr` environmental snapshots next to the `manual` and `sensorthings` ones. Design and limits: D-128. The values are
+**simulated** (`is_simulated`), like the grid.
+
+| Row | Values (temperature, humidity, wind speed, solar radiation) |
+|---|---|
+| `start`, `end` | Linear between the hourly grid values around the visit's start or end |
+| `visit_mean` | Time-weighted mean of that line over the visit |
+
+`source_uri` is the query (internal address, from the whole hour before the visit to the whole hour after it);
+`raw_payload_json` holds it with the midpoint, the grid cell, the CoverageJSON answer and, on `start` and `end`, the
+hourly neighbours used. No station is named.
+
+**When:** after a visit's completion is committed (push, REST, `simulate_season`), beside the station values (T081).
+A failure is only logged (`grid values not fetched` in `$DC logs django`). A visit outside the grid's time range or
+a transect outside the grid gets no rows, with the same kind of line; so does every visit of another project.
+
+Django reaches pygeoapi at `PYGEOAPI_INTERNAL_URL` (default `http://pygeoapi:5000/ogc`, set only to change it).
+
+### Backfill
+
+```fish
+set P <uuid of the project the grid was exported for>
+$DC exec -u (id -u) -e HOME=/tmp django python manage.py fetch_edr_snapshots --missing --project $P
+$DC exec -u (id -u) -e HOME=/tmp django python manage.py fetch_edr_snapshots --visit <uuid>   # again, replaces
+```
+
+`--missing` takes the finished visits without `edr` rows. Those the grid cannot serve never get any, so every run
+lists them again. `--visit` may be repeated; `--timeout` is the seconds per request (default 10). Exit 1 when pygeoapi
+does not answer (the command stops) or any visit failed.
+
+**After exporting the grid again** `--missing` skips visits that have rows: name them with `--visit`. Django needs
+no restart, also after an export over another area. A refetch replaces the rows only when it stores values: a visit
+that is skipped, or finds no values, keeps its old ones.
+
+Rows of one visit:
+
+```fish
+echo "SELECT moment, temperature_c, relative_humidity_pct, wind_speed_m_s, solar_radiation_w_m2, is_simulated, source_uri
+FROM environmental_snapshot WHERE source_type = 'edr' AND survey_visit_id = '<visit uuid>' ORDER BY phenomenon_time_start, moment" |
+    $DC exec -T db sh -c 'psql -x -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+```
+
+### Export and comparison
+
+The admin export's `environmental_snapshots` ([geopackage.md](geopackage.md) shows the login) holds the `edr` rows
+with the others. The thesis comparison of manual, SensorThings and EDR temperature and wind per visit is a CSV and a
+notebook in `evaluation/edr/` (`evaluation/.venv`: [../../evaluation/interop/README.md](../../evaluation/interop/README.md)):
+
+```fish
+$DC exec -T db sh -c 'psql -X -q -v ON_ERROR_STOP=1 -v project="$1" -U "$POSTGRES_USER" -d "$POSTGRES_DB"' sh $P \
+    < evaluation/edr/manual_sta_edr.sql > evaluation/edr/manual-sta-edr.csv
+evaluation/.venv/bin/jupyter nbconvert --to notebook --execute --inplace evaluation/edr/manual-sta-edr.ipynb
+```
+
+### Troubleshooting
+
+| Message | Do |
+|---|---|
+| `pygeoapi at … cannot be reached` | `$DC ps`, start pygeoapi, then `fetch_edr_snapshots --missing` |
+| `the grid is not exported` | [Export the grid](#export-the-grid), then the backfill |
+| `the grid has no values at …, the start of the configured range` | Make `extents.temporal` of `weather-grid` match the export (above) |
+| `outside the weather grid's time range` | The visit is not in the exported season. Expected for live or later visits |
+| `the transect midpoint is outside the weather grid` | The grid covers one project. For that project, export again, then the backfill |
+| `no grid values in the window` | The file holds less than the configured range: export again or change the config |
+| `pygeoapi answered 500` | `$DC logs pygeoapi` |

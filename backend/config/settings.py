@@ -125,6 +125,8 @@ FROST_ADMIN_PASSWORD = os.environ.get("FROST_ADMIN_PASSWORD", "")
 STA_AT_OBSERVATION_SNAPSHOTS = (
     os.environ.get("STA_AT_OBSERVATION_SNAPSHOTS", "false").lower() == "true"
 )
+# pygeoapi as containers reach it, past nginx and its login; EDR snapshots (T084) read from it.
+PYGEOAPI_INTERNAL_URL = os.environ.get("PYGEOAPI_INTERNAL_URL", "http://pygeoapi:5000/ogc")
 
 # Photos live in MinIO and are reached only through Django (D-013).
 AWS_S3_ENDPOINT_URL = os.environ.get("AWS_S3_ENDPOINT_URL", "http://minio:9000")

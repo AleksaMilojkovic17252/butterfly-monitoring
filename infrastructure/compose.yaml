@@ -123,6 +123,8 @@ services:
       FROST_ADMIN_PASSWORD: ${FROST_ADMIN_PASSWORD:-}
       # Per-observation station snapshots (T081), off by default.
       STA_AT_OBSERVATION_SNAPSHOTS: ${STA_AT_OBSERVATION_SNAPSHOTS:-false}
+      # EDR snapshots (T084). No depends_on: a pygeoapi that is down is logged and backfilled.
+      PYGEOAPI_INTERNAL_URL: ${PYGEOAPI_INTERNAL_URL:-http://pygeoapi:5000/ogc}
     volumes:
       - staticfiles:/app/staticfiles
     depends_on:

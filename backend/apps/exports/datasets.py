@@ -358,7 +358,7 @@ SNAPSHOT_COLUMNS = (
     Column(
         "station_link_id",
         "station_link_id",
-        "Sensor station the values came from; empty for manual rows",
+        "Sensor station the values came from; empty for manual and edr rows",
     ),
     Column("retrieved_at", "retrieved_at"),
     Column("phenomenon_time_start", "phenomenon_time_start"),
@@ -376,7 +376,9 @@ SNAPSHOT_COLUMNS = (
         "raw_payload_json",
         "Source values kept as received, JSON; for manual rows the Beaufort force and the "
         "precipitation category, for sensorthings rows the station choice and the FROST "
-        "responses (at_observation rows: the neighbouring values)",
+        "responses (at_observation rows: the neighbouring values), for edr rows the query URL, "
+        "the transect midpoint, the grid cell and the CoverageJSON response (start and end rows: "
+        "also the hourly neighbours)",
     ),
 )
 

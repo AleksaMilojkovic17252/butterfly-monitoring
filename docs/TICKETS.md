@@ -121,7 +121,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T081 | [#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) | Environmental snapshots from SensorThings | P2 | must | T063, T079 | 2 d | done |
 | T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | done |
 | T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | done |
-| T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | todo |
+| T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | done |
 | T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | todo |
 | T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | todo |
 | T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | todo |
@@ -1738,15 +1738,19 @@ Note (T083, 2026-12-01): built as D-127; run and demo in `docs/setup/edr.md`. No
 Fixed after a code review (2026-12-01): the placeholder grid served constant values as weather, so it now has no weather variables (D-127 point 8); it is copied through a `.tmp` file; `edr-smoke.sh` stops with its message when the grid has nothing at the configured start (a 204); `sensorsim --help` shows its whole description. Checked on the stack after the fixes: a fresh start with no grid file, a July-only export (the script stops with the message), a full export without a restart, and `edr-smoke.sh` against the internal address (its 11 query checks pass; not re-run through nginx). The CITE finding needed no change (D-127 point 10).
 
 ### T084 · Weather for a visit via EDR
-[#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) · E13 · P2 · must · labels: `backend`, `ogc`, `must` · implements F53 · est. 1.5 d · **todo**
+[#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) · E13 · P2 · must · labels: `backend`, `ogc`, `must` · implements F53 · est. 1.5 d · **done**
 
 Depends on: T081, T083
 
-- [ ] The service calls pygeoapi internally (`http://pygeoapi/collections/weather-grid/position?coords=POINT(x y)&datetime=start/end&parameter-name=tas,hurs,wind_speed,rsds&f=json`), parses the CoverageJSON, and stores `visit_mean`, `start` and `end` snapshots with `source_type = edr`, `source_uri` = the query URL, and `is_simulated = true`.
-- [ ] Triggered like T081 (on commit plus a backfill command `fetch_edr_snapshots --missing`).
-- [ ] Export plus a notebook cell comparing manual vs STA vs EDR per visit (temperature and wind) for the thesis.
+- [x] The service calls pygeoapi internally (`http://pygeoapi/collections/weather-grid/position?coords=POINT(x y)&datetime=start/end&parameter-name=tas,hurs,wind_speed,rsds&f=json`), parses the CoverageJSON, and stores `visit_mean`, `start` and `end` snapshots with `source_type = edr`, `source_uri` = the query URL, and `is_simulated = true`.
+- [x] Triggered like T081 (on commit plus a backfill command `fetch_edr_snapshots --missing`).
+- [x] Export plus a notebook cell comparing manual vs STA vs EDR per visit (temperature and wind) for the thesis.
 
 Limitations: Real weather stays out (D-125): the visits, counts and manual weather of the simulated season come from `simweather` (D-018), so real weather for May–August would not match them. The manual vs STA vs EDR comparison runs on simulated data only; T117's real forecast is not part of it.
+
+Note (T084, 2026-12-01): built as D-128; run and demo in `docs/setup/edr.md`. The address is `http://pygeoapi:5000/ogc/…` (D-126 point 5) and the queried window is widened to whole hours (D-128 point 3). No criterion asks only for tests or CI. Checked by hand on the stack: one visit against the same query computed apart, a completion committed and rolled back, `--missing` twice on the demo project (28 stored, then 0; 6 visits were outside the grid's range and were listed each time; those test visits and their records were then soft-deleted at the developer's request, and a further run finds 0 visits), pygeoapi stopped (warning, exit 1), the SQL and the executed notebook (`evaluation/edr/`). The developer ran the admin export of the demo project's `environmental_snapshots` (2026-12-01): 29 `edr` rows each of `start`, `end` and `visit_mean`, all simulated, with the query URL in `source_uri`.
+
+Fixed after a code review (2026-12-01): the grid's axes are no longer cached per process (D-128 point 4); D-128 limit (c) now says that a skipped refetch keeps the old rows, and limit (d) names the phone's 20 s timeout; the notebook is formatted and lint-clean; the admin snapshot table's comment names `edr` rows. Checked after the fixes: the guard checks, two fetches in one process (each reads the axes), `--missing` (0 visits), and the notebook executed with the same table and figure. Left as it is: D-128 limit (b), and the `station_link` help text, which still names only manual rows (changing it needs a migration).
 
 ### T085 · Weather auto-fill in the app
 [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) · E13 · P2 · should · labels: `mobile`, `backend`, `should`, `p2-compat` · implements F55 · est. 2 d · **todo**

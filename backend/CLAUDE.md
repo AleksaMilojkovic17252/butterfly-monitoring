@@ -41,6 +41,10 @@ $DC exec django python manage.py recompute_flags --project <uuid>   # also redoe
 # Station snapshots (T081, D-121; docs/setup/sensor-simulator.md): sensorthings rows for finished visits, read from FROST.
 # --missing: visits without them; --visit <uuid> (repeatable) fetches again; --at-observation adds a row per observation.
 $DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --missing [--project <uuid>] [--timeout 10]
+
+# EDR snapshots (T084, D-128; docs/setup/edr.md): edr rows for finished visits, read from pygeoapi's weather-grid.
+# --missing: visits without them (those the grid cannot serve are listed every time); --visit <uuid> (repeatable) fetches again.
+$DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_edr_snapshots --missing [--project <uuid>] [--timeout 10]
 ```
 
 Dependencies are pip + `requirements.txt`, installed in the image: after a change, rebuild with
@@ -93,6 +97,11 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   `GET /api/v1/stations/{id}/latest` (T080, D-122) for the phone: project members, JWT; `services.latest_values` reads
   FROST at the time of the request. The view `geo.sensor_stations` (`environment/0005`) feeds the `sensor-stations`
   collection.
+- `apps/environment/edr.py` (T084, D-128) is the client of pygeoapi's `weather-grid` EDR collection (`PYGEOAPI_INTERNAL_URL`,
+  no credential; nothing is cached, so a new export counts at once). `edr_snapshots.py` queries it at the transect's midpoint and writes
+  the `edr` rows: `save_visit` calls it `on_commit` after the station fetch, and `fetch_edr_snapshots` directly. It reuses
+  `sta_snapshots` (`FETCHABLE_STATUSES`, `STORED`, `_interpolate`, `_field_values`) and, like it, must never run inside a
+  transaction.
 - `apps/exports/` (T064, D-077) builds the admin-only exports: `datasets.py` defines the datasets and columns, `writers.py` the
   CSV/GeoJSON/JSON streams, `service.py` is the single implementation (`export`, `bundle`) that the API views and T065's admin
   actions call. A new exportable table is a `Dataset` there, with `help_text` on its model fields. `geopackage.py` (T066, D-103) runs

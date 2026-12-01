@@ -202,7 +202,7 @@ class ObservationInline(admin.TabularInline):
 class EnvironmentalSnapshotInline(admin.TabularInline):
     """The visit's environmental snapshots, read-only and never edited by hand: manual rows are
     derived from the visit's weather when it is saved (T063), sensorthings rows are read from a
-    station (T081)."""
+    station (T081), edr rows from the weather grid at the transect's midpoint (T084)."""
 
     model = EnvironmentalSnapshot
     fk_name = "survey_visit"

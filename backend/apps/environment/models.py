@@ -28,8 +28,9 @@ class EnvironmentalSnapshot(models.Model):
     """Environmental values stored with a visit or an observation (T063), so an analysis can be
     repeated even if a remote source changes. Manual rows come from the visit's own start and end
     weather (`services.refresh_manual_snapshots`); SensorThings rows come from a sensor station's
-    values in FROST (`sta_snapshots`, T081) and name it in `station_link`. EDR rows are T084.
-    Server-only derived data: not a `SyncableModel`, no trigger, no history.
+    values in FROST (`sta_snapshots`, T081) and name it in `station_link`; EDR rows come from
+    pygeoapi's `weather-grid` collection at the transect's midpoint (`edr_snapshots`, T084) and name
+    no station. Server-only derived data: not a `SyncableModel`, no trigger, no history.
     """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

@@ -87,6 +87,11 @@ $DC run --rm --build -u $(id -u) sensor-sim export-grid --resolution 250m --from
 # Station snapshots for finished visits (T081, D-121): fetched on completion; this fills the gaps or fetches again.
 $DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --missing [--project <uuid>]   # or --visit <uuid>; --at-observation
 
+# EDR snapshots for finished visits (T084, D-128; docs/setup/edr.md): `edr` rows from `weather-grid`, fetched on completion;
+# this fills the gaps or fetches again. Needs the exported grid. Comparison: evaluation/edr/ (SQL to CSV, then the notebook).
+$DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_edr_snapshots --missing [--project <uuid>]   # or --visit <uuid>
+evaluation/.venv/bin/jupyter nbconvert --to notebook --execute --inplace evaluation/edr/manual-sta-edr.ipynb
+
 # OGC collections, filters and paging (T068). OGC_AUTH is an admin credential (T069; docs/setup/ogc-access.md)
 OGC_AUTH='Token <key>' scripts/ogc-smoke.sh [base-url]
 
