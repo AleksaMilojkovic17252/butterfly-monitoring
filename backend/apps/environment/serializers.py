@@ -94,3 +94,63 @@ class StationLatestSerializer(serializers.Serializer):
     values = StationValueSerializer(
         many=True, help_text="One row per observed property; empty when not registered"
     )
+
+
+class CurrentWeatherQuerySerializer(serializers.Serializer):
+    transect = serializers.UUIDField()
+    time = serializers.DateTimeField(required=False)
+
+    def validate_time(self, value):
+        # At the ends of the datetime range, taking the window off the time overflows.
+        if not 1900 <= value.year <= 2100:
+            raise serializers.ValidationError("Use a year from 1900 to 2100.")
+        return value
+
+
+class WeatherStationSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    code = serializers.CharField()
+    name = serializers.CharField()
+
+
+class WeatherWindowSerializer(serializers.Serializer):
+    start = serializers.DateTimeField()
+    end = serializers.DateTimeField()
+
+
+class CurrentWeatherSerializer(serializers.Serializer):
+    """The weather at a transect for the app's auto-fill (T085), as
+    `weather_now.current_weather` builds it. Any value may be null."""
+
+    temperature_c = serializers.FloatField(allow_null=True, help_text="Air temperature, °C")
+    wind_ms = serializers.FloatField(allow_null=True, help_text="Wind speed, m/s")
+    wind_beaufort = serializers.IntegerField(
+        allow_null=True, help_text="Wind force from `wind_ms`, Beaufort 0-12"
+    )
+    cloud_cover_pct_estimate = serializers.IntegerField(
+        allow_null=True,
+        help_text="Cloud cover in %, in steps of 10, estimated from solar radiation; null with "
+        "the sun below 10°",
+    )
+    # Not a ChoiceField: the OpenAPI schema already has enums for other fields named `source`.
+    source = serializers.CharField(
+        allow_null=True,
+        help_text="The EDR collection asked, `weather-stations` or `weather-grid`; null when "
+        "none covers the transect",
+    )
+    station = WeatherStationSerializer(allow_null=True, help_text="Null without a station")
+    selection = serializers.ChoiceField(
+        choices=["linked-habitat", "linked-nearest", "nearest-5km"],
+        allow_null=True,
+        help_text="How the station was chosen (T081)",
+    )
+    window = WeatherWindowSerializer(help_text="The 30 minutes before the asked time")
+    query_url = serializers.CharField(
+        allow_null=True,
+        help_text="The EDR query behind the values (internal address). The grid's covers the "
+        "whole hours around the window.",
+    )
+    simulated = serializers.BooleanField(help_text="Always true: the sensors are simulated")
+    reason = serializers.CharField(
+        allow_null=True, help_text="Why there are no values; null when there are some"
+    )

@@ -156,3 +156,49 @@ evaluation/.venv/bin/jupyter nbconvert --to notebook --execute --inplace evaluat
 | `the transect midpoint is outside the weather grid` | The grid covers one project. For that project, export again, then the backfill |
 | `no grid values in the window` | The file holds less than the configured range: export again or change the config |
 | `pygeoapi answered 500` | `$DC logs pygeoapi` |
+
+## Auto-fill (T085)
+
+The start-visit and finish forms have an **Auto-fill weather** button while the phone has a network. It asks Django
+for the weather at the transect now, and Django asks EDR: the last 30 minutes of the transect's station
+(`weather-stations`, chosen as for the station snapshots), or, with no station, `weather-grid` at the transect's
+midpoint when the grid covers that time and place. Temperature, wind (Beaufort) and cloud cover are filled;
+precipitation never. All values are **simulated**, and cloud cover is an **estimate** from solar radiation, empty
+while the sun is below 10° (on 1 December at 45° N, outside about 08:20–14:40 local). Design and checks: D-129.
+
+For a station with values *now*, run the simulator's live mode ([sensor-simulator.md](sensor-simulator.md)):
+
+```fish
+$DC --profile live up -d --build sensor-sim   # a value per Datastream every 10 min
+$DC --profile live stop sensor-sim            # ends it
+```
+
+`GET /api/v1/weather/current?transect=<uuid>&time=<iso>` takes the JWT of a member of the transect's project (an
+admin counts as one); `time` is optional and defaults to now, and an offset's `+` must be encoded (`--data-urlencode`
+does it).
+
+```fish
+read -P 'Email: ' email
+read -s -P 'Password: ' password
+set jwt (curl -sS http://localhost:8080/api/v1/auth/login --data-urlencode email=$email --data-urlencode password=$password \
+    | python3 -c 'import json,sys; print(json.load(sys.stdin)["access"])')
+set T <transect uuid>
+set url http://localhost:8080/api/v1/weather/current
+curl -sS -G $url -H "Authorization: Bearer $jwt" --data-urlencode transect=$T | python3 -m json.tool
+curl -sS -G $url -H "Authorization: Bearer $jwt" --data-urlencode transect=$T \
+    --data-urlencode time=2026-07-15T08:30:00Z | python3 -m json.tool
+```
+
+| Answer | When |
+|---|---|
+| Values, `source: weather-stations` | A station for the transect with values in the window |
+| Values, `source: weather-grid` | No station; `time` and the transect midpoint inside the grid |
+| 200, `reason: No station near this transect` | No station, and the grid does not cover the time or the place |
+| 200, `reason: No values in the last 30 minutes` | The station or the grid has nothing: is live mode on? |
+| 400 | `transect` missing, or `time` not a time or outside the years 1900 to 2100 |
+| 404 | Not a transect of your projects |
+| 503 `Weather server not answering` | pygeoapi or FROST does not answer, or pygeoapi answers 5xx |
+| 502 | pygeoapi answers another error, for example the grid is not exported: `$DC logs django` |
+
+What the visit keeps is `weather_source_start` and `weather_source_end`: `edr_autofill`, or `edr_autofill_edited`
+after a hand change; empty means typed by hand.

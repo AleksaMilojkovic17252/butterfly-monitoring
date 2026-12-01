@@ -420,6 +420,11 @@ class VisitRepository {
         current.zeroObservationConfirmed,
         values.zeroObservationConfirmed,
       );
+      addIfChanged(
+        'weather_source_end',
+        current.weatherSourceEnd,
+        values.weatherSourceEnd,
+      );
 
       await _sync.write(
         projectId: current.projectId,
@@ -439,6 +444,7 @@ class VisitRepository {
               cloudCoverEndPct: Value(values.cloudCoverEndPct),
               weatherMissingReason: Value(reason),
               zeroObservationConfirmed: Value(values.zeroObservationConfirmed),
+              weatherSourceEnd: Value(values.weatherSourceEnd),
             ),
           );
         },
@@ -706,6 +712,7 @@ class VisitRepository {
           precipitation: 'none',
           notes: note,
           weatherSuitable: null,
+          weatherSource: null,
         ),
         status: 'cancelled',
         startedAt: null,
@@ -1104,6 +1111,7 @@ class VisitRepository {
       precipitation: Value(values.precipitation),
       notes: Value(values.notes),
       weatherSuitable: Value(values.weatherSuitable),
+      weatherSourceStart: Value(values.weatherSource),
       status: Value(status),
       startedAt: Value(startedAt),
       cancelReason: Value(cancelReason),

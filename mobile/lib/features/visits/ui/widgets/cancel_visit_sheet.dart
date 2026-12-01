@@ -123,9 +123,7 @@ class _CancelVisitSheetState extends State<CancelVisitSheet> {
                             note: _note.text.trim(),
                           )),
                     child: Text(
-                      _onlyNotConducted
-                          ? 'Record as not conducted'
-                          : 'Cancel visit',
+                      _onlyNotConducted ? 'Not conducted' : 'Cancel visit',
                     ),
                   ),
                 ),

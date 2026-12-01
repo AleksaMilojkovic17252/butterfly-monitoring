@@ -1776,6 +1776,28 @@ class $SurveyVisitsTable extends SurveyVisits
         requiredDuringInsert: false,
         defaultValue: const Constant(''),
       );
+  static const VerificationMeta _weatherSourceStartMeta =
+      const VerificationMeta('weatherSourceStart');
+  @override
+  late final GeneratedColumn<String> weatherSourceStart =
+      GeneratedColumn<String>(
+        'weather_source_start',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _weatherSourceEndMeta = const VerificationMeta(
+    'weatherSourceEnd',
+  );
+  @override
+  late final GeneratedColumn<String> weatherSourceEnd = GeneratedColumn<String>(
+    'weather_source_end',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _zeroObservationConfirmedMeta =
       const VerificationMeta('zeroObservationConfirmed');
   @override
@@ -1916,6 +1938,8 @@ class $SurveyVisitsTable extends SurveyVisits
     precipitation,
     weatherSuitable,
     weatherMissingReason,
+    weatherSourceStart,
+    weatherSourceEnd,
     zeroObservationConfirmed,
     notes,
     status,
@@ -2155,6 +2179,24 @@ class $SurveyVisitsTable extends SurveyVisits
         ),
       );
     }
+    if (data.containsKey('weather_source_start')) {
+      context.handle(
+        _weatherSourceStartMeta,
+        weatherSourceStart.isAcceptableOrUnknown(
+          data['weather_source_start']!,
+          _weatherSourceStartMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weather_source_end')) {
+      context.handle(
+        _weatherSourceEndMeta,
+        weatherSourceEnd.isAcceptableOrUnknown(
+          data['weather_source_end']!,
+          _weatherSourceEndMeta,
+        ),
+      );
+    }
     if (data.containsKey('zero_observation_confirmed')) {
       context.handle(
         _zeroObservationConfirmedMeta,
@@ -2342,6 +2384,14 @@ class $SurveyVisitsTable extends SurveyVisits
         DriftSqlType.string,
         data['${effectivePrefix}weather_missing_reason'],
       )!,
+      weatherSourceStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}weather_source_start'],
+      ),
+      weatherSourceEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}weather_source_end'],
+      ),
       zeroObservationConfirmed: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}zero_observation_confirmed'],
@@ -2434,6 +2484,12 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
   final String precipitation;
   final bool? weatherSuitable;
   final String weatherMissingReason;
+
+  /// Where the start and the end weather came from (T085): the codes of
+  /// `features/visits/domain/weather_source.dart` or `manual`; null means
+  /// manual.
+  final String? weatherSourceStart;
+  final String? weatherSourceEnd;
   final bool zeroObservationConfirmed;
   final String notes;
   final String status;
@@ -2475,6 +2531,8 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
     required this.precipitation,
     this.weatherSuitable,
     required this.weatherMissingReason,
+    this.weatherSourceStart,
+    this.weatherSourceEnd,
     required this.zeroObservationConfirmed,
     required this.notes,
     required this.status,
@@ -2547,6 +2605,12 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
       map['weather_suitable'] = Variable<bool>(weatherSuitable);
     }
     map['weather_missing_reason'] = Variable<String>(weatherMissingReason);
+    if (!nullToAbsent || weatherSourceStart != null) {
+      map['weather_source_start'] = Variable<String>(weatherSourceStart);
+    }
+    if (!nullToAbsent || weatherSourceEnd != null) {
+      map['weather_source_end'] = Variable<String>(weatherSourceEnd);
+    }
     map['zero_observation_confirmed'] = Variable<bool>(
       zeroObservationConfirmed,
     );
@@ -2620,6 +2684,12 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
           ? const Value.absent()
           : Value(weatherSuitable),
       weatherMissingReason: Value(weatherMissingReason),
+      weatherSourceStart: weatherSourceStart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weatherSourceStart),
+      weatherSourceEnd: weatherSourceEnd == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weatherSourceEnd),
       zeroObservationConfirmed: Value(zeroObservationConfirmed),
       notes: Value(notes),
       status: Value(status),
@@ -2673,6 +2743,10 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
       weatherMissingReason: serializer.fromJson<String>(
         json['weatherMissingReason'],
       ),
+      weatherSourceStart: serializer.fromJson<String?>(
+        json['weatherSourceStart'],
+      ),
+      weatherSourceEnd: serializer.fromJson<String?>(json['weatherSourceEnd']),
       zeroObservationConfirmed: serializer.fromJson<bool>(
         json['zeroObservationConfirmed'],
       ),
@@ -2719,6 +2793,8 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
       'precipitation': serializer.toJson<String>(precipitation),
       'weatherSuitable': serializer.toJson<bool?>(weatherSuitable),
       'weatherMissingReason': serializer.toJson<String>(weatherMissingReason),
+      'weatherSourceStart': serializer.toJson<String?>(weatherSourceStart),
+      'weatherSourceEnd': serializer.toJson<String?>(weatherSourceEnd),
       'zeroObservationConfirmed': serializer.toJson<bool>(
         zeroObservationConfirmed,
       ),
@@ -2761,6 +2837,8 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
     String? precipitation,
     Value<bool?> weatherSuitable = const Value.absent(),
     String? weatherMissingReason,
+    Value<String?> weatherSourceStart = const Value.absent(),
+    Value<String?> weatherSourceEnd = const Value.absent(),
     bool? zeroObservationConfirmed,
     String? notes,
     String? status,
@@ -2820,6 +2898,12 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
         ? weatherSuitable.value
         : this.weatherSuitable,
     weatherMissingReason: weatherMissingReason ?? this.weatherMissingReason,
+    weatherSourceStart: weatherSourceStart.present
+        ? weatherSourceStart.value
+        : this.weatherSourceStart,
+    weatherSourceEnd: weatherSourceEnd.present
+        ? weatherSourceEnd.value
+        : this.weatherSourceEnd,
     zeroObservationConfirmed:
         zeroObservationConfirmed ?? this.zeroObservationConfirmed,
     notes: notes ?? this.notes,
@@ -2902,6 +2986,12 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
       weatherMissingReason: data.weatherMissingReason.present
           ? data.weatherMissingReason.value
           : this.weatherMissingReason,
+      weatherSourceStart: data.weatherSourceStart.present
+          ? data.weatherSourceStart.value
+          : this.weatherSourceStart,
+      weatherSourceEnd: data.weatherSourceEnd.present
+          ? data.weatherSourceEnd.value
+          : this.weatherSourceEnd,
       zeroObservationConfirmed: data.zeroObservationConfirmed.present
           ? data.zeroObservationConfirmed.value
           : this.zeroObservationConfirmed,
@@ -2952,6 +3042,8 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
           ..write('precipitation: $precipitation, ')
           ..write('weatherSuitable: $weatherSuitable, ')
           ..write('weatherMissingReason: $weatherMissingReason, ')
+          ..write('weatherSourceStart: $weatherSourceStart, ')
+          ..write('weatherSourceEnd: $weatherSourceEnd, ')
           ..write('zeroObservationConfirmed: $zeroObservationConfirmed, ')
           ..write('notes: $notes, ')
           ..write('status: $status, ')
@@ -2994,6 +3086,8 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
     precipitation,
     weatherSuitable,
     weatherMissingReason,
+    weatherSourceStart,
+    weatherSourceEnd,
     zeroObservationConfirmed,
     notes,
     status,
@@ -3035,6 +3129,8 @@ class SurveyVisit extends DataClass implements Insertable<SurveyVisit> {
           other.precipitation == this.precipitation &&
           other.weatherSuitable == this.weatherSuitable &&
           other.weatherMissingReason == this.weatherMissingReason &&
+          other.weatherSourceStart == this.weatherSourceStart &&
+          other.weatherSourceEnd == this.weatherSourceEnd &&
           other.zeroObservationConfirmed == this.zeroObservationConfirmed &&
           other.notes == this.notes &&
           other.status == this.status &&
@@ -3074,6 +3170,8 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
   final Value<String> precipitation;
   final Value<bool?> weatherSuitable;
   final Value<String> weatherMissingReason;
+  final Value<String?> weatherSourceStart;
+  final Value<String?> weatherSourceEnd;
   final Value<bool> zeroObservationConfirmed;
   final Value<String> notes;
   final Value<String> status;
@@ -3112,6 +3210,8 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
     this.precipitation = const Value.absent(),
     this.weatherSuitable = const Value.absent(),
     this.weatherMissingReason = const Value.absent(),
+    this.weatherSourceStart = const Value.absent(),
+    this.weatherSourceEnd = const Value.absent(),
     this.zeroObservationConfirmed = const Value.absent(),
     this.notes = const Value.absent(),
     this.status = const Value.absent(),
@@ -3151,6 +3251,8 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
     this.precipitation = const Value.absent(),
     this.weatherSuitable = const Value.absent(),
     this.weatherMissingReason = const Value.absent(),
+    this.weatherSourceStart = const Value.absent(),
+    this.weatherSourceEnd = const Value.absent(),
     this.zeroObservationConfirmed = const Value.absent(),
     this.notes = const Value.absent(),
     this.status = const Value.absent(),
@@ -3195,6 +3297,8 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
     Expression<String>? precipitation,
     Expression<bool>? weatherSuitable,
     Expression<String>? weatherMissingReason,
+    Expression<String>? weatherSourceStart,
+    Expression<String>? weatherSourceEnd,
     Expression<bool>? zeroObservationConfirmed,
     Expression<String>? notes,
     Expression<String>? status,
@@ -3236,6 +3340,9 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
       if (weatherSuitable != null) 'weather_suitable': weatherSuitable,
       if (weatherMissingReason != null)
         'weather_missing_reason': weatherMissingReason,
+      if (weatherSourceStart != null)
+        'weather_source_start': weatherSourceStart,
+      if (weatherSourceEnd != null) 'weather_source_end': weatherSourceEnd,
       if (zeroObservationConfirmed != null)
         'zero_observation_confirmed': zeroObservationConfirmed,
       if (notes != null) 'notes': notes,
@@ -3278,6 +3385,8 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
     Value<String>? precipitation,
     Value<bool?>? weatherSuitable,
     Value<String>? weatherMissingReason,
+    Value<String?>? weatherSourceStart,
+    Value<String?>? weatherSourceEnd,
     Value<bool>? zeroObservationConfirmed,
     Value<String>? notes,
     Value<String>? status,
@@ -3317,6 +3426,8 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
       precipitation: precipitation ?? this.precipitation,
       weatherSuitable: weatherSuitable ?? this.weatherSuitable,
       weatherMissingReason: weatherMissingReason ?? this.weatherMissingReason,
+      weatherSourceStart: weatherSourceStart ?? this.weatherSourceStart,
+      weatherSourceEnd: weatherSourceEnd ?? this.weatherSourceEnd,
       zeroObservationConfirmed:
           zeroObservationConfirmed ?? this.zeroObservationConfirmed,
       notes: notes ?? this.notes,
@@ -3419,6 +3530,12 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
         weatherMissingReason.value,
       );
     }
+    if (weatherSourceStart.present) {
+      map['weather_source_start'] = Variable<String>(weatherSourceStart.value);
+    }
+    if (weatherSourceEnd.present) {
+      map['weather_source_end'] = Variable<String>(weatherSourceEnd.value);
+    }
     if (zeroObservationConfirmed.present) {
       map['zero_observation_confirmed'] = Variable<bool>(
         zeroObservationConfirmed.value,
@@ -3484,6 +3601,8 @@ class SurveyVisitsCompanion extends UpdateCompanion<SurveyVisit> {
           ..write('precipitation: $precipitation, ')
           ..write('weatherSuitable: $weatherSuitable, ')
           ..write('weatherMissingReason: $weatherMissingReason, ')
+          ..write('weatherSourceStart: $weatherSourceStart, ')
+          ..write('weatherSourceEnd: $weatherSourceEnd, ')
           ..write('zeroObservationConfirmed: $zeroObservationConfirmed, ')
           ..write('notes: $notes, ')
           ..write('status: $status, ')
@@ -22582,6 +22701,8 @@ typedef $$SurveyVisitsTableCreateCompanionBuilder =
       Value<String> precipitation,
       Value<bool?> weatherSuitable,
       Value<String> weatherMissingReason,
+      Value<String?> weatherSourceStart,
+      Value<String?> weatherSourceEnd,
       Value<bool> zeroObservationConfirmed,
       Value<String> notes,
       Value<String> status,
@@ -22622,6 +22743,8 @@ typedef $$SurveyVisitsTableUpdateCompanionBuilder =
       Value<String> precipitation,
       Value<bool?> weatherSuitable,
       Value<String> weatherMissingReason,
+      Value<String?> weatherSourceStart,
+      Value<String?> weatherSourceEnd,
       Value<bool> zeroObservationConfirmed,
       Value<String> notes,
       Value<String> status,
@@ -22897,6 +23020,16 @@ class $$SurveyVisitsTableFilterComposer
 
   ColumnFilters<String> get weatherMissingReason => $composableBuilder(
     column: $table.weatherMissingReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get weatherSourceStart => $composableBuilder(
+    column: $table.weatherSourceStart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get weatherSourceEnd => $composableBuilder(
+    column: $table.weatherSourceEnd,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -23229,6 +23362,16 @@ class $$SurveyVisitsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get weatherSourceStart => $composableBuilder(
+    column: $table.weatherSourceStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get weatherSourceEnd => $composableBuilder(
+    column: $table.weatherSourceEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get zeroObservationConfirmed => $composableBuilder(
     column: $table.zeroObservationConfirmed,
     builder: (column) => ColumnOrderings(column),
@@ -23443,6 +23586,16 @@ class $$SurveyVisitsTableAnnotationComposer
 
   GeneratedColumn<String> get weatherMissingReason => $composableBuilder(
     column: $table.weatherMissingReason,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get weatherSourceStart => $composableBuilder(
+    column: $table.weatherSourceStart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get weatherSourceEnd => $composableBuilder(
+    column: $table.weatherSourceEnd,
     builder: (column) => column,
   );
 
@@ -23694,6 +23847,8 @@ class $$SurveyVisitsTableTableManager
                 Value<String> precipitation = const Value.absent(),
                 Value<bool?> weatherSuitable = const Value.absent(),
                 Value<String> weatherMissingReason = const Value.absent(),
+                Value<String?> weatherSourceStart = const Value.absent(),
+                Value<String?> weatherSourceEnd = const Value.absent(),
                 Value<bool> zeroObservationConfirmed = const Value.absent(),
                 Value<String> notes = const Value.absent(),
                 Value<String> status = const Value.absent(),
@@ -23732,6 +23887,8 @@ class $$SurveyVisitsTableTableManager
                 precipitation: precipitation,
                 weatherSuitable: weatherSuitable,
                 weatherMissingReason: weatherMissingReason,
+                weatherSourceStart: weatherSourceStart,
+                weatherSourceEnd: weatherSourceEnd,
                 zeroObservationConfirmed: zeroObservationConfirmed,
                 notes: notes,
                 status: status,
@@ -23772,6 +23929,8 @@ class $$SurveyVisitsTableTableManager
                 Value<String> precipitation = const Value.absent(),
                 Value<bool?> weatherSuitable = const Value.absent(),
                 Value<String> weatherMissingReason = const Value.absent(),
+                Value<String?> weatherSourceStart = const Value.absent(),
+                Value<String?> weatherSourceEnd = const Value.absent(),
                 Value<bool> zeroObservationConfirmed = const Value.absent(),
                 Value<String> notes = const Value.absent(),
                 Value<String> status = const Value.absent(),
@@ -23810,6 +23969,8 @@ class $$SurveyVisitsTableTableManager
                 precipitation: precipitation,
                 weatherSuitable: weatherSuitable,
                 weatherMissingReason: weatherMissingReason,
+                weatherSourceStart: weatherSourceStart,
+                weatherSourceEnd: weatherSourceEnd,
                 zeroObservationConfirmed: zeroObservationConfirmed,
                 notes: notes,
                 status: status,

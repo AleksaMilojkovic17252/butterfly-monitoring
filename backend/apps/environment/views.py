@@ -1,10 +1,12 @@
-"""Read-only station endpoints: the list the sensor simulator reads (T079, D-120; admins only) and
-a station's latest values for the phone (T080, D-122; any member of its project).
+"""Read-only station and weather endpoints: the list the sensor simulator reads (T079, D-120; admins
+only), a station's latest values for the phone (T080, D-122; any member of its project) and the
+weather at a transect for the app's auto-fill (T085, D-129; any member of its project).
 """
 
 import logging
 
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status
@@ -16,15 +18,18 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from apps.accounts.permissions import IsAdminGroup
-from apps.environment import frost, services
+from apps.environment import edr, frost, services, weather_now
 from apps.environment.models import SensorStationLink
 from apps.environment.serializers import (
+    CurrentWeatherQuerySerializer,
+    CurrentWeatherSerializer,
     StationLatestSerializer,
     StationListQuerySerializer,
     StationListSerializer,
 )
 from apps.projects.models import Project
 from apps.projects.services import projects_for
+from apps.transects.services import transects_for
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +47,18 @@ class SensorServerFailed(APIException):
     status_code = status.HTTP_502_BAD_GATEWAY
     default_detail = "Sensor server answered with an error"
     default_code = "sensor_server_error"
+
+
+class WeatherServerUnreachable(APIException):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    default_detail = "Weather server not answering"
+    default_code = "weather_server_unreachable"
+
+
+class WeatherServerFailed(APIException):
+    status_code = status.HTTP_502_BAD_GATEWAY
+    default_detail = "Weather server answered with an error"
+    default_code = "weather_server_error"
 
 
 class StationListView(APIView):
@@ -110,3 +127,37 @@ class StationLatestView(APIView):
             "values": values or [],
         }
         return Response(StationLatestSerializer(body).data)
+
+
+class CurrentWeatherView(APIView):
+    # As `StationLatestView`: JWT, and a transect of a project the user is not a member of is 404.
+
+    @extend_schema(
+        parameters=[
+            OpenApiParameter("transect", OpenApiTypes.UUID, required=True),
+            OpenApiParameter("time", OpenApiTypes.DATETIME, description="Default: now"),
+        ],
+        responses=CurrentWeatherSerializer,
+        description="The weather of the last 30 minutes at the transect's station, read through "
+        "OGC API - EDR, for the app's auto-fill; with no station, from the weather grid. All "
+        "values are simulated. 200 with `reason` when there is nothing to give, 503 when the EDR "
+        "server or the sensor server does not answer, 502 when the EDR server answers with "
+        "another error.",
+    )
+    def get(self, request):
+        query = CurrentWeatherQuerySerializer(data=request.query_params)
+        query.is_valid(raise_exception=True)
+        transect = get_object_or_404(
+            transects_for(request.user).select_related("project"),
+            pk=query.validated_data["transect"],
+        )
+        at = query.validated_data.get("time") or timezone.now()
+        try:
+            weather = weather_now.current_weather(transect, at)
+        except edr.EdrError as error:
+            logger.warning("transect %s: current weather not read: %s", transect.pk, error)
+            # pygeoapi answers 5xx when FROST, which it reads, does not answer.
+            if isinstance(error, edr.EdrUnreachable) or (error.status or 0) >= 500:
+                raise WeatherServerUnreachable() from error
+            raise WeatherServerFailed() from error
+        return Response(CurrentWeatherSerializer(weather).data)

@@ -5,10 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/db/app_database.dart';
 import 'package:mobile/features/stations/data/station_api.dart';
+import 'package:mobile/features/stations/domain/current_weather.dart';
 import 'package:mobile/features/stations/domain/station_latest.dart';
 
 /// Sensor stations (T080): the rows pull wrote to this phone, read-only, and
-/// their latest values, which are only asked from the server.
+/// their latest values, which are only asked from the server. Also the weather
+/// at a transect (T085), asked from the server in the same way.
 class StationRepository {
   StationRepository(this._db, this._api);
   final AppDatabase _db;
@@ -16,6 +18,18 @@ class StationRepository {
 
   /// For a failure that has no better sentence.
   static const _failedMessage = 'Could not load the latest values.';
+
+  /// Auto-fill without a connection (T085).
+  static const _weatherOfflineMessage = 'Auto-fill needs a connection';
+
+  /// The failures that mean the server could not be reached, or did not answer
+  /// in time.
+  static const _noConnection = {
+    DioExceptionType.connectionError,
+    DioExceptionType.connectionTimeout,
+    DioExceptionType.sendTimeout,
+    DioExceptionType.receiveTimeout,
+  };
 
   /// The project's live stations by code, inactive ones included (the map
   /// shows those greyed out).
@@ -41,8 +55,7 @@ class StationRepository {
   Future<StationLatest> latest(String stationId) async {
     try {
       // With no network at all, say so at once instead of after a timeout.
-      final connections = await Connectivity().checkConnectivity();
-      if (connections.every((c) => c == ConnectivityResult.none)) {
+      if (await _hasNoNetwork()) {
         return const StationLatest.unavailable(StationLatest.offlineMessage);
       }
       final reply = await _api.latest(stationId);
@@ -62,16 +75,48 @@ class StationRepository {
     }
   }
 
+  /// The weather at the transect [transectId] right now, from the server
+  /// (T085), for the Auto-fill button of the visit forms.
+  ///
+  /// Never throws: every failure becomes a [CurrentWeather.unavailable] with a
+  /// sentence, as for [latest].
+  Future<CurrentWeather> currentWeather(String transectId) async {
+    try {
+      if (await _hasNoNetwork()) {
+        return const CurrentWeather.unavailable(_weatherOfflineMessage);
+      }
+      return await _api.currentWeather(transectId);
+    } on DioException catch (e) {
+      return CurrentWeather.unavailable(_weatherFailure(e));
+    } catch (e) {
+      // Something unexpected, for example an answer that is not the server's.
+      debugPrint('Could not read the current weather: $e');
+      return const CurrentWeather.unavailable('Could not load the weather.');
+    }
+  }
+
+  /// True when the phone has no network at all.
+  Future<bool> _hasNoNetwork() async {
+    final connections = await Connectivity().checkConnectivity();
+    return connections.every((c) => c == ConnectivityResult.none);
+  }
+
+  /// What a failed weather request means for the person filling in the form.
+  String _weatherFailure(DioException e) {
+    if (_noConnection.contains(e.type)) return _weatherOfflineMessage;
+    final status = e.response?.statusCode;
+    return switch (status) {
+      // The server is fine, a weather server behind it is not.
+      503 => 'Weather server is not answering',
+      404 => 'Transect not found',
+      null => 'Could not load the weather.',
+      _ => 'Server answered $status',
+    };
+  }
+
   /// What a failed request means for the person looking at the station.
   StationLatest _unavailable(DioException e) {
-    // The server could not be reached, or did not answer in time.
-    const noConnection = {
-      DioExceptionType.connectionError,
-      DioExceptionType.connectionTimeout,
-      DioExceptionType.sendTimeout,
-      DioExceptionType.receiveTimeout,
-    };
-    if (noConnection.contains(e.type)) {
+    if (_noConnection.contains(e.type)) {
       return const StationLatest.unavailable(StationLatest.offlineMessage);
     }
     final status = e.response?.statusCode;

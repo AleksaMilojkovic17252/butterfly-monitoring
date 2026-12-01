@@ -35,6 +35,14 @@ class Precipitation(models.TextChoices):
     RAIN = "rain", "Rain"
 
 
+class WeatherSource(models.TextChoices):
+    """Where one set (start or end) of a visit's weather came from (T085). Empty means manual."""
+
+    MANUAL = "manual", "Manual"
+    EDR_AUTOFILL = "edr_autofill", "Auto-filled (EDR)"
+    EDR_AUTOFILL_EDITED = "edr_autofill_edited", "Auto-filled (EDR), then edited"
+
+
 def visit_outcome(status, cancel_reason, zero_observation_confirmed):
     """What a visit came to, for exports (T064) and the admin: `completed_with_records`,
     `true_zero`, `cancelled:<reason>`, or "" while it is a draft or in progress.
@@ -167,6 +175,22 @@ class SurveyVisit(SyncableModel):
     weather_missing_reason = models.CharField(
         max_length=200, blank=True, help_text="Why the weather was not recorded, if it was not"
     )
+    weather_source_start = models.CharField(
+        max_length=20,
+        choices=WeatherSource.choices,
+        null=True,
+        blank=True,
+        help_text="Where the start weather came from: manual, edr_autofill or "
+        "edr_autofill_edited; empty means manual",
+    )
+    weather_source_end = models.CharField(
+        max_length=20,
+        choices=WeatherSource.choices,
+        null=True,
+        blank=True,
+        help_text="Where the end weather came from: manual, edr_autofill or "
+        "edr_autofill_edited; empty means manual",
+    )
     zero_observation_confirmed = models.BooleanField(
         default=False,
         help_text="Observer confirmed a finished visit with no butterflies (a true zero)",
@@ -230,6 +254,16 @@ class SurveyVisit(SyncableModel):
             models.CheckConstraint(
                 condition=models.Q(survey_method__in=SurveyMethod.values),
                 name="visit_survey_method_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(weather_source_start__isnull=True)
+                | models.Q(weather_source_start__in=WeatherSource.values),
+                name="visit_weather_source_start_ok",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(weather_source_end__isnull=True)
+                | models.Q(weather_source_end__in=WeatherSource.values),
+                name="visit_weather_source_end_ok",
             ),
             models.CheckConstraint(
                 condition=(

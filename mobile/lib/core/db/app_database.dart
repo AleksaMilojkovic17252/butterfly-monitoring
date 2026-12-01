@@ -63,7 +63,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 21;
+  int get schemaVersion => 22;
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'butterfly');
@@ -269,6 +269,18 @@ class AppDatabase extends _$AppDatabase {
         // touched.
         await m.database.customStatement(
           "DELETE FROM sync_state WHERE key LIKE 'cursor:%'",
+        );
+      },
+      from21To22: (m, schema) async {
+        // Both columns are null (manual) on the server's older rows too, so
+        // no cursor reset.
+        await m.addColumn(
+          schema.surveyVisit,
+          schema.surveyVisit.weatherSourceStart,
+        );
+        await m.addColumn(
+          schema.surveyVisit,
+          schema.surveyVisit.weatherSourceEnd,
         );
       },
     ),

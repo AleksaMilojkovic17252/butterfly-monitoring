@@ -12,6 +12,7 @@ class VisitStartValues {
     required this.precipitation,
     required this.notes,
     required this.weatherSuitable,
+    required this.weatherSource,
   });
 
   /// The values of a saved draft, so the form can carry on with it.
@@ -24,6 +25,7 @@ class VisitStartValues {
     precipitation: visit.precipitation,
     notes: visit.notes,
     weatherSuitable: visit.weatherSuitable,
+    weatherSource: visit.weatherSourceStart,
   );
 
   final int observerCount;
@@ -38,6 +40,10 @@ class VisitStartValues {
   /// null while some of it is missing.
   final bool? weatherSuitable;
 
+  /// Where the start weather came from (T085, `weather_source.dart`), null
+  /// when it was typed.
+  final String? weatherSource;
+
   /// These values with the given fields replaced. A null argument keeps the
   /// current value, so it cannot clear a weather value.
   VisitStartValues copyWith({
@@ -49,6 +55,7 @@ class VisitStartValues {
     String? precipitation,
     String? notes,
     bool? weatherSuitable,
+    String? weatherSource,
   }) => VisitStartValues(
     observerCount: observerCount ?? this.observerCount,
     observerNames: observerNames ?? this.observerNames,
@@ -58,6 +65,7 @@ class VisitStartValues {
     precipitation: precipitation ?? this.precipitation,
     notes: notes ?? this.notes,
     weatherSuitable: weatherSuitable ?? this.weatherSuitable,
+    weatherSource: weatherSource ?? this.weatherSource,
   );
 
   /// The same values with the server's field names, as a push payload holds
@@ -71,5 +79,6 @@ class VisitStartValues {
     'precipitation': precipitation,
     'notes': notes,
     'weather_suitable': weatherSuitable,
+    'weather_source_start': weatherSource,
   };
 }

@@ -56,6 +56,12 @@ class SurveyVisits extends Table with SyncColumns {
   BoolColumn get weatherSuitable => boolean().nullable()();
   TextColumn get weatherMissingReason =>
       text().withDefault(const Constant(''))();
+
+  /// Where the start and the end weather came from (T085): the codes of
+  /// `features/visits/domain/weather_source.dart` or `manual`; null means
+  /// manual.
+  TextColumn get weatherSourceStart => text().nullable()();
+  TextColumn get weatherSourceEnd => text().nullable()();
   BoolColumn get zeroObservationConfirmed =>
       boolean().withDefault(const Constant(false))();
   TextColumn get notes => text().withDefault(const Constant(''))();

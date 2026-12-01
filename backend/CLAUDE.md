@@ -97,11 +97,15 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   `GET /api/v1/stations/{id}/latest` (T080, D-122) for the phone: project members, JWT; `services.latest_values` reads
   FROST at the time of the request. The view `geo.sensor_stations` (`environment/0005`) feeds the `sensor-stations`
   collection.
-- `apps/environment/edr.py` (T084, D-128) is the client of pygeoapi's `weather-grid` EDR collection (`PYGEOAPI_INTERNAL_URL`,
+- `apps/environment/edr.py` (T084, D-128) is the client of pygeoapi's EDR collections `weather-grid` and (T085) `weather-stations` (`PYGEOAPI_INTERNAL_URL`,
   no credential; nothing is cached, so a new export counts at once). `edr_snapshots.py` queries it at the transect's midpoint and writes
   the `edr` rows: `save_visit` calls it `on_commit` after the station fetch, and `fetch_edr_snapshots` directly. It reuses
   `sta_snapshots` (`FETCHABLE_STATUSES`, `STORED`, `_interpolate`, `_field_values`) and, like it, must never run inside a
   transaction.
+- `apps/environment/weather_now.py` (T085, D-129) answers `GET /api/v1/weather/current?transect=` for the app's auto-fill
+  (project members, JWT; nothing stored): the transect's station (`sta_snapshots.choose_station`, which takes a transect)
+  through EDR, else the grid, with the Beaufort and cloud-cover formulas. It writes no visit: the phone saves
+  `weather_source_start` / `weather_source_end` on the visit.
 - `apps/exports/` (T064, D-077) builds the admin-only exports: `datasets.py` defines the datasets and columns, `writers.py` the
   CSV/GeoJSON/JSON streams, `service.py` is the single implementation (`export`, `bundle`) that the API views and T065's admin
   actions call. A new exportable table is a `Dataset` there, with `help_text` on its model fields. `geopackage.py` (T066, D-103) runs

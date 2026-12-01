@@ -62,6 +62,8 @@ class SurveyVisitSyncSerializer(serializers.ModelSerializer):
             "survey_method": {"error_messages": {"invalid_choice": "V07"}},
             "precipitation": {"error_messages": {"invalid_choice": "V07"}},
             "cancel_reason": {"error_messages": {"invalid_choice": "V07"}},
+            "weather_source_start": {"error_messages": {"invalid_choice": "V07"}},
+            "weather_source_end": {"error_messages": {"invalid_choice": "V07"}},
         }
 
     def validate_pauses(self, value):

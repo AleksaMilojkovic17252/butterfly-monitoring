@@ -75,20 +75,23 @@ def _nearest_first(stations, line):
     return [station for station in ordered if is_registered(station)]
 
 
-def choose_station(visit):
-    """`(station, how)` for the visit, or `(None, None)`.
+def choose_station(transect):
+    """`(station, how)` for a walk of the transect, or `(None, None)`.
 
     A station linked to the transect, preferring one in the transect's main habitat
     (`linked-habitat`), else the nearest linked one (`linked-nearest`). With none linked, the
     project's nearest station within `MAX_DISTANCE_M` of the transect line (`nearest-5km`).
-    Only live, active, registered stations of the visit's project count.
-    """
-    stations = SensorStationLink.objects.alive().filter(project=visit.project, active=True)
-    line = visit.transect.geometry
+    Only live, active, registered stations of the transect's project count.
 
-    linked = _nearest_first(stations.filter(transects=visit.transect), line)
+    It takes a transect, not a visit, because the weather auto-fill (T085) asks before the server
+    has the visit.
+    """
+    stations = SensorStationLink.objects.alive().filter(project=transect.project, active=True)
+    line = transect.geometry
+
+    linked = _nearest_first(stations.filter(transects=transect), line)
     if linked:
-        habitat_id = main_habitat_id(visit.transect)
+        habitat_id = main_habitat_id(transect)
         for station in linked:
             if habitat_id is not None and station.habitat_type_id == habitat_id:
                 return station, "linked-habitat"
@@ -176,7 +179,7 @@ def fetch_visit_snapshots(visit_id, *, timeout=frost.TIMEOUT, at_observation=Non
     if visit.started_at is None or visit.ended_at is None:
         return _skipped(visit_id, "the visit has no start or end time")
 
-    station, how = choose_station(visit)
+    station, how = choose_station(visit.transect)
     if station is None:
         logger.warning("visit %s: no station linked or within 5 km", visit.pk)
         return "no station linked or within 5 km"

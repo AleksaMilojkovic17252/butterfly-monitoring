@@ -1,4 +1,5 @@
-"""pygeoapi's OGC API - EDR collection `weather-grid` (T083), read for a visit's weather (T084).
+"""pygeoapi's OGC API - EDR collections (T083): `weather-grid`, read for a visit's weather (T084)
+and as the auto-fill's fallback (T085), and `weather-stations`, which the auto-fill reads.
 
 Containers reach pygeoapi at `settings.PYGEOAPI_INTERNAL_URL`, past nginx, so without a credential.
 What the `xarray-edr` provider needs from a caller is in D-126 and D-127: times in UTC ending in
@@ -13,11 +14,18 @@ from django.conf import settings
 
 TIMEOUT = 10
 COLLECTION = "weather-grid"
+# SensorThingsEDR over FROST: every station's values, by Thing id.
+STATIONS = "weather-stations"
 PARAMETERS = ("tas", "hurs", "wind_speed", "rsds")
 
 
 class EdrError(Exception):
     """pygeoapi could not be reached, refused a request or answered something unexpected."""
+
+    def __init__(self, message, *, status=None):
+        super().__init__(message)
+        # The HTTP status pygeoapi answered with, when it refused a request.
+        self.status = status
 
 
 class EdrUnreachable(EdrError):
@@ -29,9 +37,9 @@ def timestamp(moment):
     return moment.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _get(path, params, timeout):
-    """The response of a GET on the collection; a 204 (no values) is returned like a 200."""
-    url = f"{settings.PYGEOAPI_INTERNAL_URL.rstrip('/')}/collections/{COLLECTION}{path}"
+def _get(path, params, timeout, *, collection=COLLECTION):
+    """The response of a GET on a collection; a 204 (no values) is returned like a 200."""
+    url = f"{settings.PYGEOAPI_INTERNAL_URL.rstrip('/')}/collections/{collection}{path}"
     try:
         response = requests.get(url, params={**params, "f": "json"}, timeout=timeout)
     except (requests.ConnectionError, requests.Timeout) as error:
@@ -40,7 +48,8 @@ def _get(path, params, timeout):
         raise EdrError(f"the request to {url} failed: {error}") from error
     if response.status_code not in (200, 204):
         raise EdrError(
-            f"pygeoapi answered {response.status_code} for {response.url}: {response.text[:300]}"
+            f"pygeoapi answered {response.status_code} for {response.url}: {response.text[:300]}",
+            status=response.status_code,
         )
     return response
 
@@ -52,9 +61,28 @@ def _json(response):
         raise EdrError(f"{response.url} did not answer with JSON: {error}") from error
 
 
-def collection(timeout=TIMEOUT):
-    """The collection's description, which holds its configured temporal extent."""
-    return _json(_get("", {}, timeout))
+def collection(timeout=TIMEOUT, *, name=COLLECTION):
+    """A collection's description, which holds its configured temporal extent and, for
+    `weather-stations`, its parameters."""
+    return _json(_get("", {}, timeout, collection=name))
+
+
+def station_locations(thing_id, parameter_ids, start, end, timeout=TIMEOUT):
+    """`(url, body)` of the parameters at one station's `locations` (its FROST Thing id) from
+    `start` to `end`, both included. `body` is a CoverageJSON collection with one coverage per
+    Datastream, or None when the station has no values there (204).
+    """
+    response = _get(
+        f"/locations/{thing_id}",
+        {
+            "datetime": f"{timestamp(start)}/{timestamp(end)}",
+            "parameter-name": ",".join(parameter_ids),
+        },
+        timeout,
+        collection=STATIONS,
+    )
+    body = None if response.status_code == 204 else _json(response)
+    return response.url, body
 
 
 def grid_axes(moment, timeout=TIMEOUT):

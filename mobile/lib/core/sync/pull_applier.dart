@@ -554,6 +554,8 @@ class PullApplier {
       precipitation: Value(json['precipitation'] as String),
       weatherSuitable: Value(json['weather_suitable'] as bool?),
       weatherMissingReason: Value(json['weather_missing_reason'] as String),
+      weatherSourceStart: Value(json['weather_source_start'] as String?),
+      weatherSourceEnd: Value(json['weather_source_end'] as String?),
       zeroObservationConfirmed: Value(
         json['zero_observation_confirmed'] as bool,
       ),

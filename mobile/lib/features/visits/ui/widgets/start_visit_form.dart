@@ -8,16 +8,21 @@ import 'package:mobile/core/validation/visit_values.dart';
 import 'package:mobile/core/validation/weather_check.dart';
 import 'package:mobile/features/auth/domain/user_profile.dart';
 import 'package:mobile/features/projects/domain/project_closed.dart';
+import 'package:mobile/features/stations/domain/current_weather.dart';
 import 'package:mobile/features/transects/data/transect_repository.dart';
 import 'package:mobile/features/transects/ui/widgets/protocol_summary.dart';
 import 'package:mobile/features/visits/data/visit_repository.dart';
 import 'package:mobile/features/visits/domain/beaufort.dart';
 import 'package:mobile/features/visits/domain/local_time.dart';
 import 'package:mobile/features/visits/domain/visit_start_values.dart';
+import 'package:mobile/features/visits/domain/weather_source.dart';
 import 'package:mobile/features/visits/ui/temperature_input.dart';
 import 'package:mobile/features/visits/ui/tracking_permissions.dart';
+import 'package:mobile/features/visits/ui/widgets/auto_fill_weather_button.dart';
+import 'package:mobile/features/visits/ui/widgets/auto_value_tag.dart';
 import 'package:mobile/features/visits/ui/widgets/cancel_visit_sheet.dart';
 import 'package:mobile/features/visits/ui/widgets/form_section_title.dart';
+import 'package:mobile/features/visits/ui/widgets/simulated_data_badge.dart';
 import 'package:mobile/features/visits/ui/widgets/weather_suitability.dart';
 import 'package:mobile/features/visits/ui/widgets/wind_picker_sheet.dart';
 
@@ -63,8 +68,30 @@ class _StartVisitFormState extends ConsumerState<StartVisitForm> {
   String _precipitation = 'none';
   bool _protocolConfirmed = false;
 
+  /// The weather fields that still show what Auto-fill put in (T085). Editing a
+  /// field clears its mark. A reopened draft has no marks.
+  bool _tempAuto = false;
+  bool _windAuto = false;
+  bool _cloudAuto = false;
+
+  /// True for a reopened draft whose weather was auto-filled. Which of its
+  /// values are still the auto-filled ones is not stored, so the badge stays
+  /// while the form is open.
+  bool _draftAutofilled = false;
+
+  /// The last answer Auto-fill took values from, for the badge.
+  CurrentWeather? _filled;
+
+  /// The visit's `weatherSourceStart`, see `weather_source.dart`.
+  String? _weatherSource;
+
   /// True while a save runs, so the buttons cannot be pressed twice.
   bool _saving = false;
+
+  /// True while Auto-fill asks the server (T085). The weather fields and the
+  /// save buttons are locked then, so the answer cannot replace a value typed
+  /// meanwhile, or arrive after one was saved.
+  bool _autofilling = false;
 
   /// Runs from the form opening; its time at Start is the "time to start a
   /// visit" metric (T073).
@@ -95,6 +122,8 @@ class _StartVisitFormState extends ConsumerState<StartVisitForm> {
       _cloud = values.cloudCoverPct ?? 0;
       _precipitation = values.precipitation;
       _notes.text = values.notes;
+      _weatherSource = values.weatherSource;
+      _draftAutofilled = isAutofilled(values.weatherSource);
     }
   }
 
@@ -137,7 +166,40 @@ class _StartVisitFormState extends ConsumerState<StartVisitForm> {
       notes: _notes.text.trim(),
       // Null while the weather is incomplete.
       weatherSuitable: failed?.isEmpty,
+      weatherSource: _weatherSource,
     );
+  }
+
+  /// From `AutoFillWeatherButton`. The form may be closed by the time a
+  /// request ends.
+  void _setAutofilling(bool autofilling) {
+    if (mounted) setState(() => _autofilling = autofilling);
+  }
+
+  /// Puts the values of [weather] into the fields (T085). A value the answer
+  /// does not have leaves its field as it is. Precipitation is never filled.
+  void _applyAutofill(CurrentWeather weather) {
+    setState(() {
+      final temperature = weather.temperatureC;
+      if (temperature != null) {
+        // Setting the text here does not call the field's `onChanged`, which
+        // is for typing only, so the mark stays.
+        _temperature.text = temperature.toStringAsFixed(1);
+        _tempAuto = true;
+      }
+      final wind = weather.windBeaufort;
+      if (wind != null) {
+        _wind = wind;
+        _windAuto = true;
+      }
+      final cloud = weather.cloudCoverPctEstimate;
+      if (cloud != null) {
+        _cloud = cloud;
+        _cloudAuto = true;
+      }
+      _filled = weather;
+      _weatherSource = weatherSourceAutofill;
+    });
   }
 
   /// Saves without starting. Nothing is required.
@@ -315,7 +377,13 @@ class _StartVisitFormState extends ConsumerState<StartVisitForm> {
 
   Future<void> _pickWind() async {
     final picked = await WindPickerSheet.show(context, selected: _wind);
-    if (picked != null) setState(() => _wind = picked);
+    // Picking the force already set changes nothing.
+    if (picked == null || picked == _wind) return;
+    setState(() {
+      _wind = picked;
+      _windAuto = false;
+      _weatherSource = weatherSourceAfterEdit(_weatherSource);
+    });
   }
 
   @override
@@ -336,15 +404,23 @@ class _StartVisitFormState extends ConsumerState<StartVisitForm> {
     final projectClosed = ref.watch(
       projectClosedProvider(widget.transect.projectId),
     );
-    final blocked = _saving || projectClosed;
+    final blocked = _saving || _autofilling || projectClosed;
 
     return Scaffold(
       appBar: AppBar(
         title: Text('Start visit · ${widget.transect.code}'),
         actions: [
-          TextButton(
-            onPressed: blocked ? null : _recordNotConducted,
-            child: const Text('Not conducted…'),
+          // "Not conducted" (T041) is seldom needed, so it sits in the ⋮ menu
+          // and leaves the title its room. While the form is blocked only the
+          // item is greyed, so the top bar does not change.
+          PopupMenuButton<void>(
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                enabled: !blocked,
+                onTap: _recordNotConducted,
+                child: const Text('Not conducted…'),
+              ),
+            ],
           ),
         ],
       ),
@@ -424,40 +500,86 @@ class _StartVisitFormState extends ConsumerState<StartVisitForm> {
             ),
           ),
           const FormSectionTitle('Weather at the start'),
-          // T085 (Phase 2) reserves a slot here for an "Auto-fill weather"
-          // button. Manual values stay authoritative in Phase 1.
+          // Optional help: what the observer types or changes always wins.
+          AutoFillWeatherButton(
+            transectId: widget.transect.id,
+            enabled: !_saving,
+            onLoadingChanged: _setAutofilling,
+            onFilled: _applyAutofill,
+          ),
           Card(
             child: Column(
               children: [
+                if (_draftAutofilled || _tempAuto || _windAuto || _cloudAuto)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                    child: SimulatedDataBadge(weather: _filled),
+                  ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                  child: TextField(
-                    controller: _temperature,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                      signed: true,
-                    ),
-                    inputFormatters: [temperatureFormatter],
-                    onChanged: (_) => setState(() {}),
-                    decoration: const InputDecoration(
-                      labelText: 'Temperature',
-                      suffixText: '°C',
-                      prefixIcon: Icon(Icons.thermostat_outlined),
-                    ),
+                  // Always a Row, so the field keeps its focus when the tag
+                  // goes away.
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _temperature,
+                          enabled: !_autofilling,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                            signed: true,
+                          ),
+                          inputFormatters: [temperatureFormatter],
+                          onChanged: (_) => setState(() {
+                            _tempAuto = false;
+                            _weatherSource = weatherSourceAfterEdit(
+                              _weatherSource,
+                            );
+                          }),
+                          decoration: const InputDecoration(
+                            labelText: 'Temperature',
+                            suffixText: '°C',
+                            prefixIcon: Icon(Icons.thermostat_outlined),
+                          ),
+                        ),
+                      ),
+                      if (_tempAuto) ...const [
+                        SizedBox(width: 8),
+                        AutoValueTag(label: 'auto'),
+                      ],
+                    ],
                   ),
                 ),
                 ListTile(
                   leading: const Icon(Icons.air),
-                  title: const Text('Wind'),
+                  // A Wrap moves the tag to a second line when a large font
+                  // leaves no room beside the title.
+                  title: Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      const Text('Wind'),
+                      if (_windAuto) const AutoValueTag(label: 'auto'),
+                    ],
+                  ),
                   subtitle: Text(
                     _wind == null ? 'Not set' : beaufortLabel(_wind!),
                   ),
                   trailing: const Icon(Icons.chevron_right),
+                  enabled: !_autofilling,
                   onTap: _pickWind,
                 ),
                 ListTile(
                   leading: const Icon(Icons.cloud_outlined),
-                  title: const Text('Cloud cover'),
+                  title: Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      const Text('Cloud cover'),
+                      if (_cloudAuto)
+                        const AutoValueTag(label: 'auto · estimate'),
+                    ],
+                  ),
                   trailing: Text(
                     '$_cloud %',
                     style: Theme.of(context).textTheme.titleMedium,
@@ -469,7 +591,15 @@ class _StartVisitFormState extends ConsumerState<StartVisitForm> {
                   max: 100,
                   divisions: 10,
                   label: '$_cloud %',
-                  onChanged: (value) => setState(() => _cloud = value.round()),
+                  onChanged: _autofilling
+                      ? null
+                      : (value) => setState(() {
+                          _cloud = value.round();
+                          _cloudAuto = false;
+                          _weatherSource = weatherSourceAfterEdit(
+                            _weatherSource,
+                          );
+                        }),
                 ),
                 // A dropdown keeps the same height whatever is picked; chips
                 // in a Wrap reflowed (and moved the form) when the selected

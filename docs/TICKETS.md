@@ -122,7 +122,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | done |
 | T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | done |
 | T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | done |
-| T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | todo |
+| T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | done |
 | T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | todo |
 | T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | todo |
 | T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | todo |
@@ -1753,32 +1753,39 @@ Note (T084, 2026-12-01): built as D-128; run and demo in `docs/setup/edr.md`. Th
 Fixed after a code review (2026-12-01): the grid's axes are no longer cached per process (D-128 point 4); D-128 limit (c) now says that a skipped refetch keeps the old rows, and limit (d) names the phone's 20 s timeout; the notebook is formatted and lint-clean; the admin snapshot table's comment names `edr` rows. Checked after the fixes: the guard checks, two fetches in one process (each reads the axes), `--missing` (0 visits), and the notebook executed with the same table and figure. Left as it is: D-128 limit (b), and the `station_link` help text, which still names only manual rows (changing it needs a migration).
 
 ### T085 · Weather auto-fill in the app
-[#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) · E13 · P2 · should · labels: `mobile`, `backend`, `should`, `p2-compat` · implements F55 · est. 2 d · **todo**
+[#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) · E13 · P2 · should · labels: `mobile`, `backend`, `should`, `p2-compat` · implements F55 · est. 2 d · **done**
+
+Deferred: two things to show on the phone (the developer, 2026-12-01): a **cloud cover estimate** filled into a form (every phone request came after 15:20 local, with the sun below 10°; the estimate was seen through the endpoint, and its fields in a throwaway widget test with a faked answer) and the comparison with the **station strip** (T115) in live mode (the values were compared with `/latest` through the endpoint instead).
 
 Depends on: T035, T040, T081, T083
 Changed 2026-12-01 (D-125): re-planned. The values come from the visit's station through the `weather-stations` EDR collection instead of the grid, which is only a fallback. Humidity is dropped (the visit has no humidity field). `weather_source` becomes two columns, one per weather set. T084 is no longer a dependency; T040 (the finish form), T081 (station choice) and T083 are.
 
 Why EDR and not the MQTT values of T115: see the description in TICKET_DETAILS.md (E13 needs an EDR client with a stored query URL; it works at finish with no MQTT connection; it can fall back to the grid; T115 fills nothing).
 
-- [ ] `GET /api/v1/weather/current?transect=<uuid>&time=<iso>` (`time` optional, default now) is available to members of the transect's project (404 otherwise, D-036). The server:
+- [x] `GET /api/v1/weather/current?transect=<uuid>&time=<iso>` (`time` optional, default now) is available to members of the transect's project (404 otherwise, D-036). The server:
   - picks the station with `choose_station` (T081, D-121), refactored to take a transect instead of a visit, because at visit start the visit exists only on the phone. T081 keeps calling the same function. No second station picker is added, and the phone's `visit_station.dart` (T115) is not copied to the server or called.
   - with a station: queries pygeoapi internally, `http://pygeoapi/collections/weather-stations/locations/<sensorthings_thing_id>?datetime=<time − 30 min>/<time>&parameter-name=<the four ObservedProperty ids>&f=json`. That is SensorThings through EDR, and it also works with the simulator's live mode. The 30 minutes stay well under the 100-value limit (D-117 point 9). The server parses the CoverageJSON and takes each property's mean over the window, because the simulated wind is spiky (D-120).
   - with no station, and `time` inside the time extent of the `weather-grid` collection: `weather-grid/position?coords=POINT(<transect midpoint>)&datetime=<same window>`. Otherwise it answers 200 with no values and a reason ("No station near this transect", "No values in the last 30 minutes").
   - uses T081's timeout (5 s per request); 503 when pygeoapi or FROST does not answer.
-- [ ] The answer holds (any value may be null):
+- [x] The answer holds (any value may be null):
   - `temperature_c`, one decimal
   - `wind_ms` and `wind_beaufort`, with B = round((v / 0.836)^(2/3)), at most 12: the formula of `beaufortFromMs` (D-124 point 5), written once in Python next to T081's code
   - `cloud_cover_pct_estimate`, from the mean solar radiation G: the inverse of the simulator's Kasten–Czeplak factor (D-120 point 4), c = ((1 − G / G_clear) / 0.75)^(1/3.4), clamped to 0–1, in steps of 10 %, with G_clear the Haurwitz clear-sky value at the station point and time. Null when the sun is below 10° (VERIFY the cut-off against the simulator's series).
   - `source` (`weather-stations` or `weather-grid`), the station's code and name, `selection` (as in T081's payload), the window, the query URL and `simulated: true`
   - no humidity (the visit has no humidity field) and never precipitation
-- [ ] In the start-visit form (T035) and the finish form (T040), an **Auto-fill weather** button fills temperature, wind (Beaufort) and cloud cover of that set. It never fills precipitation. Filled fields are marked "auto", and cloud cover also "estimate". Editing a field clears its mark. The button is hidden when offline (T080's connectivity check) and shows the server's reason when there is nothing to fill.
-- [ ] Adds `survey_visit.weather_source_start` and `survey_visit.weather_source_end` (`manual` | `edr_autofill` | `edr_autofill_edited`): nullable server columns that sync both ways, plus a Drift migration step. Each set is recorded on its own, because the start weather and the end weather can be filled differently.
-- [ ] A clear "Simulated data" badge, with the station's code, appears while auto-filled values are shown.
+- [x] In the start-visit form (T035) and the finish form (T040), an **Auto-fill weather** button fills temperature, wind (Beaufort) and cloud cover of that set. It never fills precipitation. Filled fields are marked "auto", and cloud cover also "estimate". Editing a field clears its mark. The button is hidden when offline (T080's connectivity check) and shows the server's reason when there is nothing to fill.
+- [x] Adds `survey_visit.weather_source_start` and `survey_visit.weather_source_end` (`manual` | `edr_autofill` | `edr_autofill_edited`): nullable server columns that sync both ways, plus a Drift migration step. Each set is recorded on its own, because the start weather and the end weather can be filled differently.
+- [x] A clear "Simulated data" badge, with the station's code, appears while auto-filled values are shown.
 - [ ] Shown by hand with live mode running (T079): a visit on a transect with a linked station is auto-filled at start and at finish, and the values match the station strip (T115) and `/latest` within the window. Also shown: a transect with no station, once inside and once outside the grid's range, and the phone offline.
 
 Database: `survey_visit.weather_source_start` and `weather_source_end`, nullable `varchar(20)` with a CHECK each; Drift `weatherSourceStart` and `weatherSourceEnd` in `schemaVersion` N+1. NULL means `manual`.
 
 Out of scope: auto-fill from the forecast (T117) or from the MQTT values (T115), humidity, precipitation, tests (D-021).
+
+Note (T085, 2026-12-01): built as D-129; run and demo in `docs/setup/edr.md`. Differences from the text above: three ObservedProperties are asked for, not four; the grid is queried from whole hour to whole hour; its cloud estimate uses the hourly values on either side of the time. VERIFY, the 10° cut-off: kept (D-129 point 7). No criterion asks only for tests or CI. Checked on the stack: every endpoint case, 503 with pygeoapi and with FROST stopped, live values against `/latest`, the two columns through the sync serializer, T081 and T084 again (rolled back), and the Drift 21→22 migration on SQLite with a visit already there. On the phone (the developer, with the nginx log and the database read along): auto-fill at start and finish from station S01 in two synced visits (`edr_autofill` and `edr_autofill_edited`), the button hidden offline, "Weather server is not answering" with pygeoapi stopped, "No station near this transect" on a transect without a station; the grid case with `curl`.
+
+Fixed after a code review (2026-12-01): the weather fields and save buttons are locked while Auto-fill asks; picking the wind force already set is no edit; a `time` outside 1900–2100 answers 400; the tags wrap in a large font; `onlineProvider` is not `autoDispose`. The review's missing "·" in the badge is the developer's own wording and stays. After that, at the developer's request, **Not conducted…** moved into a ⋮ menu on the start form (D-129 point 9), and the developer renamed the sheet's button to **Not conducted**. The lock, the menu and the large-text layout were checked in a throwaway widget test on the start form; the finish form has the same changes, checked by `flutter analyze` only.
+
 
 ### T086 · Standards study: OGC API – Moving Features
 [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) · E14 · P2 · must · labels: `research`, `docs`, `must` · implements F89 · est. 1 d · **todo**
