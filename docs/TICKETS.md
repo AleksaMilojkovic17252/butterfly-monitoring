@@ -30,7 +30,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 - **6 · Simulation and evaluation:** T071, T072, T070, T073, T074
 - **Deferred (not in the build order until the developer picks them up):** T075 (needs a biologist and an outdoor walk) and T114 (can wait; Phase 1 is treated as finished), D-116; T116 (full reorganisation of the active visit screen)
 - **7 · SensorThings (Phase 2):** T076, T077, T078, T079, T081, T080, T115
-- **8 · EDR (Phase 2):** T082, T083, T084, T085
+- **8 · EDR (Phase 2):** T082, T083, T084, T085, T117
 - **9 · Moving Features + MobilityDB (Phase 2):** T086, T087, T089, T088, T090, T092, T091, T093, T094
 - **10 · Evaluation (Phase 2):** T095, T096, T097
 
@@ -122,7 +122,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | todo |
 | T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | todo |
 | T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | todo |
-| T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T084 | 1.5 d | todo |
+| T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | todo |
 | T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | todo |
 | T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | todo |
 | T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | todo |
@@ -132,7 +132,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | todo |
 | T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | todo |
 | T094 | [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) | Trajectory display | P2 | must | T090, T093 | 2 d | todo |
-| T095 | [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) | Interoperability and conformance evaluation of SensorThings, EDR and Moving Features | P2 | must | T083, T094 | 2 d | todo |
+| T095 | [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) | Interoperability and conformance evaluation of SensorThings, EDR and Moving Features | P2 | must | T083, T094 | 2.5 d | todo |
 | T096 | [#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) | PostGIS vs MobilityDB comparison | P2 | must | T087, T088 | 1.5 d | todo |
 | T097 | [#114](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/114) | Standards comparison write-up | P2 | must | T095 | 1 d | todo |
 | T098 | [#115](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/115) | Study area editor: edit and remove single polygons, with in-map help | P1 | must | T016 | 0.5 d | done |
@@ -154,6 +154,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T114 | [#131](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/131) | Spatial index benchmark with a larger plant and habitat table | P1 | could | T071, T102 | 1 d | deferred |
 | T115 | [#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) | Live station values and survey-condition alerts on the phone over MQTT | P2 | must | T077, T078, T079, T080 | 3 d | done |
 | T116 | [#133](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/133) | Reorganise the active visit screen so the map is its main part | P2 | should | T115 | — | deferred |
+| T117 | [#134](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/134) | Real weather forecast over EDR and a walk-forecast card on the phone | P2 | should | T083 | 2 d | todo |
 
 ## Acceptance criteria
 
@@ -1585,6 +1586,8 @@ Depends on: —
 - [ ] It includes a diagram of entity relations and data flow (simulator → FROST → Django snapshots → exports).
 - [ ] References the OGC standard document and FROST docs with versions.
 
+Note (T076, 2026-12-01): built as D-117. The MQTT line above is out of date: during T076 the developer kept MQTT on and reinstated F51 as T115 (D-117 point 8). It is implemented since T115 (D-123, D-124); see `docs/standards/sensorthings.md` §7.
+
 ### T077 · FROST-Server deployment
 [#94](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/94) · E12 · P2 · must · labels: `infra`, `ogc`, `must` · implements F47 · est. 1.5 d · **done**
 
@@ -1610,6 +1613,8 @@ Note (T077, 2026-11-25): built as D-118; where it differs from the text above, D
 - **MQTT:** 1883 and 9876 listen in the container and are not published.
 
 Checked by hand on the developer's existing volume: the create script twice; `/sta/v1.1/` 401 without credentials, 403 for a researcher, 200 for an admin; links from outside and from `django`; a backup with `frost.dump`, restored into a throwaway database (`restore.sh` not run). The fresh-volume path was run only in a throwaway container.
+
+Note (T077, 2026-12-01): built as D-118. "MQTT disabled" was replaced before the build: MQTT stays on, with its ports only on the Compose network (D-117 point 8). "FROST's own auth plugins are not used" held until T115, which turned on FROST's `BasicAuthProvider` with anonymous read and two users (D-123 points 1 and 2).
 
 ### T078 · Sensor station links and registration in FROST from Django admin
 [#95](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/95) · E12 · P2 · must · labels: `backend`, `admin`, `database`, `ogc`, `must` · implements F48, F49 · est. 2 d · **done**
@@ -1713,12 +1718,16 @@ Depends on: —
 [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) · E13 · P2 · must · labels: `ogc`, `infra`, `must` · implements F52 · est. 2 d · **todo**
 
 Depends on: T068, T079, T082
+Changed 2026-12-01 (D-125): added the `datetime` test, the `locations` id and the range limit; the grid export lives in `simulator/sensorsim/`. `xarray` and `netCDF4` in the simulator image (and in pygeoapi's, if missing) are new dependencies: ask before adding them.
 
 - [ ] Collection **`weather-stations`**:
   - provider `SensorThingsEDR`, `data: http://frost:8080/FROST-Server/v1.1/`
   - plus the matching `SensorThings` feature provider required for `items` (per pygeoapi docs)
-  - working queries: `/locations/{id}?datetime=…&parameter-name=…`, `/area?coords=POLYGON(…)&datetime=…`, `/cube?bbox=…&datetime=…`
-- [ ] **Grid export:** the simulator (T079) gains `export-grid --resolution 250m --from --to --out /data/weather_grid.nc`. It writes a NetCDF over the project area, hourly, with variables `tas` (°C), `hurs` (%), `wind_speed` (m/s) and `rsds` (W/m²), interpolated from stations with inverse-distance weighting, and with CF-convention attributes.
+  - working queries: `/locations/{thing_id}?datetime=…&parameter-name=…`, `/area?coords=POLYGON(…)&datetime=…`, `/cube?bbox=…&datetime=…`
+  - the `locations` id is the FROST Thing id (`sensorthings_thing_id`), and `parameter-name` takes the ObservedProperty `@iot.id` (D-117 point 9)
+- [ ] **`datetime` filter:** the simulator sends `resultTime` = `phenomenonTime` (D-120), but this has not been tested against SensorThingsEDR's `datetime` filter. Show that `/locations/{thing_id}` and `/area` with a `datetime` window return exactly the values of that window, compared with the same window read from FROST directly (`frost.fetch_observations`), once for a backfilled range and once for a live value from the last 10 minutes. If they do not match, record it in the decision entry; E13's fallback then applies to T085.
+- [ ] **Range limit:** the provider does not follow nested `nextLink`s, so a response is cut at FROST's `defaultTop` (100 values per Datastream, about 17 hours of 10-minute values; D-117 point 9). Either keep `datetime` ranges short (T085 asks for 30 minutes) or raise `defaultTop` in FROST's settings; the decision entry records the choice and its effect on other FROST clients. The smoke script includes one range longer than the limit and shows what comes back.
+- [ ] **Grid export:** the sensor simulator (T079, `simulator/sensorsim/`, container `sensor-sim`) gains `export-grid --resolution 250m --from --to --out /data/weather_grid.nc`. It writes a NetCDF over the project area, hourly, with variables `tas` (°C), `hurs` (%), `wind_speed` (m/s) and `rsds` (W/m²), interpolated from stations with inverse-distance weighting, and with CF-convention attributes. The grid covers only the range it is exported for (the simulated season, May–August); T085 uses it only inside that range.
 - [ ] Collection **`weather-grid`**: provider `xarray-edr` on that NetCDF (`x_field: lon`, `y_field: lat`, `time_field: time`). Working queries: `/position?coords=POINT(lon lat)&datetime=…` and `/cube?bbox=…`.
 - [ ] Both are behind `/ogc/` auth (T069). A smoke script runs each query type and checks for a 200 with CoverageJSON.
 
@@ -1731,20 +1740,35 @@ Depends on: T081, T083
 - [ ] Triggered like T081 (on commit plus a backfill command `fetch_edr_snapshots --missing`).
 - [ ] Export plus a notebook cell comparing manual vs STA vs EDR per visit (temperature and wind) for the thesis.
 
+Limitations: Real weather stays out (D-125): the visits, counts and manual weather of the simulated season come from `simweather` (D-018), so real weather for May–August would not match them. The manual vs STA vs EDR comparison runs on simulated data only; T117's real forecast is not part of it.
+
 ### T085 · Weather auto-fill in the app
-[#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) · E13 · P2 · should · labels: `mobile`, `backend`, `should`, `p2-compat` · implements F55 · est. 1.5 d · **todo**
+[#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) · E13 · P2 · should · labels: `mobile`, `backend`, `should`, `p2-compat` · implements F55 · est. 2 d · **todo**
 
-Depends on: T035, T084
+Depends on: T035, T040, T081, T083
+Changed 2026-12-01 (D-125): re-planned. The values come from the visit's station through the `weather-stations` EDR collection instead of the grid, which is only a fallback. Humidity is dropped (the visit has no humidity field). `weather_source` becomes two columns, one per weather set. T084 is no longer a dependency; T040 (the finish form), T081 (station choice) and T083 are.
 
-- [ ] `GET /api/v1/weather/current?lat=&lon=&time=` is available to researchers. Django calls the EDR grid (position) and returns:
-  - temperature
-  - wind in m/s and converted to Beaufort
-  - humidity
-  - a cloud-cover estimate (1 − rsds/clear-sky)
-  - `source: "edr (simulated)"`
-- [ ] In the start-visit and finish forms, an **Auto-fill weather** button (the T035 slot) fills the fields and marks them "auto". Any edit clears the mark. The button is hidden when offline.
-- [ ] Adds `survey_visit.weather_source` (`manual` | `edr_autofill` | `edr_autofill_edited`): a nullable server column plus a Drift migration step.
-- [ ] A clear "Simulated data" badge appears while auto-filled values are shown.
+Why EDR and not the MQTT values of T115: see the description in TICKET_DETAILS.md (E13 needs an EDR client with a stored query URL; it works at finish with no MQTT connection; it can fall back to the grid; T115 fills nothing).
+
+- [ ] `GET /api/v1/weather/current?transect=<uuid>&time=<iso>` (`time` optional, default now) is available to members of the transect's project (404 otherwise, D-036). The server:
+  - picks the station with `choose_station` (T081, D-121), refactored to take a transect instead of a visit, because at visit start the visit exists only on the phone. T081 keeps calling the same function. No second station picker is added, and the phone's `visit_station.dart` (T115) is not copied to the server or called.
+  - with a station: queries pygeoapi internally, `http://pygeoapi/collections/weather-stations/locations/<sensorthings_thing_id>?datetime=<time − 30 min>/<time>&parameter-name=<the four ObservedProperty ids>&f=json`. That is SensorThings through EDR, and it also works with the simulator's live mode. The 30 minutes stay well under the 100-value limit (D-117 point 9). The server parses the CoverageJSON and takes each property's mean over the window, because the simulated wind is spiky (D-120).
+  - with no station, and `time` inside the time extent of the `weather-grid` collection: `weather-grid/position?coords=POINT(<transect midpoint>)&datetime=<same window>`. Otherwise it answers 200 with no values and a reason ("No station near this transect", "No values in the last 30 minutes").
+  - uses T081's timeout (5 s per request); 503 when pygeoapi or FROST does not answer.
+- [ ] The answer holds (any value may be null):
+  - `temperature_c`, one decimal
+  - `wind_ms` and `wind_beaufort`, with B = round((v / 0.836)^(2/3)), at most 12: the formula of `beaufortFromMs` (D-124 point 5), written once in Python next to T081's code
+  - `cloud_cover_pct_estimate`, from the mean solar radiation G: the inverse of the simulator's Kasten–Czeplak factor (D-120 point 4), c = ((1 − G / G_clear) / 0.75)^(1/3.4), clamped to 0–1, in steps of 10 %, with G_clear the Haurwitz clear-sky value at the station point and time. Null when the sun is below 10° (VERIFY the cut-off against the simulator's series).
+  - `source` (`weather-stations` or `weather-grid`), the station's code and name, `selection` (as in T081's payload), the window, the query URL and `simulated: true`
+  - no humidity (the visit has no humidity field) and never precipitation
+- [ ] In the start-visit form (T035) and the finish form (T040), an **Auto-fill weather** button fills temperature, wind (Beaufort) and cloud cover of that set. It never fills precipitation. Filled fields are marked "auto", and cloud cover also "estimate". Editing a field clears its mark. The button is hidden when offline (T080's connectivity check) and shows the server's reason when there is nothing to fill.
+- [ ] Adds `survey_visit.weather_source_start` and `survey_visit.weather_source_end` (`manual` | `edr_autofill` | `edr_autofill_edited`): nullable server columns that sync both ways, plus a Drift migration step. Each set is recorded on its own, because the start weather and the end weather can be filled differently.
+- [ ] A clear "Simulated data" badge, with the station's code, appears while auto-filled values are shown.
+- [ ] Shown by hand with live mode running (T079): a visit on a transect with a linked station is auto-filled at start and at finish, and the values match the station strip (T115) and `/latest` within the window. Also shown: a transect with no station, once inside and once outside the grid's range, and the phone offline.
+
+Database: `survey_visit.weather_source_start` and `weather_source_end`, nullable `varchar(20)` with a CHECK each; Drift `weatherSourceStart` and `weatherSourceEnd` in `schemaVersion` N+1. NULL means `manual`.
+
+Out of scope: auto-fill from the forecast (T117) or from the MQTT values (T115), humidity, precipitation, tests (D-021).
 
 ### T086 · Standards study: OGC API – Moving Features
 [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) · E14 · P2 · must · labels: `research`, `docs`, `must` · implements F89 · est. 1 d · **todo**
@@ -1867,16 +1891,18 @@ Depends on: T090, T093
 - [ ] Recorded results feed T095.
 
 ### T095 · Interoperability and conformance evaluation of SensorThings, EDR and Moving Features
-[#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) · E15 · P2 · must · labels: `evaluation`, `ogc`, `must` · implements F61 · est. 2 d · **todo**
+[#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) · E15 · P2 · must · labels: `evaluation`, `ogc`, `must` · implements F61 · est. 2.5 d · **todo**
 
 Depends on: T083, T094
 Notes: pygeoapi STA bridge test needs T080
+Changed 2026-12-01 (D-125): added the check against FMI's EDR server (+0.5 d).
 
 - [ ] **SensorThings:**
   - QGIS native SensorThings provider (VERIFY version)
   - a Python client (`requests` or an STA client library)
   - optional: OGC CITE `ets-sta10`, if available (VERIFY)
 - [ ] **EDR:** a Python notebook reading CoverageJSON for each supported query, with a check for QGIS or another EDR client (VERIFY), and the EDR CITE suite if available.
+- [ ] **EDR against an outside server:** the same EDR client code (the notebook's functions) runs against FMI's public EDR server, `https://opendata.fmi.fi/edr`, collection `ecmwf` (global ECMWF forecast, about 10 days ahead; temperature, humidity, wind and precipitation, no cloud cover). A `position` query at a transect midpoint of the study area for the next 24 h is recorded in the results table (request, status, parameters, values, time), with FMI's open-data licence cited. This is the evidence that the client is not tied to pygeoapi. VERIFY the parameter names (from `/collections/ecmwf`) and that no API key is needed (2026-12-01: `/collections/ecmwf` answers without one; no query tried).
 - [ ] **Moving Features:** STINUUM or the custom viewer (T094), plus validation of MF-JSON output.
 - [ ] Response times (p50/p95) for typical requests on the simulated season.
 - [ ] Results table (standard, client, operation, result, time, notes) in `evaluation/interop/part2-results.md`.
@@ -2394,3 +2420,24 @@ Today, top to bottom (`mobile/lib/features/visits/ui/widgets/active_visit_view.d
 - [ ] Checked on the phone, also with a large system font.
 
 Out of scope: new features on the screen; other screens; tests (D-021).
+
+### T117 · Real weather forecast over EDR and a walk-forecast card on the phone
+[#134](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/134) · E13 · added 2026-12-01 in the EDR re-plan (D-125) · P2 · should · labels: `backend`, `ogc`, `mobile`, `should` · implements F90 · est. 2 d · **todo**
+
+Depends on: T083
+Notes: the issue (#134) is created on GitHub by the developer; the number matches only if it is the next issue.
+
+Why: Everything else in E12 and E13 is simulated. This ticket brings in one real dataset: the ECMWF open-data forecast for the project area, published as an EDR collection, so the phone can show when the next 24–48 hours suit a walk under the project's protocol. It shows that the same EDR setup (pygeoapi `xarray-edr`, T083) serves real model data, and it answers a question researchers actually have, "when should I walk?", which T115 answers only for the present moment.
+
+- [ ] **Download:** a management command `fetch_weather_forecast --project <uuid>` downloads the latest ECMWF open-data IFS run (CC-BY-4.0) for the bounding box of the project area (the study area, else its transects, plus one grid cell of margin). It fetches 2 m temperature, 10 m wind (u and v, combined into a speed), total cloud cover and total precipitation, for the steps covering the next 48 h. It writes one NetCDF (or Zarr) file per project to a volume pygeoapi reads. The new file replaces the old one atomically (write, then rename) and has CF attributes, the run time (`forecast_reference_time`) and `source: "ECMWF open data (IFS), real model data, not simulated"`. VERIFY: the open-data parameter names and resolution (0.25°, or 0.1° if offered), the run times and steps, how accumulated precipitation becomes an amount per step, and the GRIB reading stack (cfgrib and eccodes, in the Django image or a separate one; new dependencies, ask first).
+- [ ] **Scheduled run:** no worker and no Celery (CLAUDE.md). The command runs by hand or from a host timer (systemd timer or cron calling `docker compose exec`), documented in `docs/setup/weather-forecast.md` with the fish command. A failed run leaves the previous file in place.
+- [ ] **Collection `weather-forecast`:** provider `xarray-edr` on that file (as `weather-grid`, T083), behind `/ogc/` auth (T069). Its title and description say "real ECMWF forecast data" and give the licence and attribution. Working queries: `/position?coords=POINT(lon lat)&datetime=…` and `/cube?bbox=…`. VERIFY that pygeoapi picks up a replaced file without a restart. `scripts/ogc-smoke.sh` covers the collection.
+- [ ] **API for the phone:** `/ogc/` is admin-only (T069), so `GET /api/v1/projects/{id}/walk-forecast?transect=<uuid>` (project members) queries `weather-forecast/position` internally at the transect's midpoint. Per hour it returns temperature, wind in m/s and in Beaufort (the `beaufortFromMs` formula, D-124 point 5), cloud cover in %, precipitation in mm, plus the run time and `real_data: true`.
+- [ ] **App card:** on the transect detail screen (or the project home; choose one in the plan), an hourly strip for the next 24–48 h, daylight hours only. Each hour is green or red against the project protocol, judged with `failedWeatherThresholds` (W06). For precipitation, an amount of more than 0.1 mm per hour counts as rain (VERIFY a sensible mapping to the four precipitation values). Tapping an hour shows the failed thresholds. The card is labelled "Forecast: ECMWF, real model data". The last answer is cached on the phone and shown offline with "Fetched at …"; nothing is shown before the first fetch.
+- [ ] **Records:** a decision entry, CONVENTIONS A.4 rows for any new package, and `docs/setup/weather-forecast.md`.
+
+Database: none on the server (the forecast is a file). Drift: a local-only table `WalkForecastCache` (transect id, the answer as JSON, `fetchedAt`), never synced, `schemaVersion` + 1.
+
+Limitations: a 0.25° cell (about 28 km) covers the whole study area, so this says nothing about microclimate on a transect. Real forecast data never fills a visit's weather and stays out of the T084 comparison (D-018, D-125).
+
+Out of scope: images or map tiles of the forecast (OGC API – Maps or Tiles), INCA (Austria only), any auto-fill from the forecast, notifications about good walking weather, tests (D-021).

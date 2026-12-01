@@ -22,6 +22,8 @@ This file is ready to paste into GitHub Issues: each `### E..` block is an epic 
 - **Removed (no tickets):** F5, F38, F42, F51, F54, F65, F75, F76, F81, F82, F83, F84, F85, F86, F88.
 - **v4 changes:** two roles (F2, F62); admins create projects and add members (F3); validation, conflicts, exports and pygeoapi are admin-only; lock/unlock lives in Django admin and the API enforces it (F13, F66); MobilityDB is the Phase 2 target (F57 Must; F70 becomes a research and design spike, with plain PostGIS as the fallback); F89 [PROPOSED] adds a Phase 2 study per standard; the laptop is the only server, reached over **Tailscale**.
 
+Note (2026-12-01, D-125): the current list is CONVENTIONS.md A.1. Since v4, F51 (MQTT) is reinstated in Phase 2 (T115, D-117, D-123), and F90 (walk forecast: a real weather forecast over EDR and a forecast strip on the phone, T117) is added to Phase 2.
+
 ### A.2 Roles (F2)
 
 | Group | App | Django admin | Data scope |
@@ -4314,9 +4316,11 @@ Phase 2 adds three OGC standards on top of a finished Phase 1. No Phase 2 ticket
 ## E12 · OGC SensorThings API (simulated microclimate stations)
 
 ### E12 · Epic: OGC SensorThings API
-**Labels:** `epic`, `ogc`, `research` · **Milestone:** Phase 2 · **Implements:** F47, F48, F49, F50, F69, F89
+**Labels:** `epic`, `ogc`, `research` · **Milestone:** Phase 2 · **Implements:** F47, F48, F49, F50, F51, F69, F89
 Run FROST-Server, register simulated microclimate stations from Django admin, feed them with a realistic simulator, show stations on maps and in OGC collections, and attach sensor values to visits.
-Children: T076 · T077 · T078 · T079 · T080 · T081
+Children: T076 · T077 · T078 · T079 · T080 · T081 · T115
+
+Note (E12, 2026-12-01): all seven children are done. MQTT is no longer "described, not implemented". F51 was reinstated on 2026-11-25 (D-117 point 8), MQTT stays on from T077, and T115 brings live station values and survey-condition alerts to the phone through nginx `/mqtt` (D-123, D-124). From T115 on, FROST's `BasicAuthProvider` is on (anonymous read, `create` only for the simulator's user), so "FROST's own auth plugins are not used" (T077) no longer holds. nginx is still the only auth point for people. T115 and T116 are written in TICKETS.md only.
 
 **Risk note:**
 - FROST-Server is a separate Java service with its own database migrations and memory needs (roughly 0.5–1 GB). It is mature and actively released (2.x), so the main risk is integration effort, not stability.
@@ -4348,6 +4352,8 @@ Write the research note that Part 2's SensorThings chapter builds on.
 **Limitations / out of scope / risks**
 - This is a description, not a literature review. Keep it to 3–5 pages.
 
+Note (T076, 2026-12-01): built as D-117. The MQTT line above is out of date: during T076 the developer kept MQTT on and reinstated F51 as T115 (D-117 point 8). It is implemented since T115 (D-123, D-124); see `docs/standards/sensorthings.md` §7.
+
 ---
 
 ### T077 · FROST-Server deployment
@@ -4375,6 +4381,8 @@ A separate database keeps FROST's Liquibase migrations away from Django's (decis
 **Limitations / out of scope / risks**
 - FROST's own auth plugins are not used; the proxy is the single auth point.
 - Memory: give the container `-Xmx768m` (VERIFY the env var).
+
+Note (T077, 2026-12-01): built as D-118. "MQTT disabled" was replaced before the build: MQTT stays on, with its ports only on the Compose network (D-117 point 8). "FROST's own auth plugins are not used" held until T115, which turned on FROST's `BasicAuthProvider` with anonymous read and two users (D-123 points 1 and 2).
 
 ---
 
@@ -4585,18 +4593,27 @@ d) Django-specific limitation: the outbound HTTP call happens after commit, outs
 ## E13 · OGC API – Environmental Data Retrieval (EDR)
 
 ### E13 · Epic: OGC API – EDR
-**Labels:** `epic`, `ogc`, `research` · **Milestone:** Phase 2 · **Implements:** F52, F53, F55, F89
-Expose simulated weather through EDR in pygeoapi, query it for each visit, and offer weather auto-fill in the app.
-Children: T082 · T083 · T084 · T085
+**Labels:** `epic`, `ogc`, `research` · **Milestone:** Phase 2 · **Implements:** F52, F53, F55, F89, F90
+Expose simulated weather through EDR in pygeoapi, query it for each visit, offer weather auto-fill in the app from the visit's station, and publish one real dataset (the ECMWF forecast) for a walk forecast on the phone.
+Children: T082 · T083 · T084 · T085 · T117
+
+Changed 2026-12-01 (D-125): T085 reads the visit's station through the `weather-stations` collection, T117 is added, and the risk note and fallback are rewritten.
 
 **Risk note:**
 - EDR is in pygeoapi core, but the providers have limited query types:
   - `SensorThingsEDR` supports **area, cube, items and locations**, but **not position, radius, trajectory or corridor**
   - `xarray-edr` supports **position and cube**
-- So "weather at a point" needs a gridded dataset, and along-transect corridor queries (F54) are not possible without a custom provider (F54 removed).
+- So "weather at a point" through `position` needs a gridded dataset. The simulated grid (T083) is a fixed file for the simulated season (May–August), so a real walk outside that range gets no values from it. Auto-fill (T085) therefore asks the visit's station through `locations` (SensorThings through EDR, which also works with the simulator's live mode), and uses the grid only when there is no station and the time is inside the grid.
+- SensorThingsEDR cuts nested Observations at FROST's `defaultTop` (100 values, about 17 hours) and filters features by `resultTime`, which the simulator now sends (D-117 point 9, D-120). T083 tests both.
+- Along-transect corridor queries (F54) are not possible without a custom provider. F54 stays removed, and a custom corridor provider is rejected (D-125).
+- **Real weather stays out of T084 and out of the manual vs STA vs EDR comparison.** The simulated visits, counts and manual weather come from `simweather` (D-018), so real weather for May–August would not match them. Real data enters only through T117's forecast (labelled as real) and T095's check against FMI's server, and neither touches a visit.
 - Few desktop clients read CoverageJSON. QGIS support is unclear (VERIFY).
 
-**Fallback:** if the gridded collection fails, use `locations` queries on the station collection (weather at the station linked to the transect) for F53. If EDR as a whole slips, keep the SensorThings snapshots (T081) and document EDR from the study ticket.
+**Fallback:**
+- If the `locations` query cannot filter by `datetime` (T083's test), T085 reads the station's values from FROST directly with T081's `frost.fetch_observations`, and the thesis records the gap.
+- If the gridded collection fails, T084 uses `locations` queries on the station collection (weather at the station linked to the transect) for F53.
+- If T117's GRIB reading stack cannot be built in time, T117 is dropped (it is `should`).
+- If EDR as a whole slips, keep the SensorThings snapshots (T081) and document EDR from the study ticket.
 
 ---
 
@@ -4621,6 +4638,8 @@ Write the research note for the EDR chapter.
 ### T083 · EDR collections in pygeoapi
 **ID:** T083 · **Implements:** F52 · **Labels:** `ogc`, `infra`, `must` · **Milestone:** Phase 2 · **Epic:** E13 · **Depends on:** T082, T079, T068 · **Estimate:** 2 d
 
+Changed 2026-12-01 (D-125): added the `datetime` test, the `locations` id and the range limit; the grid export lives in `simulator/sensorsim/`. `xarray` and `netCDF4` in the simulator image (and in pygeoapi's, if missing) are new dependencies: ask before adding them.
+
 **Description**
 Publish two EDR collections: one over the FROST stations, and one over a gridded simulated weather dataset that supports point queries.
 
@@ -4628,8 +4647,11 @@ Publish two EDR collections: one over the FROST stations, and one over a gridded
 - [ ] Collection **`weather-stations`**:
   - provider `SensorThingsEDR`, `data: http://frost:8080/FROST-Server/v1.1/`
   - plus the matching `SensorThings` feature provider required for `items` (per pygeoapi docs)
-  - working queries: `/locations/{id}?datetime=…&parameter-name=…`, `/area?coords=POLYGON(…)&datetime=…`, `/cube?bbox=…&datetime=…`
-- [ ] **Grid export:** the simulator (T079) gains `export-grid --resolution 250m --from --to --out /data/weather_grid.nc`. It writes a NetCDF over the project area, hourly, with variables `tas` (°C), `hurs` (%), `wind_speed` (m/s) and `rsds` (W/m²), interpolated from stations with inverse-distance weighting, and with CF-convention attributes.
+  - working queries: `/locations/{thing_id}?datetime=…&parameter-name=…`, `/area?coords=POLYGON(…)&datetime=…`, `/cube?bbox=…&datetime=…`
+  - the `locations` id is the FROST Thing id (`sensorthings_thing_id`), and `parameter-name` takes the ObservedProperty `@iot.id` (D-117 point 9)
+- [ ] **`datetime` filter:** the simulator sends `resultTime` = `phenomenonTime` (D-120), but this has not been tested against SensorThingsEDR's `datetime` filter. Show that `/locations/{thing_id}` and `/area` with a `datetime` window return exactly the values of that window, compared with the same window read from FROST directly (`frost.fetch_observations`), once for a backfilled range and once for a live value from the last 10 minutes. If they do not match, record it in the decision entry; E13's fallback then applies to T085.
+- [ ] **Range limit:** the provider does not follow nested `nextLink`s, so a response is cut at FROST's `defaultTop` (100 values per Datastream, about 17 hours of 10-minute values; D-117 point 9). Either keep `datetime` ranges short (T085 asks for 30 minutes) or raise `defaultTop` in FROST's settings; the decision entry records the choice and its effect on other FROST clients. The smoke script includes one range longer than the limit and shows what comes back.
+- [ ] **Grid export:** the sensor simulator (T079, `simulator/sensorsim/`, container `sensor-sim`) gains `export-grid --resolution 250m --from --to --out /data/weather_grid.nc`. It writes a NetCDF over the project area, hourly, with variables `tas` (°C), `hurs` (%), `wind_speed` (m/s) and `rsds` (W/m²), interpolated from stations with inverse-distance weighting, and with CF-convention attributes. The grid covers only the range it is exported for (the simulated season, May–August); T085 uses it only inside that range.
 - [ ] Collection **`weather-grid`**: provider `xarray-edr` on that NetCDF (`x_field: lon`, `y_field: lat`, `time_field: time`). Working queries: `/position?coords=POINT(lon lat)&datetime=…` and `/cube?bbox=…`.
 - [ ] Both are behind `/ogc/` auth (T069). A smoke script runs each query type and checks for a 200 with CoverageJSON.
 
@@ -4654,43 +4676,101 @@ For each completed visit, query EDR at the transect's midpoint for the visit win
 
 **Limitations / out of scope / risks**
 - The transect midpoint represents the whole transect. That's acceptable for transects of about 1 km.
+- Real weather stays out (D-125): the visits, counts and manual weather of the simulated season come from `simweather` (D-018), so real weather for May–August would not match them. The manual vs STA vs EDR comparison runs on simulated data only; T117's real forecast is not part of it.
 
 ---
 
 ### T085 · Weather auto-fill in the app
-**ID:** T085 · **Implements:** F55 · **Labels:** `mobile`, `backend`, `should`, `p2-compat` · **Milestone:** Phase 2 · **Epic:** E13 · **Depends on:** T084, T035 · **Estimate:** 1.5 d
+**ID:** T085 · **Implements:** F55 · **Labels:** `mobile`, `backend`, `should`, `p2-compat` · **Milestone:** Phase 2 · **Epic:** E13 · **Depends on:** T035, T040, T081, T083 · **Estimate:** 2 d
+
+Changed 2026-12-01 (D-125): re-planned. The values come from the visit's station through the `weather-stations` EDR collection instead of the grid, which is only a fallback. Humidity is dropped (the visit has no humidity field). `weather_source` becomes two columns, one per weather set. T084 is no longer a dependency; T040 (the finish form), T081 (station choice) and T083 are.
 
 **Description**
-When online, the start and end weather forms can be pre-filled from EDR. The observer can always override, and manual values stay authoritative (outline §9.4).
+When online, the start-visit and finish forms can be pre-filled with the weather at the visit's station right now. The server picks the station as T081 does and asks pygeoapi's EDR collection over FROST for the last 30 minutes. The observer can always override, and manual values stay authoritative (outline §9.4).
+
+Why EDR, when the phone already has the station's values over MQTT (T115): E13's question for the thesis is whether a standard retrieval API can answer "weather at this place and time" for a visit. Through EDR the auto-fill is an ordinary EDR client with a query URL that documents where each value came from. It also works at finish when no MQTT connection is open (T115 connects only while a station is wanted), and it can fall back to another EDR collection (the grid) with the same code. T115 stays the live display and the alerts, and fills nothing (its out of scope).
 
 **Acceptance criteria**
-- [ ] `GET /api/v1/weather/current?lat=&lon=&time=` is available to researchers. Django calls the EDR grid (position) and returns:
-  - temperature
-  - wind in m/s and converted to Beaufort
-  - humidity
-  - a cloud-cover estimate (1 − rsds/clear-sky)
-  - `source: "edr (simulated)"`
-- [ ] In the start-visit and finish forms, an **Auto-fill weather** button (the T035 slot) fills the fields and marks them "auto". Any edit clears the mark. The button is hidden when offline.
-- [ ] Adds `survey_visit.weather_source` (`manual` | `edr_autofill` | `edr_autofill_edited`): a nullable server column plus a Drift migration step.
-- [ ] A clear "Simulated data" badge appears while auto-filled values are shown.
+- [ ] `GET /api/v1/weather/current?transect=<uuid>&time=<iso>` (`time` optional, default now) is available to members of the transect's project (404 otherwise, D-036). The server:
+  - picks the station with `choose_station` (T081, D-121), refactored to take a transect instead of a visit, because at visit start the visit exists only on the phone. T081 keeps calling the same function. No second station picker is added, and the phone's `visit_station.dart` (T115) is not copied to the server or called.
+  - with a station: queries pygeoapi internally, `http://pygeoapi/collections/weather-stations/locations/<sensorthings_thing_id>?datetime=<time − 30 min>/<time>&parameter-name=<the four ObservedProperty ids>&f=json`. That is SensorThings through EDR, and it also works with the simulator's live mode. The 30 minutes stay well under the 100-value limit (D-117 point 9). The server parses the CoverageJSON and takes each property's mean over the window, because the simulated wind is spiky (D-120).
+  - with no station, and `time` inside the time extent of the `weather-grid` collection: `weather-grid/position?coords=POINT(<transect midpoint>)&datetime=<same window>`. Otherwise it answers 200 with no values and a reason ("No station near this transect", "No values in the last 30 minutes").
+  - uses T081's timeout (5 s per request); 503 when pygeoapi or FROST does not answer.
+- [ ] The answer holds (any value may be null):
+  - `temperature_c`, one decimal
+  - `wind_ms` and `wind_beaufort`, with B = round((v / 0.836)^(2/3)), at most 12: the formula of `beaufortFromMs` (D-124 point 5), written once in Python next to T081's code
+  - `cloud_cover_pct_estimate`, from the mean solar radiation G: the inverse of the simulator's Kasten–Czeplak factor (D-120 point 4), c = ((1 − G / G_clear) / 0.75)^(1/3.4), clamped to 0–1, in steps of 10 %, with G_clear the Haurwitz clear-sky value at the station point and time. Null when the sun is below 10° (VERIFY the cut-off against the simulator's series).
+  - `source` (`weather-stations` or `weather-grid`), the station's code and name, `selection` (as in T081's payload), the window, the query URL and `simulated: true`
+  - no humidity (the visit has no humidity field) and never precipitation
+- [ ] In the start-visit form (T035) and the finish form (T040), an **Auto-fill weather** button fills temperature, wind (Beaufort) and cloud cover of that set. It never fills precipitation. Filled fields are marked "auto", and cloud cover also "estimate". Editing a field clears its mark. The button is hidden when offline (T080's connectivity check) and shows the server's reason when there is nothing to fill.
+- [ ] Adds `survey_visit.weather_source_start` and `survey_visit.weather_source_end` (`manual` | `edr_autofill` | `edr_autofill_edited`): nullable server columns that sync both ways, plus a Drift migration step. Each set is recorded on its own, because the start weather and the end weather can be filled differently.
+- [ ] A clear "Simulated data" badge, with the station's code, appears while auto-filled values are shown.
+- [ ] Shown by hand with live mode running (T079): a visit on a transect with a linked station is auto-filled at start and at finish, and the values match the station strip (T115) and `/latest` within the window. Also shown: a transect with no station, once inside and once outside the grid's range, and the phone offline.
 
 **Database**
 
 b) PostGIS DDL (additive)
 
 ```sql
-ALTER TABLE survey_visit ADD COLUMN weather_source varchar(20) NULL
-  CHECK (weather_source IS NULL OR weather_source IN ('manual','edr_autofill','edr_autofill_edited'));
+ALTER TABLE survey_visit
+  ADD COLUMN weather_source_start varchar(20) NULL
+    CHECK (weather_source_start IS NULL OR weather_source_start IN ('manual','edr_autofill','edr_autofill_edited')),
+  ADD COLUMN weather_source_end varchar(20) NULL
+    CHECK (weather_source_end IS NULL OR weather_source_end IN ('manual','edr_autofill','edr_autofill_edited'));
 ```
 
-a) Model: `weather_source = models.CharField(max_length=20, choices=WeatherSource.choices, null=True, blank=True)` plus a CheckConstraint.
+a) Model: `weather_source_start` and `weather_source_end`, each `models.CharField(max_length=20, choices=WeatherSource.choices, null=True, blank=True)` with a CheckConstraint.
 
-c) Drift: `TextColumn get weatherSource => text().nullable()();` added in `schemaVersion` N+1 with `m.addColumn(surveyVisits, surveyVisits.weatherSource)`.
+c) Drift: `TextColumn get weatherSourceStart => text().nullable()();` and `TextColumn get weatherSourceEnd => text().nullable()();`, added in `schemaVersion` N+1 with one `m.addColumn(surveyVisits, …)` each.
 
-d) Django-specific limitation: a nullable column with no default means existing rows stay NULL, which is interpreted as `manual`.
+d) Django-specific limitation: nullable columns with no default leave existing rows NULL, which is read as `manual`. The visit lock (T042) covers both columns like the other weather fields.
 
 **Limitations / out of scope / risks**
 - Without connectivity in the field, auto-fill is unavailable. That's expected, and why manual entry stays primary.
+- Station values are simulated (D-018), and the badge says so. The grid fallback covers only the simulated season it was exported for (T083), so a real walk outside May–August on a transect with no station gets nothing.
+- The station is chosen by the transect, not by the phone's position, so a station found by the 5 km rule can be a few kilometres away.
+- Out of scope: auto-fill from the forecast (T117) or from the MQTT values (T115), humidity, precipitation, tests (D-021).
+
+---
+
+### T117 · Real weather forecast over EDR and a walk-forecast card on the phone
+**ID:** T117 · **Implements:** F90 · **Labels:** `backend`, `ogc`, `mobile`, `should` · **Milestone:** Phase 2 · **Epic:** E13 · **Depends on:** T083 · **Estimate:** 2 d
+
+Added 2026-12-01 (D-125).
+
+**Description**
+Everything else in E12 and E13 is simulated. This ticket brings in one real dataset: the ECMWF open-data forecast for the project area, published as an EDR collection, so the phone can show when the next 24–48 hours suit a walk under the project's protocol. It shows that the same EDR setup (pygeoapi `xarray-edr`, T083) serves real model data, and it answers a question researchers actually have, "when should I walk?", which T115 answers only for the present moment.
+
+**Acceptance criteria**
+- [ ] **Download:** a management command `fetch_weather_forecast --project <uuid>` downloads the latest ECMWF open-data IFS run (CC-BY-4.0) for the bounding box of the project area (the study area, else its transects, plus one grid cell of margin). It fetches 2 m temperature, 10 m wind (u and v, combined into a speed), total cloud cover and total precipitation, for the steps covering the next 48 h. It writes one NetCDF (or Zarr) file per project to a volume pygeoapi reads. The new file replaces the old one atomically (write, then rename) and has CF attributes, the run time (`forecast_reference_time`) and `source: "ECMWF open data (IFS), real model data, not simulated"`. VERIFY: the open-data parameter names and resolution (0.25°, or 0.1° if offered), the run times and steps, how accumulated precipitation becomes an amount per step, and the GRIB reading stack (cfgrib and eccodes, in the Django image or a separate one; new dependencies, ask first).
+- [ ] **Scheduled run:** no worker and no Celery (CLAUDE.md). The command runs by hand or from a host timer (systemd timer or cron calling `docker compose exec`), documented in `docs/setup/weather-forecast.md` with the fish command. A failed run leaves the previous file in place.
+- [ ] **Collection `weather-forecast`:** provider `xarray-edr` on that file (as `weather-grid`, T083), behind `/ogc/` auth (T069). Its title and description say "real ECMWF forecast data" and give the licence and attribution. Working queries: `/position?coords=POINT(lon lat)&datetime=…` and `/cube?bbox=…`. VERIFY that pygeoapi picks up a replaced file without a restart. `scripts/ogc-smoke.sh` covers the collection.
+- [ ] **API for the phone:** `/ogc/` is admin-only (T069), so `GET /api/v1/projects/{id}/walk-forecast?transect=<uuid>` (project members) queries `weather-forecast/position` internally at the transect's midpoint. Per hour it returns temperature, wind in m/s and in Beaufort (the `beaufortFromMs` formula, D-124 point 5), cloud cover in %, precipitation in mm, plus the run time and `real_data: true`.
+- [ ] **App card:** on the transect detail screen (or the project home; choose one in the plan), an hourly strip for the next 24–48 h, daylight hours only. Each hour is green or red against the project protocol, judged with `failedWeatherThresholds` (W06). For precipitation, an amount of more than 0.1 mm per hour counts as rain (VERIFY a sensible mapping to the four precipitation values). Tapping an hour shows the failed thresholds. The card is labelled "Forecast: ECMWF, real model data". The last answer is cached on the phone and shown offline with "Fetched at …"; nothing is shown before the first fetch.
+- [ ] **Records:** a decision entry, CONVENTIONS A.4 rows for any new package, and `docs/setup/weather-forecast.md`.
+
+**Database**
+
+a), b) none: the forecast is a file read by pygeoapi, not a table.
+
+c) Drift: a local-only cache, never synced (`schemaVersion` + 1):
+
+```dart
+class WalkForecastCache extends Table {
+  TextColumn get transectId => text()();
+  TextColumn get payloadJson => text()();     // the API answer as received
+  DateTimeColumn get fetchedAt => dateTime()();
+  @override
+  Set<Column> get primaryKey => {transectId};
+}
+```
+
+d) none.
+
+**Limitations / out of scope / risks**
+- A 0.25° grid cell (about 28 km) covers the whole study area. It says nothing about microclimate on a transect.
+- Real forecast data never fills a visit's weather and stays out of the T084 comparison (D-125), because the simulated visits come from `simweather` (D-018).
+- Out of scope: images or map tiles of the forecast (that would be OGC API – Maps or Tiles), INCA (Austria only), any auto-fill from the forecast, notifications about good walking weather, tests (D-021).
 
 ---
 ## E14 · OGC API – Moving Features and MobilityDB
@@ -5163,7 +5243,9 @@ Children: T095 · T096 · T097
 ---
 
 ### T095 · Interoperability and conformance evaluation of SensorThings, EDR and Moving Features
-**ID:** T095 · **Implements:** F61 · **Labels:** `evaluation`, `ogc`, `must` · **Milestone:** Phase 2 · **Epic:** E15 · **Depends on:** T083, T094 (pygeoapi STA bridge test needs T080) · **Estimate:** 2 d
+**ID:** T095 · **Implements:** F61 · **Labels:** `evaluation`, `ogc`, `must` · **Milestone:** Phase 2 · **Epic:** E15 · **Depends on:** T083, T094 (pygeoapi STA bridge test needs T080) · **Estimate:** 2.5 d
+
+Changed 2026-12-01 (D-125): added the check against FMI's EDR server (+0.5 d).
 
 **Description**
 Show which standard clients can consume each service, and how fast.
@@ -5174,6 +5256,7 @@ Show which standard clients can consume each service, and how fast.
   - a Python client (`requests` or an STA client library)
   - optional: OGC CITE `ets-sta10`, if available (VERIFY)
 - [ ] **EDR:** a Python notebook reading CoverageJSON for each supported query, with a check for QGIS or another EDR client (VERIFY), and the EDR CITE suite if available.
+- [ ] **EDR against an outside server:** the same EDR client code (the notebook's functions) runs against FMI's public EDR server, `https://opendata.fmi.fi/edr`, collection `ecmwf` (global ECMWF forecast, about 10 days ahead; temperature, humidity, wind and precipitation, no cloud cover). A `position` query at a transect midpoint of the study area for the next 24 h is recorded in the results table (request, status, parameters, values, time), with FMI's open-data licence cited. This is the evidence that the client is not tied to pygeoapi. VERIFY the parameter names (from `/collections/ecmwf`) and that no API key is needed (2026-12-01: `/collections/ecmwf` answers without one; no query tried).
 - [ ] **Moving Features:** STINUUM or the custom viewer (T094), plus validation of MF-JSON output.
 - [ ] Response times (p50/p95) for typical requests on the simulated season.
 - [ ] Results table (standard, client, operation, result, time, notes) in `evaluation/interop/part2-results.md`.
@@ -5223,15 +5306,17 @@ Estimates are ideal working days for one developer. "Must", "Should" and "Could"
 | E09 | Map, indicators and export | Phase 1 | F29, F34, F35, F36, F37, F67, F74 | T059–T066 (8) | 6 | 4 | 3 | 13 |
 | E10 | OGC API – Features (pygeoapi, read-only) | Phase 1 | F39, F40, F41, F43, F45, F68 | T067–T070 (4) | 6.5 | – | – | 6.5 |
 | E11 | Simulated data and evaluation (Part 1) | Phase 1 | F61 (P1 part), F80 | T071–T075 (5) | 9.5 | – | – | 9.5 |
-| E12 | OGC SensorThings API | Phase 2 | F47, F48, F49, F50, F69, F89 | T076–T081 (6) | 9 | 1.5 | – | 10.5 |
-| E13 | OGC API – EDR | Phase 2 | F52, F53, F55, F89 | T082–T085 (4) | 4.5 | 1.5 | – | 6 |
+| E12 | OGC SensorThings API | Phase 2 | F47, F48, F49, F50, F51, F69, F89 | T076–T081, T115 (7) | 12 | 1.5 | – | 13.5 |
+| E13 | OGC API – EDR | Phase 2 | F52, F53, F55, F89, F90 | T082–T085, T117 (5) | 4.5 | 4 | – | 8.5 |
 | E14 | OGC API – Moving Features and MobilityDB | Phase 2 | F56, F57, F58, F59, F60, F70, F89 | T086–T094 (9) | 15 | 1.5 | – | 16.5 |
-| E15 | Part 2 evaluation | Phase 2 | F61 (P2 part), F70, F89 | T095–T097 (3) | 3 | 1.5 | – | 4.5 |
+| E15 | Part 2 evaluation | Phase 2 | F61 (P2 part), F70, F89 | T095–T097 (3) | 5 | – | – | 5 |
 | **Phase 1** | | | | **75** | **106.5** | **20.5** | **3** | **130** |
-| **Phase 2** | | | | **22** | **31.5** | **6** | **–** | **37.5** |
-| **All** | | | | **97** | **138** | **26.5** | **3** | **167.5** |
+| **Phase 2** | | | | **24** | **36.5** | **7** | **–** | **43.5** |
+| **All** | | | | **99** | **143** | **27.5** | **3** | **173.5** |
 
 Every v4 feature is implemented by at least one ticket, and no removed feature appears in any ticket. The full feature → ticket index is in D.6.
+
+Changed 2026-12-01 (D-125): the Phase 2 rows count T115 (E12, F51 reinstated, D-117) and T117 (E13, new feature F90), the new estimates of T085 (2 d) and T095 (2.5 d), and T096 as `must` (changed in TICKETS.md on 2026-10-27). The Phase 1 rows still hold the original plan: T098–T114, added later, are in TICKETS.md and not counted here. D.3 is the capacity check of October 2026 and is not recomputed.
 
 ## D.2 Suggested build order
 
@@ -5255,10 +5340,10 @@ The order follows the dependencies in each ticket. Each stage ends with somethin
 
 | Stage | Tickets, in order | Must (d) | Should (d) | Done when you can show… |
 |---|---|---|---|---|
-| 7 · SensorThings | T076, T077, T078, T079, T081, T080 | 9 | 1.5 | Simulated stations registered from Django admin, streaming into FROST, and their values attached to visits. |
-| 8 · EDR | T082, T083, T084, T085 | 4.5 | 1.5 | Weather for a visit's place and time fetched through `/ogc/collections/.../position` and `/area`. |
+| 7 · SensorThings | T076, T077, T078, T079, T081, T080, T115 | 12 | 1.5 | Simulated stations registered from Django admin, streaming into FROST, their values attached to visits, and live on the phone over MQTT. |
+| 8 · EDR | T082, T083, T084, T085, T117 | 4.5 | 4 | Weather for a visit's place and time fetched through `/ogc/collections/.../position`, `/locations` and `/area`; the visit form auto-filled from the station through EDR; a real ECMWF forecast strip on the phone. |
 | 9 · Moving Features + MobilityDB | T086, T087, T089, T088, T090, T092, T091, T093, T094 | 15 | 1.5 | A focal-follow track recorded on the phone, stored as `tgeompoint`, served as MF-JSON and drawn in the app. |
-| 10 · Evaluation | T095, T096, T097 | 3 | 1.5 | Conformance results for all three standards and the comparison chapter draft. |
+| 10 · Evaluation | T095, T096, T097 | 5 | – | Conformance results for all three standards, an EDR client checked against FMI's public server, and the comparison chapter draft. |
 
 The three study tickets (T076, T082, T086) have no dependencies. They are reading and writing, not code, so you can do them whenever you are blocked on something else late in Phase 1 without breaking the "no Phase 2 proof of concept in Phase 1" rule. T091 needs `HabitatFeature` (T053, a Phase 1 Should); if T053 was skipped, T091 is skipped too.
 
@@ -5294,7 +5379,7 @@ Where you land on 1 February with ~60 development days, by pace `r` (actual days
 | Pace `r` | Plan |
 |---|---|
 | ≤ 0.43 | Keep every Must in both phases. Start pulling Should tickets after Stage 6 if the Stage 3 re-check agrees. |
-| 0.43–0.5 | Apply **cut line A** to Phase 1 and **cut line B** to Phase 2 (about 123.5 d in total). |
+| 0.43–0.5 | Apply **cut line A** to Phase 1 and **cut line B** to Phase 2 (about 128.5 d in total). |
 | 0.5–0.6 | Phase 1 with cut line A (about 100 d) for February. Part 2 becomes the three studies plus the write-up (T076, T082, T086, T097: 4 d), unless Part 2 has a later deadline; then run cut line B after February. |
 | > 0.6 | Even trimmed Phase 1 doesn't fit. Talk to your supervisor before going further. Deeper cuts would remove what Part 1 is about (offline sync and conflicts). |
 
@@ -5322,12 +5407,14 @@ Cut line A only saves about 6.5 days. It cannot close the gap on its own: your r
 
 Keep a working implementation of all three standards, but drop the app-side features and the extras.
 
-| Keep (23.5 d) | Drop (14 d) |
+| Keep (28.5 d) | Drop (15 d) |
 |---|---|
-| **SensorThings:** T076, T077, T078, T079, T081 | T080 station map layer and collections |
-| **EDR:** T082, T083 | T084 visit weather via EDR, T085 app auto-fill |
+| **SensorThings:** T076, T077, T078, T079, T081, T115 (done) | T080 station map layer and collections |
+| **EDR:** T082, T083 | T084 visit weather via EDR, T085 app auto-fill, T117 walk forecast |
 | **Moving Features:** T086, T087, T088, T092, T093, using **visit routes from Phase 1 track points** as the moving features | T089 focal-follow model, T090 app focal follow, T091 behaviour events, T094 trajectory display |
-| **Evaluation:** T095 (tested with curl and QGIS instead of the app), T097 | T096 PostGIS vs MobilityDB comparison |
+| **Evaluation:** T095 (tested with curl and QGIS instead of the app, including the FMI EDR check), T096 (on visit routes only), T097 | |
+
+Changed 2026-12-01 (D-125): T115 (done) and the FMI check of T095 are in Keep, T117 is in Drop, and T096 moved to Keep when it became `must` (TICKETS.md, 2026-10-27).
 
 Under cut line B, T088 builds only `visit_route_trajectory`, so its dependency on T089 goes away. This is also a good thesis story: Phase 1 data is reused by a Phase 2 standard with no schema change.
 
@@ -5389,6 +5476,7 @@ Under cut line B, T088 builds only `visit_route_trajectory`, so its dependency o
 | F48 | T078 |
 | F49 | T078, T080 |
 | F50 | T081 |
+| F51 | T115 (reinstated, D-117) |
 | F52 | T083 |
 | F53 | T084 |
 | F55 | T085 |
@@ -5416,3 +5504,4 @@ Under cut line B, T088 builds only `visit_route_trajectory`, so its dependency o
 | F80 | T071, T072 |
 | F87 | T037, T038 |
 | F89 | T076, T082, T086, T097 |
+| F90 | T117 (added after v4, D-125) |
