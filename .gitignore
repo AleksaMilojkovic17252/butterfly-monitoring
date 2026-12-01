@@ -48,6 +48,10 @@ tmp/
 # GBIF responses cached by the seed commands (T024); fetched again on a fresh clone
 database/seeds/cache/
 
+# Weather grid written by `sensorsim export-grid` (T083)
+data/edr/*.nc
+data/edr/*.nc.tmp
+
 # Editors / OS
 .idea/
 .vscode/

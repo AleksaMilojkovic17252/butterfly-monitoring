@@ -120,7 +120,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T080 | [#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) | Station map layer and OGC collections | P2 | should | T068, T078, T079 | 1.5 d | done |
 | T081 | [#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) | Environmental snapshots from SensorThings | P2 | must | T063, T079 | 2 d | done |
 | T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | done |
-| T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | todo |
+| T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | done |
 | T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | todo |
 | T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | todo |
 | T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | todo |
@@ -1717,21 +1717,25 @@ Depends on: —
 Note (T082, 2026-12-01): built as D-126. The note is written against EDR 1.2 and, at the developer's request, also compares pygeoapi 0.24.0 with its requirements (§6). The findings come from the pygeoapi source and from running it in memory; no EDR request has been sent over HTTP (T083). No criterion asks only for tests or CI.
 
 ### T083 · EDR collections in pygeoapi
-[#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) · E13 · P2 · must · labels: `ogc`, `infra`, `must` · implements F52 · est. 2 d · **todo**
+[#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) · E13 · P2 · must · labels: `ogc`, `infra`, `must` · implements F52 · est. 2 d · **done**
 
 Depends on: T068, T079, T082
 Changed 2026-12-01 (D-125): added the `datetime` test, the `locations` id and the range limit; the grid export lives in `simulator/sensorsim/`. `xarray` and `netCDF4` in the simulator image (and in pygeoapi's, if missing) are new dependencies: ask before adding them.
 
-- [ ] Collection **`weather-stations`**:
+- [x] Collection **`weather-stations`**:
   - provider `SensorThingsEDR`, `data: http://frost:8080/FROST-Server/v1.1/`
   - plus the matching `SensorThings` feature provider required for `items` (per pygeoapi docs)
   - working queries: `/locations/{thing_id}?datetime=…&parameter-name=…`, `/area?coords=POLYGON(…)&datetime=…`, `/cube?bbox=…&datetime=…`
   - the `locations` id is the FROST Thing id (`sensorthings_thing_id`), and `parameter-name` takes the ObservedProperty `@iot.id` (D-117 point 9)
-- [ ] **`datetime` filter:** the simulator sends `resultTime` = `phenomenonTime` (D-120), but this has not been tested against SensorThingsEDR's `datetime` filter. Show that `/locations/{thing_id}` and `/area` with a `datetime` window return exactly the values of that window, compared with the same window read from FROST directly (`frost.fetch_observations`), once for a backfilled range and once for a live value from the last 10 minutes. If they do not match, record it in the decision entry; E13's fallback then applies to T085.
-- [ ] **Range limit:** the provider does not follow nested `nextLink`s, so a response is cut at FROST's `defaultTop` (100 values per Datastream, about 17 hours of 10-minute values; D-117 point 9). Either keep `datetime` ranges short (T085 asks for 30 minutes) or raise `defaultTop` in FROST's settings; the decision entry records the choice and its effect on other FROST clients. The smoke script includes one range longer than the limit and shows what comes back.
-- [ ] **Grid export:** the sensor simulator (T079, `simulator/sensorsim/`, container `sensor-sim`) gains `export-grid --resolution 250m --from --to --out /data/weather_grid.nc`. It writes a NetCDF over the project area, hourly, with variables `tas` (°C), `hurs` (%), `wind_speed` (m/s) and `rsds` (W/m²), interpolated from stations with inverse-distance weighting, and with CF-convention attributes. The grid covers only the range it is exported for (the simulated season, May–August); T085 uses it only inside that range.
-- [ ] Collection **`weather-grid`**: provider `xarray-edr` on that NetCDF (`x_field: lon`, `y_field: lat`, `time_field: time`). Working queries: `/position?coords=POINT(lon lat)&datetime=…` and `/cube?bbox=…`.
-- [ ] Both are behind `/ogc/` auth (T069). A smoke script runs each query type and checks for a 200 with CoverageJSON.
+- [x] **`datetime` filter:** the simulator sends `resultTime` = `phenomenonTime` (D-120), but this has not been tested against SensorThingsEDR's `datetime` filter. Show that `/locations/{thing_id}` and `/area` with a `datetime` window return exactly the values of that window, compared with the same window read from FROST directly (`frost.fetch_observations`), once for a backfilled range and once for a live value from the last 10 minutes. If they do not match, record it in the decision entry; E13's fallback then applies to T085.
+- [x] **Range limit:** the provider does not follow nested `nextLink`s, so a response is cut at FROST's `defaultTop` (100 values per Datastream, about 17 hours of 10-minute values; D-117 point 9). Either keep `datetime` ranges short (T085 asks for 30 minutes) or raise `defaultTop` in FROST's settings; the decision entry records the choice and its effect on other FROST clients. The smoke script includes one range longer than the limit and shows what comes back.
+- [x] **Grid export:** the sensor simulator (T079, `simulator/sensorsim/`, container `sensor-sim`) gains `export-grid --resolution 250m --from --to --out /data/weather_grid.nc`. It writes a NetCDF over the project area, hourly, with variables `tas` (°C), `hurs` (%), `wind_speed` (m/s) and `rsds` (W/m²), interpolated from stations with inverse-distance weighting, and with CF-convention attributes. The grid covers only the range it is exported for (the simulated season, May–August); T085 uses it only inside that range.
+- [x] Collection **`weather-grid`**: provider `xarray-edr` on that NetCDF (`x_field: lon`, `y_field: lat`, `time_field: time`). Working queries: `/position?coords=POINT(lon lat)&datetime=…` and `/cube?bbox=…`.
+- [x] Both are behind `/ogc/` auth (T069). A smoke script runs each query type and checks for a 200 with CoverageJSON.
+
+Note (T083, 2026-12-01): built as D-127; run and demo in `docs/setup/edr.md`. No criterion asks only for tests or CI. VERIFY results: D-127 points 2, 3, 4 and 7. `items` also takes `datetime` (a `time_field`, D-127 point 1). Smoke tests, run by the developer through nginx with an admin token (2026-12-01): `scripts/edr-smoke.sh` 13 of 13 PASS, the two 401 checks among them, and `scripts/ogc-smoke.sh` 38 of 38 PASS.
+
+Fixed after a code review (2026-12-01): the placeholder grid served constant values as weather, so it now has no weather variables (D-127 point 8); it is copied through a `.tmp` file; `edr-smoke.sh` stops with its message when the grid has nothing at the configured start (a 204); `sensorsim --help` shows its whole description. Checked on the stack after the fixes: a fresh start with no grid file, a July-only export (the script stops with the message), a full export without a restart, and `edr-smoke.sh` against the internal address (its 11 query checks pass; not re-run through nginx). The CITE finding needed no change (D-127 point 10).
 
 ### T084 · Weather for a visit via EDR
 [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) · E13 · P2 · must · labels: `backend`, `ogc`, `must` · implements F53 · est. 1.5 d · **todo**

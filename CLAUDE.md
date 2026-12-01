@@ -26,7 +26,8 @@ Key directories (T002 created the layout; app code arrives with T003 and T006):
 |---|---|
 | `backend/` | Django project: `config/` (settings, urls, wsgi) and `apps/<name>/` for `core accounts projects catalogues transects surveys observations resources sync validation exports environment reports`. Import as `apps.<name>`; the app label stays `<name>` (so `accounts.User`, table names and migrations are unaffected) |
 | `mobile/` | Flutter app: `lib/core/` (config, http, db, location), `lib/features/<feature>/{data,domain,ui}`, `drift_schemas/` |
-| `pygeoapi/config/` | pygeoapi configuration |
+| `pygeoapi/` | `config/` (pygeoapi configuration), `data/` (the placeholder weather grid, T083) |
+| `data/edr/` | the weather grid pygeoapi reads, written by `sensorsim export-grid` (T083); gitignored |
 | `infrastructure/` | `compose.yaml`, `compose.dev.yaml`, `nginx/`, `db-init/`, `frost/` (FROST's users, T115) |
 | `scripts/` | backup/restore (T010) |
 | `simulator/` | `simweather` (T071), shared with `sensorsim/`, the sensor data simulator (T079, its own image), and `plot_week.py` |
@@ -79,11 +80,18 @@ $DC run --rm --build sensor-sim simulate --from 2026-05-01 --to 2026-08-31   # b
 $DC --profile live up -d --build sensor-sim        # live: a value per Datastream every 10 min; `stop sensor-sim` ends it
 OGC_AUTH='Token <key>' evaluation/.venv/bin/python simulator/plot_week.py --project <uuid>   # evaluation/simulator/*.png
 
+# Grid of the `weather-grid` EDR collection (T083, D-127; docs/setup/edr.md). Same .env as above, no FROST user.
+# pygeoapi reads it on the next request; a range other than May–August needs its config's temporal extent changed.
+$DC run --rm --build -u $(id -u) sensor-sim export-grid --resolution 250m --from 2026-05-01 --to 2026-08-31 --out /data/weather_grid.nc
+
 # Station snapshots for finished visits (T081, D-121): fetched on completion; this fills the gaps or fetches again.
 $DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --missing [--project <uuid>]   # or --visit <uuid>; --at-observation
 
 # OGC collections, filters and paging (T068). OGC_AUTH is an admin credential (T069; docs/setup/ogc-access.md)
 OGC_AUTH='Token <key>' scripts/ogc-smoke.sh [base-url]
+
+# EDR queries of `weather-stations` and `weather-grid` (T083); needs the May–August backfill and the export above
+OGC_AUTH='Token <key>' scripts/edr-smoke.sh [base-url]
 
 # OGC CITE conformance run (T070, D-113; evaluation/interop/README.md). Profile `test`: second pygeoapi + TEAM Engine, not started by a plain `up`.
 $DC --profile test up -d pygeoapi-cite ets-features   # then the REST call in evaluation/interop/README.md; stop both afterwards

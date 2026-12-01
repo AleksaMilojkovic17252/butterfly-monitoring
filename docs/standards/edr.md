@@ -2,14 +2,15 @@
 
 This note describes OGC API – Environmental Data Retrieval (EDR) and what pygeoapi 0.24.0 can serve
 with it. It fixes the facts that T083–T085, T117 and T095 build on, and it is the basis of the EDR
-chapter in thesis Part 2. **Nothing in E13 is built yet.** Every "T0xx does …" below is a plan. The
+chapter in thesis Part 2. T083 has since built the `weather-stations` and `weather-grid` collections
+([D-127](../DECISIONS.md)); what this note says about T084, T085, T117 and T095 is still a plan. The
 station and grid values are **simulated** ([D-018](../DECISIONS.md)); only T117's forecast and
 T095's check against another server use real data ([D-125](../DECISIONS.md) point 4). Facts were
 checked on 2026-12-01. "From the source" means read in the pygeoapi code, "checked in memory" means
-the installed pygeoapi code was run on a made-up configuration and synthetic data, and **no EDR
-request has been sent over HTTP** to this project's server. §6 compares pygeoapi with the 1.2
-requirements one by one. The sources are listed in §11; the working notes with line numbers are in
-`tmp/t082/notes.md` (not committed).
+the installed pygeoapi code was run on a made-up configuration and synthetic data, and **"over
+HTTP"** means T083 sent the request to this project's server. §6 compares pygeoapi with the 1.2
+requirements one by one, on the source and the in-memory runs only. The sources are listed in §11;
+the working notes with line numbers are in `tmp/t082/notes.md` (not committed).
 
 ## 1. Purpose and scope
 
@@ -75,11 +76,11 @@ A successful request with no data should answer **204** with no body (§9.2).
 
 ## 3. Query types
 
-Example URLs are relative to `/ogc/collections/` and use the planned collections `weather-stations`
-(T083), `weather-grid` (T083) and `weather-forecast` (T117). Spaces must be percent-encoded when
+Example URLs are relative to `/ogc/collections/` and use the collections `weather-stations` and
+`weather-grid` (T083) and the planned `weather-forecast` (T117). Spaces must be percent-encoded when
 sent. Ids, coordinates and times are examples.
 
-| Query | Returns | Key parameters | Example | Served by (planned) |
+| Query | Returns | Key parameters | Example | Served by |
 |---|---|---|---|---|
 | `position` | Data at a point or points | `coords` POINT or MULTIPOINT | `weather-grid/position?coords=POINT(20.46 44.81)&datetime=2026-07-15T09:00:00Z/2026-07-15T10:00:00Z` | xarray-edr |
 | `radius` | Data within a distance of a point | `coords`, `within`, `within-units` (both required) | `weather-grid/radius?coords=POINT(20.46 44.81)&within=2&within-units=km` | **nothing** |
@@ -167,7 +168,7 @@ support table agrees.
 
 | Provider | Data source | Query types | Output | Main limits |
 |---|---|---|---|---|
-| `SensorThingsEDR` | A SensorThings 1.1 server (FROST) | `items`, `locations`, `cube`, `area` | CoverageJSON (GeoJSON for the location list), HTML, CSV | 100 values per Datastream; no `position` |
+| `SensorThingsEDR` | A SensorThings 1.1 server (FROST) | `items`, `locations`, `cube`, `area` | CoverageJSON (GeoJSON for the location list), HTML, CSV | `defaultTop` values per Datastream (10 000 here); no `position` |
 | `xarray-edr` | A NetCDF or Zarr file (also several files, or S3) | `position`, `cube` | CoverageJSON, HTML, CSV for point results | Gridded data only; no `area` |
 
 Neither offers `radius`, `trajectory`, `corridor` or `instances`. Asking for an unsupported data query
@@ -181,8 +182,9 @@ What matters for a client:
 - **Location id** is the FROST Thing id. The provider puts it into one filter, so the standard's
   comma-separated list of ids should not be expected to work (from the source, not tried).
 - **`parameter-name`** is the ObservedProperty's `@iot.id`. The provider sends it to FROST as a
-  quoted string (`@iot.id eq '1'`), while this FROST's ids are numbers. Whether FROST accepts that is
-  **VERIFY (T083)**.
+  quoted string (`@iot.id eq '1'`), while this FROST's ids are numbers. FROST 2.8.2 accepts it:
+  over HTTP, `eq '1'` finds the same ObservedProperty as `eq 1`, and `parameter-name=1,3` returns
+  both.
 - **Response keys differ from the request.** `parameter_names` of the collection is keyed by id, but a
   data response keys parameters and ranges by the property **name** with spaces turned into `+`:
   `Air+temperature`, `Relative+humidity`, `Wind+speed`, `Global+solar+radiation`. T084 and T085 must
@@ -190,39 +192,50 @@ What matters for a client:
 - **`datetime`** filters the nested Observations by `phenomenonTime`. The class also sets
   `time_field` to `resultTime`, but `locations`, `cube` and `area` never read it; only the feature
   query's filter does. The `t` axis shows `resultTime`, else `phenomenonTime`; the simulator sends
-  both with the same value ([D-120](../DECISIONS.md)). T083 still has to show that the filter returns
-  exactly the requested window, since an empty answer was once seen elsewhere (D-118).
+  both with the same value ([D-120](../DECISIONS.md)). Over HTTP, `locations` and `area` returned the
+  same times and values as FROST for four backfilled windows, both edges included, and for a live
+  value ([D-127](../DECISIONS.md) point 3).
 - **Range limit.** The provider does not follow `nextLink` in nested Observations (a `TODO` in the
   source). Values are ordered oldest first, so a long window returns the **first** `defaultTop` values
-  (100, about 17 hours at 10 minutes) and nothing says that it was cut.
+  and nothing says that it was cut. FROST's default is 100 (about 17 hours at 10 minutes); T083 raised
+  it to 10 000, FROST's `maxTop` (about 69 days). Over HTTP, a May–August request ends at
+  2026-07-09T10:30Z.
 - **`locations` without an id** returns one feature per Datastream that has an Observation in the
   window, so a station with four properties appears four times. The body is GeoJSON although the
   `Content-Type` says CoverageJSON.
 - **`bbox` on a `locations` query with an id** replaces the filter on the Thing, so the two must not
   be combined.
 - **`items`** is served by a second provider on the same collection. The documentation's example is
-  `type: feature`, `name: SensorThings`, `data: …/v1.1/Things`, `title_field: name`. From the source,
-  `datetime` on `items` fails unless that provider has a `time_field`.
+  `type: feature`, `name: SensorThings`, `data: …/v1.1/Things`, `title_field: name`. `datetime` on
+  `items` answers 500 unless that provider has a `time_field` (over HTTP); with
+  `Datastreams/Observations/phenomenonTime`, a window between two values matches no station.
 
 ### 5.2 xarray-edr
 
 - **`position` needs an interval or a date.** `datetime=start/end` and a plain date (the whole day)
-  work; a single timestamp such as `2026-07-15T09:00:00Z` matches nothing and gives 204 (checked in
-  memory). `cube` accepts a single timestamp only if it is exactly one of the file's time steps.
+  work; a single timestamp such as `2026-07-15T09:00:00Z` matches nothing and gives 204 (over HTTP).
+  `cube` accepts a single timestamp only if it is exactly one of the file's time steps. Without
+  `datetime`, both answer the whole file.
 - **Nearest cell, with no distance limit.** `position` takes the closest grid cell, even for a point
-  far outside the grid (checked in memory). The caller has to check the extent.
+  far outside the grid (over HTTP: a point in Niš gets a corner cell's values). The caller has to
+  check the extent.
 - **Only a POINT is meaningful.** A LINESTRING returns every combination of its x and y values, not
   values along the line, and a MULTIPOINT returns the whole grid; both answer 200 with axes labelled
   from the request. A POLYGON ends in 500 (checked in memory).
-- **Request times must be UTC with `Z`.** An offset such as `+02:00` ends in 500 (checked in memory).
+- **Request times must be UTC with `Z`.** An offset such as `+02:00` ends in 500 (over HTTP).
 - **Latitude must be stored north to south.** The `cube` output always declares the `y` axis from
   north to south but writes the values in file order, so a file with ascending latitude comes out
-  **mirrored** (checked in memory). T083's export must write latitude descending.
+  **mirrored** (checked in memory). T083's export writes latitude descending, and over HTTP a `cube`
+  value equals `position` at the same coordinate.
 - **No native output.** EDR queries return CoverageJSON (or its HTML and CSV renderings), never
   NetCDF or Zarr.
-- **A box that misses the grid** ends in 500 on `cube`, not 204 (checked in memory).
+- **A box that misses the grid** ends in 500 on `cube`, not 204 (over HTTP).
 - **Response times** look like `2026-07-15T09:00:00.000000000`, with no `Z`. They are UTC if
   the file is.
+- **The file is opened on every request:** a new export was served without restarting pygeoapi
+  (over HTTP).
+- **Missing values break it.** A query that selects a NaN answers 500: `gen_covjson` replaces it
+  with `None` and then calls `np.isnan` on it (over HTTP). T117's file must have no missing values.
 - **File requirements:** CF-style `units` on each variable (others are skipped); coordinates found by
   `degrees_east`/`degrees_north` units and the name `time`, or set with `x_field`, `y_field`,
   `time_field`; at least two cells along x and along y; WGS84 unless a CRS is given.
@@ -238,15 +251,16 @@ What matters for a client:
   base class).
 - `limit` has no effect on either provider's data queries.
 - A collection with only an EDR provider takes its temporal extent **only from the configuration**,
-  never from the file. If it is set, a `datetime` wholly outside it answers 400. If it is not set, the
-  collection advertises none. T085 reads the grid's time extent, so T083 has to set it to the
-  exported range.
+  never from the file. If it is set, a `datetime` wholly outside it answers 400 (over HTTP). If it is
+  not set, the collection advertises none. T085 reads the grid's time extent, so T083 set it to the
+  exported range; it is changed by hand with the export.
 - The configured NetCDF file has to exist when pygeoapi starts: the image builds its OpenAPI document
   by loading every EDR provider and by default fails on one that does not load. The collection
-  description loads them too.
+  description loads them too. Until the first export, a committed placeholder file stands in
+  ([D-127](../DECISIONS.md) point 8).
 - **Packages:** the pygeoapi 0.24.0 image **has `xarray` 2024.2.0 and `netCDF4` 1.6.5** (and `zarr`
-  2.17.0), so T083 needs no image extension for the grid. The simulator image has neither, so the
-  grid export adds them there (new dependencies: ask first). The pygeoapi image has no `cfgrib` or
+  2.17.0), so the grid needed no image extension. T083 added `xarray` 2026.9.0 and `netCDF4`
+  1.7.5.1.post1 to the simulator image for the export. The pygeoapi image has no `cfgrib` or
   `eccodes`, which does not matter if T117 reads GRIB elsewhere and hands pygeoapi a NetCDF or Zarr
   file, as its criteria say.
 
@@ -403,9 +417,9 @@ What pygeoapi 0.24.0 returned in memory (same parts, host shortened):
   are in pygeoapi's code, and no ticket patches it.
 - **Callers (T084, T085, T117):** send an interval in UTC with `Z`; send one POINT; send only known
   parameter names; handle 204 before parsing, and treat a 500 as a possible bad request.
-- **Collections (T083):** write latitude north to south and set the temporal extent. Units in the
-  grid file are copied into the metadata as UCUM, so T083 chooses between CF spellings (`degC`) and
-  UCUM codes (`Cel`).
+- **Collections (T083):** latitude is written north to south and the temporal extent is set. Units in
+  the grid file are copied into the metadata as UCUM; T083 kept the CF spellings (`degC`, not the
+  UCUM code `Cel`).
 - **Other servers (T095):** a client must tolerate a missing `output_formats`, an object as a label
   and `crs` as strings. FMI departs too: its parameters have an `observedProperty` without an `id`
   (A.24 F).
@@ -439,11 +453,10 @@ same FROST server through pygeoapi (`weather-stations`, T083, T085), over a grid
    the transect midpoint, through `position` over the visit window (T084, compared with the manual and
    station snapshots).
 2. **Seasonal series per site** (§9.4). One site's values from May to August, to set against counts. At
-   10 minutes that is 123 days × 144 = **17 712 values per Datastream**, far over the 100-value cut.
-   Through the stations it takes at least 178 windowed requests per station, or a higher `defaultTop`
-   in FROST. 17 712 is also above FROST's `maxTop` (10 000), so that limit may need raising too
-   (VERIFY, T083). Through the grid, `position` at the station point returns 2 952 hourly values in
-   one request, but they are interpolated.
+   10 minutes that is 123 days × 144 = **17 712 values per Datastream**. Through the stations one
+   answer holds 10 000 of them (T083 raised `defaultTop` to FROST's `maxTop`, and left `maxTop`), so
+   the season takes two windowed requests per station. Through the grid, `position` at the station
+   point returns 2 952 hourly values in one request, but they are interpolated.
 3. **A polygon and a period** (§9.4). `area` over the stations inside the study area. On the grid only
    a box (`cube`) is possible.
 4. **Along the transect** (§9.4). Needs `trajectory` or `corridor`. Not available.
@@ -460,17 +473,18 @@ ten days of forecast. Its parameter names include `temperature`, `humidity`, `wi
 
 ## 9. What is possible with the available providers
 
-"Expected" means the source supports it and nothing has been tried over HTTP.
+"Works" means the query was sent over HTTP in T083 (the callers, T084 and T085, are not built).
+"Expected" means the source supports it and it has not been tried.
 
 | Use case | EDR query | Provider | Status |
 |---|---|---|---|
-| Weather at the visit's station, now or over the visit (T085; T084 fallback) | `locations/{thing_id}?datetime=…&parameter-name=…` | SensorThingsEDR | Expected for windows up to about 16.5 hours (100 values). `datetime` and `parameter-name` to be tested (T083) |
-| Weather at the transect midpoint at visit time (T084) | `position?coords=POINT(…)&datetime=start/end` | xarray-edr on the simulated grid | Expected, only inside the exported range (May–August) and with an interval |
-| Stations inside a polygon over a period | `area?coords=POLYGON(…)&datetime=…` | SensorThingsEDR | Expected; same 100-value cut |
-| A box over a period | `cube?bbox=…&datetime=…` | SensorThingsEDR, xarray-edr | Expected; stations cut at 100 values; grid needs latitude descending |
+| Weather at the visit's station, now or over the visit (T085; T084 fallback) | `locations/{thing_id}?datetime=…&parameter-name=…` | SensorThingsEDR | Works; matched FROST for windows up to a day. At most 10 000 values per Datastream (about 69 days) |
+| Weather at the transect midpoint at visit time (T084) | `position?coords=POINT(…)&datetime=start/end` | xarray-edr on the simulated grid | Works, only inside the exported range (May–August) and with an interval; the caller checks that the point is inside the grid |
+| Stations inside a polygon over a period | `area?coords=POLYGON(…)&datetime=…` | SensorThingsEDR | Works; same 10 000-value cut |
+| A box over a period | `cube?bbox=…&datetime=…` | SensorThingsEDR, xarray-edr | Works; stations cut at 10 000 values; a box outside the grid answers 500 |
 | A polygon over a period on the grid | `area` | — | Not available; use `cube` on the polygon's bounding box |
-| Seasonal series per site, station values | `locations/{thing_id}` with a season-long `datetime` | SensorThingsEDR | Limited: returns the first 100 values; needs chunked requests or raised FROST limits (T083 decides) |
-| Seasonal series per site, grid values | `position` over the season | xarray-edr | Expected; hourly and interpolated |
+| Seasonal series per site, station values | `locations/{thing_id}` with a season-long `datetime` | SensorThingsEDR | Limited: returns the first 10 000 values; May–August takes two requests |
+| Seasonal series per site, grid values | `position` over the season | xarray-edr | Works; hourly and interpolated |
 | Weather within a radius of a transect | `radius` | — | Not available (neither provider) |
 | Weather along the transect | `corridor`, `trajectory` | — | Not available; F54 removed, custom provider rejected (D-125 point 7) |
 | Comparing forecast runs | `instances` | — | Not available; T117 keeps only the latest run |
@@ -479,12 +493,14 @@ ten days of forecast. Its parameter names include `temperature`, `humidity`, `wi
 
 ## 10. Limitations and fallbacks
 
-- **Fallbacks (E13).** If `locations` cannot filter by `datetime`, T085 reads FROST directly
-  (`frost.fetch_observations`) and the thesis records the gap. If the grid collection fails, T084 uses
-  the station collection. If T117's GRIB stack cannot be built in time, T117 is dropped. If EDR as a
+- **Fallbacks (E13).** The first is not needed: `locations` filters by `datetime` (T083), so T085
+  does not have to read FROST directly. If the grid collection fails, T084 uses the station
+  collection. If T117's GRIB stack cannot be built in time, T117 is dropped. If EDR as a
   whole slips, the SensorThings snapshots (T081) stay and this note is the EDR part of the thesis.
 - **Doubly synthetic grid.** The grid is interpolated from simulated stations. It demonstrates
   `position` queries and says nothing about the weather.
+- **Grid area.** The advertised spatial extent is all of Europe and `position` answers for any point,
+  so T084 and T085 must check that the point is inside the grid ([D-127](../DECISIONS.md) point 6).
 - **Real data stays apart.** The forecast and FMI's data never fill a visit's weather or enter the
   comparison (D-125 point 4).
 - **Not EDR 1.2 conformant.** pygeoapi declares 1.0 core; the differences are listed in §6.
@@ -510,4 +526,4 @@ ten days of forecast. Its parameter names include `temperature`, `humidity`, `wi
 | FMI open data EDR service. https://opendata.fmi.fi/edr (`/collections/ecmwf`, `/conformance`) | live service | 2026-12-01 |
 | ECMWF open data (CC-BY-4.0 and ECMWF Terms of Use). https://ecmwf.int/en/forecasts/datasets/open-data | — | 2026-12-01 |
 | QGIS plugin *Environmental Data Retrieval*. https://plugins.qgis.org/plugins/edr_plugin/, https://github.com/MetOffice/qgis-plugin-edr | 1.1.0, 2026-01-06 | 2026-12-01 |
-| Project: [TICKET_DETAILS.md](../TICKET_DETAILS.md) E13, T082–T085, T117, T095; [DECISIONS.md](../DECISIONS.md) D-018, D-117, D-118, D-120, D-121, D-125, D-126; [sensorthings.md](sensorthings.md); development plan §4, §9.4 | — | — |
+| Project: [TICKET_DETAILS.md](../TICKET_DETAILS.md) E13, T082–T085, T117, T095; [DECISIONS.md](../DECISIONS.md) D-018, D-117, D-118, D-120, D-121, D-125, D-126, D-127; [sensorthings.md](sensorthings.md); development plan §4, §9.4 | — | — |

@@ -17,6 +17,20 @@ x-pygeoapi: &pygeoapi
     PYGEOAPI_DB_PASSWORD: ${PYGEOAPI_DB_PASSWORD:?set in .env}
   volumes:
     - ./pygeoapi/config/pygeoapi-config.yml:/pygeoapi/local.config.yml:ro
+    - ./data/edr:/data
+    - ./pygeoapi/data/weather_grid_placeholder.nc:/pygeoapi/weather_grid_placeholder.nc:ro
+  # The `weather-grid` collection (T083, D-127): pygeoapi does not start without its file, so until
+  # `export-grid` has run, the committed placeholder is copied (through a .tmp file, so an interrupted
+  # copy leaves no half file under the real name). Then the image's own entry point.
+  entrypoint:
+    - sh
+    - -c
+    - |
+      [ -f /data/weather_grid.nc ] || {
+        cp /pygeoapi/weather_grid_placeholder.nc /data/placeholder.nc.tmp &&
+          mv /data/placeholder.nc.tmp /data/weather_grid.nc
+      }
+      exec /entrypoint.sh
   depends_on:
     db:
       condition: service_healthy
@@ -141,6 +155,9 @@ services:
       persistence_db_username: ${FROST_DB_USER:-frost}
       persistence_db_password: ${FROST_DB_PASSWORD:?set in .env}
       persistence_autoUpdateDatabase: "true"
+      # Rows per page when a request has no $top, up from 100 to FROST's maxTop (T083, D-127): the
+      # `weather-stations` EDR provider does not follow the next links of a Datastream's values.
+      defaultTop: "10000"
       # FROST builds links from each request it gets, so internal clients get internal links and nginx
       # rewrites them for /sta/. This relies on two defaults: serviceRootUrl empty, and X-Forwarded
       # headers off (turned on, internal links come out as null://).
@@ -219,6 +236,9 @@ services:
       # FROST's create-only user (T115, set by `frost-users`). Empty: the simulator stops.
       FROST_SIM_USER: ${FROST_SIM_USER:-}
       FROST_SIM_PASSWORD: ${FROST_SIM_PASSWORD:-}
+    volumes:
+      # Where `export-grid` writes (T083); run it with `-u <your uid>`, the image's user is nobody.
+      - ./data/edr:/data
     depends_on:
       django:
         condition: service_healthy

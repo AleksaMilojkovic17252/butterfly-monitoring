@@ -206,3 +206,52 @@ resources:
         # `datetime` keeps the Datastreams with an Observation in the window; the Observation shown stays the newest one.
         time_field: Observations/phenomenonTime
         title_field: name
+
+  # The stations' values through EDR (T083, D-127): pygeoapi asks FROST on every request. All stations in
+  # FROST, whatever their project. `locations/{id}` takes the Thing id, `parameter-name` the
+  # ObservedProperty id; the answer names the parameters, e.g. `Air+temperature` (D-126). At most 10000
+  # values per Datastream and answer (FROST's defaultTop), the oldest first, cut without a notice.
+  weather-stations:
+    type: collection
+    title: Weather at the stations (EDR)
+    description: Air temperature, relative humidity, wind speed and solar radiation at the stations (simulated values)
+    keywords: [weather, sensors, sensorthings, edr, microclimate, simulated]
+    extents:
+      spatial: *spatial_extent
+    providers:
+      - type: edr
+        name: SensorThingsEDR
+        data: http://frost:8080/FROST-Server/v1.1/
+      # `items`: the stations as features. SensorThingsEDR leaves that to a feature provider.
+      - type: feature
+        name: SensorThings
+        data: http://frost:8080/FROST-Server/v1.1/Things
+        # Without it `items?datetime=` answers 500. Keeps the stations with an Observation in the window.
+        time_field: Datastreams/Observations/phenomenonTime
+        title_field: name
+
+  # An hourly grid interpolated from the simulated stations (T083, D-127), written by
+  # `sensorsim export-grid` (docs/setup/edr.md).
+  weather-grid:
+    type: collection
+    title: Weather grid (EDR)
+    description: Hourly air temperature, relative humidity, wind speed and solar radiation on a grid over one project, interpolated from its simulated stations (doubly synthetic)
+    keywords: [weather, grid, netcdf, edr, simulated]
+    extents:
+      spatial: *spatial_extent
+      # Not read from the file (D-126): keep equal to the range `export-grid` logs. pygeoapi refuses a
+      # `datetime` wholly outside it (400), and T085 reads it.
+      temporal:
+        begin: 2026-04-30T22:00:00Z
+        end: 2026-08-31T21:00:00Z
+    providers:
+      - type: edr
+        name: xarray-edr
+        # The placeholder until the first export (compose.yaml).
+        data: /data/weather_grid.nc
+        x_field: lon
+        y_field: lat
+        time_field: time
+        format:
+          name: netcdf
+          mimetype: application/x-netcdf
