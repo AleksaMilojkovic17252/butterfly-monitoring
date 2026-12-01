@@ -2364,7 +2364,7 @@ Out of scope: Habitat feature photos and an admin page for habitat features. Edi
 [#131](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/131) · E11 · added 2026-11-07 as a follow-up to T102 · P1 · could · labels: `evaluation`, `database`, `could` · implements F61 (P1 part) · est. 1 d · **deferred**
 
 Depends on: T071, T102
-Notes: deferred on 2026-11-09 at the developer's request (D-116); Phase 1 is treated as finished and work moves to Phase 2. T075 was removed from "Depends on" on 2026-11-09 when T075 was deferred (D-116). It was only a scheduling dependency, so the benchmark would not change the data the Part 1 evaluation run uses. If T075 is done later, run it on its own data and keep T114's larger tables out of that database. The issue (#131) is created on GitHub by the developer.
+Notes: deferred on 2026-11-09 at the developer's request (D-116); Phase 1 is treated as finished and work moves to Phase 2. T075 was removed from "Depends on" on 2026-11-09 when T075 was deferred (D-116). It was only a scheduling dependency, so the benchmark would not change the data the Part 1 evaluation run uses. If T075 is done later, run it on its own data and keep T114's larger tables out of that database.
 
 Why: T102 (D-111) found no benefit from a `geography` expression index or a `&&` prefilter, but the generator makes the same 14 plant records, 11 habitat features and 26 sections at every scale, so the nearest-host-plant KNN (query 08), Q3 (06) and the habitat side of Q4 (07) were barely stressed. D-111 rule 2 also says that a geography filter as the **first** filter on a large table was never measured. This ticket measures both with the T102 runner.
 
@@ -2380,7 +2380,7 @@ Out of scope: more transects or visits (T102 covered those); general claims (one
 [#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) · E12 · added 2026-11-25 during T076 · P2 · must · labels: `mobile`, `backend`, `infra`, `ogc`, `must` · implements F51 (reinstated) · est. 3 d · **done**
 
 Depends on: T077, T078, T079, T080
-Notes: the last E12 ticket. F51 (MQTT) was removed in v4 (CONVENTIONS A.1); the developer reinstated it on 2026-11-25 during T076. During T076 the developer also chose to keep MQTT **on** from T077 (ports inside the Compose network only, see docs/standards/sensorthings.md §7); this ticket exposes it to the phone. The issue (#132) is created on GitHub by the developer.
+Notes: the last E12 ticket. F51 (MQTT) was removed in v4 (CONVENTIONS A.1); the developer reinstated it on 2026-11-25 during T076. During T076 the developer also chose to keep MQTT **on** from T077 (ports inside the Compose network only, see docs/standards/sensorthings.md §7); this ticket exposes it to the phone.
 
 Notes (2026-11-30, D-123, D-124): built in two halves (server, then phone). No criterion asks for automated tests only, so none is skipped. Two changes from the text: an alert needs two evaluations in a row **from the same property** (temperature or wind), the developer's choice, so one gust raises nothing; and the demo posts **two** Observations (after a baseline), not one, because of that rule. A paused visit does not stay connected in the background. Checked on the phone over USB on 2026-11-30 (D-124). The station strip and alert banner add to an already crowded active visit screen; its reorganisation is T116.
 
@@ -2407,7 +2407,7 @@ Out of scope: push notifications with the app closed (FCM); the phone publishing
 [#133](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/133) · E04 · added 2026-11-30 during the T115 phone check · P2 · should · labels: `mobile`, `should` · est. — · **deferred**
 
 Depends on: T115
-Notes: a reminder from the developer: the screen should be **fully** reorganised, not only the station values. Left as it is for T115. The issue (#133) is not on GitHub yet; the developer creates it.
+Notes: a reminder from the developer: the screen should be **fully** reorganised, not only the station values. Left as it is for T115.
 
 Why: The map should be the main part of the screen, but it keeps losing space, and the buttons at the bottom have grown too big. Seen on a Galaxy S24 during T115 (no banner showing): the map had about 40 % of the height; the app bar, the Time/Distance header and the station strip about 25 %; the bottom buttons about 25 %. Every banner takes more from the map: with the station's alert banner showing and the strip wrapped to three lines, the map was under 30 %.
 
@@ -2425,7 +2425,6 @@ Out of scope: new features on the screen; other screens; tests (D-021).
 [#134](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/134) · E13 · added 2026-12-01 in the EDR re-plan (D-125) · P2 · should · labels: `backend`, `ogc`, `mobile`, `should` · implements F90 · est. 2 d · **todo**
 
 Depends on: T083
-Notes: the issue (#134) is created on GitHub by the developer; the number matches only if it is the next issue.
 
 Why: Everything else in E12 and E13 is simulated. This ticket brings in one real dataset: the ECMWF open-data forecast for the project area, published as an EDR collection, so the phone can show when the next 24–48 hours suit a walk under the project's protocol. It shows that the same EDR setup (pygeoapi `xarray-edr`, T083) serves real model data, and it answers a question researchers actually have, "when should I walk?", which T115 answers only for the present moment.
 
