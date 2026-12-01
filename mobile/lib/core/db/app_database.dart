@@ -28,6 +28,7 @@ import 'package:mobile/core/db/taxon_usages.dart';
 import 'package:mobile/core/db/transect_proposals.dart';
 import 'package:mobile/core/db/transect_sections.dart';
 import 'package:mobile/core/db/transects.dart';
+import 'package:mobile/core/db/walk_forecast_caches.dart';
 
 part 'app_database.g.dart';
 
@@ -57,13 +58,14 @@ part 'app_database.g.dart';
     RouteRecordingPoints,
     EvalEvents,
     SensorStationLinks,
+    WalkForecastCache,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 22;
+  int get schemaVersion => 23;
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'butterfly');
@@ -282,6 +284,10 @@ class AppDatabase extends _$AppDatabase {
           schema.surveyVisit,
           schema.surveyVisit.weatherSourceEnd,
         );
+      },
+      from22To23: (m, schema) async {
+        // Local only (T117): no pull cursors are reset.
+        await m.createTable(schema.walkForecastCache);
       },
     ),
   );

@@ -19,9 +19,10 @@ x-pygeoapi: &pygeoapi
     - ./pygeoapi/config/pygeoapi-config.yml:/pygeoapi/local.config.yml:ro
     - ./data/edr:/data
     - ./pygeoapi/data/weather_grid_placeholder.nc:/pygeoapi/weather_grid_placeholder.nc:ro
-  # The `weather-grid` collection (T083, D-127): pygeoapi does not start without its file, so until
-  # `export-grid` has run, the committed placeholder is copied (through a .tmp file, so an interrupted
-  # copy leaves no half file under the real name). Then the image's own entry point.
+  # The `weather-grid` (T083, D-127) and `weather-forecast` (T117, D-130) collections: pygeoapi does not
+  # start without their files, so until `export-grid` and `fetch_weather_forecast` have run, the committed
+  # placeholder is copied for each (through a .tmp file, so an interrupted copy leaves no half file under
+  # the real name). Then the image's own entry point.
   entrypoint:
     - sh
     - -c
@@ -29,6 +30,10 @@ x-pygeoapi: &pygeoapi
       [ -f /data/weather_grid.nc ] || {
         cp /pygeoapi/weather_grid_placeholder.nc /data/placeholder.nc.tmp &&
           mv /data/placeholder.nc.tmp /data/weather_grid.nc
+      }
+      [ -f /data/weather_forecast.nc ] || {
+        cp /pygeoapi/weather_grid_placeholder.nc /data/placeholder_forecast.nc.tmp &&
+          mv /data/placeholder_forecast.nc.tmp /data/weather_forecast.nc
       }
       exec /entrypoint.sh
   depends_on:
@@ -125,8 +130,13 @@ services:
       STA_AT_OBSERVATION_SNAPSHOTS: ${STA_AT_OBSERVATION_SNAPSHOTS:-false}
       # EDR snapshots (T084). No depends_on: a pygeoapi that is down is logged and backfilled.
       PYGEOAPI_INTERNAL_URL: ${PYGEOAPI_INTERNAL_URL:-http://pygeoapi:5000/ogc}
+      # Where `fetch_weather_forecast` downloads from (T117); a mirror of ECMWF's open data may stand in.
+      ECMWF_OPEN_DATA_URL: ${ECMWF_OPEN_DATA_URL:-https://data.ecmwf.int/forecasts}
     volumes:
       - staticfiles:/app/staticfiles
+      # `fetch_weather_forecast` writes the forecast here for pygeoapi (T117, D-130); run it with
+      # `-u <your uid>`, the directory is yours.
+      - ./data/edr:/data/edr
     depends_on:
       db:
         condition: service_healthy

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Smoke test of the OGC API - Features collections (T068). Reads only: the POST and DELETE at the end
 # must be refused, and the DELETE names an id that does not exist.
+# The EDR collections, `weather-forecast` (T117) among them, are in scripts/edr-smoke.sh.
 #
 #   OGC_AUTH='Token <key>' scripts/ogc-smoke.sh [base-url]        default http://localhost:8080/ogc
 #

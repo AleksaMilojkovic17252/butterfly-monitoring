@@ -1,6 +1,7 @@
 """Read-only station and weather endpoints: the list the sensor simulator reads (T079, D-120; admins
-only), a station's latest values for the phone (T080, D-122; any member of its project) and the
-weather at a transect for the app's auto-fill (T085, D-129; any member of its project).
+only), a station's latest values for the phone (T080, D-122; any member of its project), the
+weather at a transect for the app's auto-fill (T085, D-129; any member of its project) and the walk
+forecast of a transect (T117, D-130; any member of its project).
 """
 
 import logging
@@ -18,7 +19,7 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from apps.accounts.permissions import IsAdminGroup
-from apps.environment import edr, frost, services, weather_now
+from apps.environment import edr, frost, services, walk_forecast, weather_now
 from apps.environment.models import SensorStationLink
 from apps.environment.serializers import (
     CurrentWeatherQuerySerializer,
@@ -26,6 +27,8 @@ from apps.environment.serializers import (
     StationLatestSerializer,
     StationListQuerySerializer,
     StationListSerializer,
+    WalkForecastQuerySerializer,
+    WalkForecastSerializer,
 )
 from apps.projects.models import Project
 from apps.projects.services import projects_for
@@ -59,6 +62,14 @@ class WeatherServerFailed(APIException):
     status_code = status.HTTP_502_BAD_GATEWAY
     default_detail = "Weather server answered with an error"
     default_code = "weather_server_error"
+
+
+def _weather_server_error(error):
+    """The API error for an `EdrError`: 503 when the server does not answer, else 502."""
+    # pygeoapi answers 5xx when FROST, which one of its collections reads, does not answer.
+    if isinstance(error, edr.EdrUnreachable) or (error.status or 0) >= 500:
+        return WeatherServerUnreachable()
+    return WeatherServerFailed()
 
 
 class StationListView(APIView):
@@ -156,8 +167,33 @@ class CurrentWeatherView(APIView):
             weather = weather_now.current_weather(transect, at)
         except edr.EdrError as error:
             logger.warning("transect %s: current weather not read: %s", transect.pk, error)
-            # pygeoapi answers 5xx when FROST, which it reads, does not answer.
-            if isinstance(error, edr.EdrUnreachable) or (error.status or 0) >= 500:
-                raise WeatherServerUnreachable() from error
-            raise WeatherServerFailed() from error
+            raise _weather_server_error(error) from error
         return Response(CurrentWeatherSerializer(weather).data)
+
+
+class WalkForecastView(APIView):
+    # As `StationLatestView`: JWT, and a project the user is not a member of is 404, as is a
+    # transect that is not that project's.
+
+    @extend_schema(
+        parameters=[OpenApiParameter("transect", OpenApiTypes.UUID, required=True)],
+        responses=WalkForecastSerializer,
+        description="Hourly weather of the next 48 hours at the midpoint of a transect, from the "
+        "real ECMWF forecast read through OGC API - EDR (`weather-forecast`). 200 with `reason` "
+        "and no hours when there is no forecast for the project or the place, 503 when the EDR "
+        "server does not answer, 502 when it answers with an error.",
+    )
+    def get(self, request, project_id):
+        query = WalkForecastQuerySerializer(data=request.query_params)
+        query.is_valid(raise_exception=True)
+        project = get_object_or_404(projects_for(request.user), pk=project_id)
+        transect = get_object_or_404(
+            transects_for(request.user).filter(project=project),
+            pk=query.validated_data["transect"],
+        )
+        try:
+            forecast = walk_forecast.for_transect(transect, timezone.now())
+        except edr.EdrError as error:
+            logger.warning("transect %s: walk forecast not read: %s", transect.pk, error)
+            raise _weather_server_error(error) from error
+        return Response(WalkForecastSerializer(forecast).data)

@@ -127,6 +127,11 @@ STA_AT_OBSERVATION_SNAPSHOTS = (
 )
 # pygeoapi as containers reach it, past nginx and its login; EDR snapshots (T084) read from it.
 PYGEOAPI_INTERNAL_URL = os.environ.get("PYGEOAPI_INTERNAL_URL", "http://pygeoapi:5000/ogc")
+# The walk forecast (T117, D-130): where `fetch_weather_forecast` downloads from, and the file it
+# writes for pygeoapi's `weather-forecast` collection (a .json file beside it says what it holds).
+ECMWF_OPEN_DATA_URL = os.environ.get("ECMWF_OPEN_DATA_URL", "https://data.ecmwf.int/forecasts")
+# Not from the environment: compose mounts data/edr there, and pygeoapi reads this very file.
+WEATHER_FORECAST_PATH = "/data/edr/weather_forecast.nc"
 
 # Photos live in MinIO and are reached only through Django (D-013).
 AWS_S3_ENDPOINT_URL = os.environ.get("AWS_S3_ENDPOINT_URL", "http://minio:9000")

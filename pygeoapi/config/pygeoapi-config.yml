@@ -255,3 +255,35 @@ resources:
         format:
           name: netcdf
           mimetype: application/x-netcdf
+
+  # Real data, unlike the two collections above (T117, D-130): the ECMWF open-data forecast for one project's
+  # area, written by `manage.py fetch_weather_forecast` (docs/setup/weather-forecast.md).
+  weather-forecast:
+    type: collection
+    title: Weather forecast (EDR, real ECMWF data)
+    description: "Real ECMWF forecast data, not simulated: temperature, wind speed, total cloud cover and precipitation of the latest IFS run (0.25 degrees, 3-hour steps) on a grid around one project. Licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This service is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF). Source www.ecmwf.int. Modified: cut to the project area and converted. ECMWF does not accept any liability for errors or omissions in the data."
+    keywords: [weather, forecast, ecmwf, grid, netcdf, edr]
+    links:
+      - type: text/html
+        rel: license
+        title: CC BY 4.0
+        href: https://creativecommons.org/licenses/by/4.0/
+        hreflang: en
+    extents:
+      spatial: *spatial_extent
+      # The forecast rolls and the range is not read from the file (D-126), so it is wide and fixed: a window
+      # inside it that the file does not hold answers 204 (D-127, D-128).
+      temporal:
+        begin: 2026-01-01T00:00:00Z
+        end: 2030-12-31T23:00:00Z
+    providers:
+      - type: edr
+        name: xarray-edr
+        # The placeholder until the first fetch (compose.yaml).
+        data: /data/weather_forecast.nc
+        x_field: lon
+        y_field: lat
+        time_field: time
+        format:
+          name: netcdf
+          mimetype: application/x-netcdf

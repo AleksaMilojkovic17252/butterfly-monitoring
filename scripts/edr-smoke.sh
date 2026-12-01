@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Smoke test of the OGC API - EDR collections weather-stations and weather-grid (T083). Reads only.
+# Smoke test of the OGC API - EDR collections weather-stations, weather-grid (T083) and weather-forecast
+# (T117). Reads only.
 #
 #   OGC_AUTH='Token <key>' scripts/edr-smoke.sh [base-url]        default http://localhost:8080/ogc
 #
@@ -8,7 +9,7 @@
 #
 # Prints PASS or FAIL per check and exits 1 if any failed. Expects stations registered in FROST with their
 # values backfilled for May to August 2026 (docs/setup/sensor-simulator.md) and weather-grid exported for that
-# range (docs/setup/edr.md).
+# range (docs/setup/edr.md), and a weather forecast fetched in the last day (docs/setup/weather-forecast.md).
 set -uo pipefail
 
 : "${OGC_AUTH:?set OGC_AUTH, for example OGC_AUTH='Token <key>'}"
@@ -18,6 +19,7 @@ curl() { command curl -H "Authorization: $OGC_AUTH" "$@"; }
 base=${1:-http://localhost:8080/ogc}
 stations=$base/collections/weather-stations
 grid=$base/collections/weather-grid
+forecast=$base/collections/weather-forecast
 # One hour inside the backfilled and exported range, and the whole season.
 start=2026-07-15T08:00:00Z
 end=2026-07-15T09:00:00Z
@@ -145,9 +147,40 @@ coverage "cube inside the grid: four parameters on several cells" \
   "($all_four) and .domain.axes.x.num > 1 and .domain.axes.y.num > 1 and (.domain.axes.t.values | length == 2)" \
   "$grid/cube" --data-urlencode "bbox=$west,$south,$east,$north" --data-urlencode "datetime=$window"
 
+echo "== weather-forecast"
+expect "title and description say real ECMWF forecast data, with the licence" \
+  '(.title | test("real ECMWF")) and (.description | test("Real ECMWF forecast data")) and (.description | test("CC BY 4.0"))' \
+  "$forecast"
+expect "position and cube are offered" \
+  '.data_queries | has("position") and has("cube")' \
+  "$forecast"
+# The forecast rolls: its steps are every 3 hours (UTC) around now. The next two of them:
+epoch=$(( ($(date +%s) / 10800 + 1) * 10800 ))
+first=$(date -u -d "@$epoch" +%Y-%m-%dT%H:%M:%SZ)
+second=$(date -u -d "@$((epoch + 10800))" +%Y-%m-%dT%H:%M:%SZ)
+steps=$first/$second
+world=$(curl -fsS -G "$forecast/cube" --data-urlencode f=json --data-urlencode bbox=-180,-90,180,90 \
+  --data-urlencode "datetime=$first" --data-urlencode parameter-name=tas) || world=
+if [ -z "$world" ]; then
+  fail "no forecast at $first: run fetch_weather_forecast (docs/setup/weather-forecast.md)"
+else
+  read -r flon flat < <(jq -r '.domain.axes | "\((.x.start + .x.stop) / 2) \((.y.start + .y.stop) / 2)"' <<<"$world")
+  jq -r '.domain.axes | "      grid: \(.x.num) x \(.y.num) cells, x \(.x.start) to \(.x.stop), y \(.y.start) to \(.y.stop)"' \
+    <<<"$world"
+  read -r west south east north < <(jq -rn "\"\($flon - 0.3) \($flat - 0.3) \($flon + 0.3) \($flat + 0.3)\"")
+  all_four='.ranges | has("tas") and has("wind_speed") and has("clt") and has("pr")'
+  coverage "position inside the grid: four parameters, two 3-hour steps" \
+    "($all_four) and (.domain.axes.t.values | length == 2)" \
+    "$forecast/position" --data-urlencode "coords=POINT($flon $flat)" --data-urlencode "datetime=$steps"
+  coverage "cube inside the grid: four parameters on several cells" \
+    "($all_four) and .domain.axes.x.num > 1 and .domain.axes.y.num > 1 and (.domain.axes.t.values | length == 2)" \
+    "$forecast/cube" --data-urlencode "bbox=$west,$south,$east,$north" --data-urlencode "datetime=$steps"
+fi
+
 echo "== Access (T069)"
 for url in "$stations/locations?f=json&datetime=$window" \
-  "$grid/position?f=json&coords=POINT($lon%20$lat)&datetime=$window"; do
+  "$grid/position?f=json&coords=POINT($lon%20$lat)&datetime=$window" \
+  "$forecast/position?f=json&coords=POINT($lon%20$lat)&datetime=$steps"; do
   name=${url#"$base"/collections/}
   code=$(command curl -s -o /dev/null -w '%{http_code}' "$url")
   if [ "$code" = 401 ]; then

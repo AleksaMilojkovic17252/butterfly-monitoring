@@ -27,7 +27,7 @@ Key directories (T002 created the layout; app code arrives with T003 and T006):
 | `backend/` | Django project: `config/` (settings, urls, wsgi) and `apps/<name>/` for `core accounts projects catalogues transects surveys observations resources sync validation exports environment reports`. Import as `apps.<name>`; the app label stays `<name>` (so `accounts.User`, table names and migrations are unaffected) |
 | `mobile/` | Flutter app: `lib/core/` (config, http, db, location), `lib/features/<feature>/{data,domain,ui}`, `drift_schemas/` |
 | `pygeoapi/` | `config/` (pygeoapi configuration), `data/` (the placeholder weather grid, T083) |
-| `data/edr/` | the weather grid pygeoapi reads, written by `sensorsim export-grid` (T083); gitignored |
+| `data/edr/` | the files pygeoapi's grid collections read: the weather grid (`sensorsim export-grid`, T083) and the ECMWF forecast (`fetch_weather_forecast`, T117); gitignored |
 | `infrastructure/` | `compose.yaml`, `compose.dev.yaml`, `nginx/`, `db-init/`, `frost/` (FROST's users, T115) |
 | `scripts/` | backup/restore (T010) |
 | `simulator/` | `simweather` (T071), shared with `sensorsim/`, the sensor data simulator (T079, its own image), and `plot_week.py` |
@@ -92,10 +92,15 @@ $DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --
 $DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_edr_snapshots --missing [--project <uuid>]   # or --visit <uuid>
 evaluation/.venv/bin/jupyter nbconvert --to notebook --execute --inplace evaluation/edr/manual-sta-edr.ipynb
 
+# Real ECMWF forecast for one project's area (T117, D-130; docs/setup/weather-forecast.md, with a systemd timer). About
+# 50 MB per run; a failed run leaves the previous file.
+$DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_weather_forecast --project <uuid>
+
 # OGC collections, filters and paging (T068). OGC_AUTH is an admin credential (T069; docs/setup/ogc-access.md)
 OGC_AUTH='Token <key>' scripts/ogc-smoke.sh [base-url]
 
-# EDR queries of `weather-stations` and `weather-grid` (T083); needs the May–August backfill and the export above
+# EDR queries of `weather-stations`, `weather-grid` (T083) and `weather-forecast` (T117); needs the May–August backfill, the
+# export above and a forecast fetched in the last day
 OGC_AUTH='Token <key>' scripts/edr-smoke.sh [base-url]
 
 # OGC CITE conformance run (T070, D-113; evaluation/interop/README.md). Profile `test`: second pygeoapi + TEAM Engine, not started by a plain `up`.

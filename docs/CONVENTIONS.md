@@ -56,9 +56,11 @@ sensor-sim (Phase 2, compose profile `live`) ──► django :8000 /api/v1/stat
 | django-storages[s3] + boto3 | 1.14.x | |
 | psycopg | 3.2.x | |
 | requests | 2.34.x | GBIF calls of the seed commands (T024); approved for T024. The sensor simulator pins the same version (T079) |
-| numpy (P2) | 2.5.5 (exact) | the sensor simulator's series (`simulator/`, T079, D-120); approved for T079. Its random streams are not promised across versions, so an upgrade changes the values |
-| xarray (P2) | 2026.9.0 (exact) | the sensor simulator's grid export (T083, D-127); approved for T083. Brings `pandas`. pygeoapi's image reads the file with its own 2024.2.0 |
-| netCDF4 (P2) | 1.7.5.1.post1 (exact) | the same; brings `cftime` and `certifi`. pygeoapi's image has 1.6.5 |
+| numpy (P2) | 2.5.5 (exact) | the sensor simulator's series (`simulator/`, T079, D-120); approved for T079. Its random streams are not promised across versions, so an upgrade changes the values. Also the backend's forecast file (T117, D-130) |
+| xarray (P2) | 2026.9.0 (exact) | the sensor simulator's grid export (T083, D-127); approved for T083. Brings `pandas`. pygeoapi's image reads the file with its own 2024.2.0. Also the backend's forecast file (T117, D-130; approved for T117) |
+| netCDF4 (P2) | 1.7.5.1.post1 (exact) | the same; brings `cftime` and `certifi`. pygeoapi's image has 1.6.5. Also the backend (T117) |
+| cfgrib (P2) | 0.9.15.1 (exact) | reads the ECMWF GRIB forecast through xarray in the django image (T117, D-130); approved for T117 |
+| eccodes (P2) | 2.50.1 (exact) | the ecCodes bindings cfgrib uses; the binary library comes as wheels (`eccodeslib`, `eckitlib`, unpinned), no apt package; approved for T117 |
 | Pillow | 12.3.0 | thumbnails of uploaded photos (T049); approved for T049 |
 | pygeoapi | 0.24.x | 0.24.0 released mid-2026 |
 | OGC CITE suite (test profile only) | `ogccite/ets-ogcapi-features10:1.8-teamengine-5.7` | OGC API – Features 1.0 conformance run (T070, D-113); newest stable tag, 1.9 is a release candidate |

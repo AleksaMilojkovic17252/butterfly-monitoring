@@ -2,7 +2,8 @@
 
 pygeoapi serves two OGC API – EDR collections, both behind `/ogc/` for admins ([ogc-access.md](ogc-access.md))
 and both **simulated**. Design and checks: D-127; how the providers behave:
-[../standards/edr.md](../standards/edr.md) §5.
+[../standards/edr.md](../standards/edr.md) §5. A third collection, `weather-forecast`, holds **real** ECMWF forecast
+data (T117): [weather-forecast.md](weather-forecast.md).
 
 | Collection | Data | Queries | `parameter-name` |
 |---|---|---|---|

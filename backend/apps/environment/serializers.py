@@ -154,3 +154,52 @@ class CurrentWeatherSerializer(serializers.Serializer):
     reason = serializers.CharField(
         allow_null=True, help_text="Why there are no values; null when there are some"
     )
+
+
+class WalkForecastQuerySerializer(serializers.Serializer):
+    transect = serializers.UUIDField()
+
+
+class ForecastPointSerializer(serializers.Serializer):
+    lon = serializers.FloatField(help_text="WGS 84")
+    lat = serializers.FloatField(help_text="WGS 84")
+
+
+class ForecastHourSerializer(serializers.Serializer):
+    time = serializers.DateTimeField(help_text="The whole hour (UTC)")
+    temperature_c = serializers.FloatField(help_text="Air temperature at 2 m, °C")
+    wind_ms = serializers.FloatField(help_text="Wind speed at 10 m, m/s")
+    wind_beaufort = serializers.IntegerField(
+        help_text="Wind force from the wind speed, Beaufort 0-12"
+    )
+    cloud_cover_pct = serializers.IntegerField(help_text="Total cloud cover, %")
+    precipitation_mm = serializers.FloatField(
+        help_text="Precipitation in the hour, mm: its share of the 3-hour forecast step, rounded "
+        "up to 0.01"
+    )
+    daylight = serializers.BooleanField(help_text="Whether the sun is up at the hour")
+
+
+class WalkForecastSerializer(serializers.Serializer):
+    """The walk forecast of a transect (T117), as `walk_forecast.for_transect` builds it."""
+
+    run_time = serializers.DateTimeField(
+        allow_null=True, help_text="Start of the forecast run (UTC); null without a forecast"
+    )
+    fetched_at = serializers.DateTimeField(
+        allow_null=True, help_text="When the server downloaded the run (UTC)"
+    )
+    point = ForecastPointSerializer(help_text="The transect's midpoint")
+    cell = ForecastPointSerializer(
+        allow_null=True, help_text="The centre of the forecast grid cell the values come from"
+    )
+    source = serializers.CharField(help_text="Where the values come from")
+    attribution = serializers.CharField(help_text="The attribution to show with the values")
+    real_data = serializers.BooleanField(help_text="Always true: real model data, not simulated")
+    query_url = serializers.CharField(
+        allow_null=True, help_text="The EDR query behind the values (internal address)"
+    )
+    reason = serializers.CharField(
+        allow_null=True, help_text="Why there are no hours; null when there are some"
+    )
+    hours = ForecastHourSerializer(many=True)

@@ -57,7 +57,7 @@ def _inside_grid(lon, lat, axes):
     return True
 
 
-def _parse(body):
+def _parse(body, *, parameters=edr.PARAMETERS, collection=edr.COLLECTION):
     """`({parameter: [(time, value)]}, (x, y))` of a `position` answer: the series oldest first, and
     the centre of the cell the values come from. The response's times are UTC without `Z`."""
     try:
@@ -69,11 +69,11 @@ def _parse(body):
                 for time, value in zip(times, body["ranges"][parameter]["values"], strict=True)
                 if value is not None
             )
-            for parameter in edr.PARAMETERS
+            for parameter in parameters
         }
         cell = (axes["x"]["values"][0], axes["y"]["values"][0])
     except (KeyError, IndexError, TypeError, ValueError, ArithmeticError) as error:
-        raise edr.EdrError(f"unexpected CoverageJSON from {edr.COLLECTION}: {error!r}") from error
+        raise edr.EdrError(f"unexpected CoverageJSON from {collection}: {error!r}") from error
     return series, cell
 
 

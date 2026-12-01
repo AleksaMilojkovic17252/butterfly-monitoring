@@ -14,6 +14,7 @@ import 'package:mobile/features/transects/ui/widgets/detail_section_title.dart';
 import 'package:mobile/features/transects/ui/widgets/habitat_summary.dart';
 import 'package:mobile/features/transects/ui/widgets/protocol_summary.dart';
 import 'package:mobile/features/transects/ui/widgets/transect_map.dart';
+import 'package:mobile/features/transects/ui/widgets/walk_forecast_card.dart';
 import 'package:mobile/features/visits/data/visit_repository.dart';
 import 'package:mobile/features/visits/domain/local_time.dart';
 import 'package:mobile/features/visits/domain/visit_status.dart';
@@ -173,6 +174,12 @@ class TransectDetailView extends ConsumerWidget {
           ),
           const DetailSectionTitle('Habitat'),
           Card(child: HabitatSummary(transect, sections ?? [])),
+          const DetailSectionTitle('Walk forecast'),
+          WalkForecastCard(
+            projectId: projectId,
+            transectId: transect.id,
+            protocol: protocol,
+          ),
           const DetailSectionTitle('Protocol'),
           Card(
             child: protocol == null

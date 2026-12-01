@@ -20705,6 +20705,287 @@ class SensorStationLinksCompanion extends UpdateCompanion<SensorStationLink> {
   }
 }
 
+class $WalkForecastCacheTable extends WalkForecastCache
+    with TableInfo<$WalkForecastCacheTable, WalkForecastCacheRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WalkForecastCacheTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _transectIdMeta = const VerificationMeta(
+    'transectId',
+  );
+  @override
+  late final GeneratedColumn<String> transectId = GeneratedColumn<String>(
+    'transect_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [transectId, payloadJson, fetchedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'walk_forecast_cache';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WalkForecastCacheRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('transect_id')) {
+      context.handle(
+        _transectIdMeta,
+        transectId.isAcceptableOrUnknown(data['transect_id']!, _transectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_transectIdMeta);
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadJsonMeta);
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {transectId};
+  @override
+  WalkForecastCacheRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WalkForecastCacheRow(
+      transectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transect_id'],
+      )!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WalkForecastCacheTable createAlias(String alias) {
+    return $WalkForecastCacheTable(attachedDatabase, alias);
+  }
+}
+
+class WalkForecastCacheRow extends DataClass
+    implements Insertable<WalkForecastCacheRow> {
+  final String transectId;
+
+  /// The answer of the walk-forecast endpoint as received, JSON.
+  final String payloadJson;
+
+  /// When this phone got the answer.
+  final DateTime fetchedAt;
+  const WalkForecastCacheRow({
+    required this.transectId,
+    required this.payloadJson,
+    required this.fetchedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['transect_id'] = Variable<String>(transectId);
+    map['payload_json'] = Variable<String>(payloadJson);
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    return map;
+  }
+
+  WalkForecastCacheCompanion toCompanion(bool nullToAbsent) {
+    return WalkForecastCacheCompanion(
+      transectId: Value(transectId),
+      payloadJson: Value(payloadJson),
+      fetchedAt: Value(fetchedAt),
+    );
+  }
+
+  factory WalkForecastCacheRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WalkForecastCacheRow(
+      transectId: serializer.fromJson<String>(json['transectId']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'transectId': serializer.toJson<String>(transectId),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+    };
+  }
+
+  WalkForecastCacheRow copyWith({
+    String? transectId,
+    String? payloadJson,
+    DateTime? fetchedAt,
+  }) => WalkForecastCacheRow(
+    transectId: transectId ?? this.transectId,
+    payloadJson: payloadJson ?? this.payloadJson,
+    fetchedAt: fetchedAt ?? this.fetchedAt,
+  );
+  WalkForecastCacheRow copyWithCompanion(WalkForecastCacheCompanion data) {
+    return WalkForecastCacheRow(
+      transectId: data.transectId.present
+          ? data.transectId.value
+          : this.transectId,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WalkForecastCacheRow(')
+          ..write('transectId: $transectId, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('fetchedAt: $fetchedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(transectId, payloadJson, fetchedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WalkForecastCacheRow &&
+          other.transectId == this.transectId &&
+          other.payloadJson == this.payloadJson &&
+          other.fetchedAt == this.fetchedAt);
+}
+
+class WalkForecastCacheCompanion extends UpdateCompanion<WalkForecastCacheRow> {
+  final Value<String> transectId;
+  final Value<String> payloadJson;
+  final Value<DateTime> fetchedAt;
+  final Value<int> rowid;
+  const WalkForecastCacheCompanion({
+    this.transectId = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WalkForecastCacheCompanion.insert({
+    required String transectId,
+    required String payloadJson,
+    required DateTime fetchedAt,
+    this.rowid = const Value.absent(),
+  }) : transectId = Value(transectId),
+       payloadJson = Value(payloadJson),
+       fetchedAt = Value(fetchedAt);
+  static Insertable<WalkForecastCacheRow> custom({
+    Expression<String>? transectId,
+    Expression<String>? payloadJson,
+    Expression<DateTime>? fetchedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (transectId != null) 'transect_id': transectId,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WalkForecastCacheCompanion copyWith({
+    Value<String>? transectId,
+    Value<String>? payloadJson,
+    Value<DateTime>? fetchedAt,
+    Value<int>? rowid,
+  }) {
+    return WalkForecastCacheCompanion(
+      transectId: transectId ?? this.transectId,
+      payloadJson: payloadJson ?? this.payloadJson,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (transectId.present) {
+      map['transect_id'] = Variable<String>(transectId.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WalkForecastCacheCompanion(')
+          ..write('transectId: $transectId, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -20751,6 +21032,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $EvalEventsTable evalEvents = $EvalEventsTable(this);
   late final $SensorStationLinksTable sensorStationLinks =
       $SensorStationLinksTable(this);
+  late final $WalkForecastCacheTable walkForecastCache =
+      $WalkForecastCacheTable(this);
   late final Index syncQueueEntity = Index(
     'sync_queue_entity',
     'CREATE INDEX sync_queue_entity ON sync_queue (entity_type, entity_id, seq)',
@@ -20784,6 +21067,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     routeRecordingPoints,
     evalEvents,
     sensorStationLinks,
+    walkForecastCache,
     syncQueueEntity,
   ];
   @override
@@ -33897,6 +34181,196 @@ typedef $$SensorStationLinksTableProcessedTableManager =
       SensorStationLink,
       PrefetchHooks Function({bool projectId})
     >;
+typedef $$WalkForecastCacheTableCreateCompanionBuilder =
+    WalkForecastCacheCompanion Function({
+      required String transectId,
+      required String payloadJson,
+      required DateTime fetchedAt,
+      Value<int> rowid,
+    });
+typedef $$WalkForecastCacheTableUpdateCompanionBuilder =
+    WalkForecastCacheCompanion Function({
+      Value<String> transectId,
+      Value<String> payloadJson,
+      Value<DateTime> fetchedAt,
+      Value<int> rowid,
+    });
+
+class $$WalkForecastCacheTableFilterComposer
+    extends Composer<_$AppDatabase, $WalkForecastCacheTable> {
+  $$WalkForecastCacheTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get transectId => $composableBuilder(
+    column: $table.transectId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WalkForecastCacheTableOrderingComposer
+    extends Composer<_$AppDatabase, $WalkForecastCacheTable> {
+  $$WalkForecastCacheTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get transectId => $composableBuilder(
+    column: $table.transectId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WalkForecastCacheTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WalkForecastCacheTable> {
+  $$WalkForecastCacheTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get transectId => $composableBuilder(
+    column: $table.transectId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+}
+
+class $$WalkForecastCacheTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WalkForecastCacheTable,
+          WalkForecastCacheRow,
+          $$WalkForecastCacheTableFilterComposer,
+          $$WalkForecastCacheTableOrderingComposer,
+          $$WalkForecastCacheTableAnnotationComposer,
+          $$WalkForecastCacheTableCreateCompanionBuilder,
+          $$WalkForecastCacheTableUpdateCompanionBuilder,
+          (
+            WalkForecastCacheRow,
+            BaseReferences<
+              _$AppDatabase,
+              $WalkForecastCacheTable,
+              WalkForecastCacheRow
+            >,
+          ),
+          WalkForecastCacheRow,
+          PrefetchHooks Function()
+        > {
+  $$WalkForecastCacheTableTableManager(
+    _$AppDatabase db,
+    $WalkForecastCacheTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WalkForecastCacheTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WalkForecastCacheTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WalkForecastCacheTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> transectId = const Value.absent(),
+                Value<String> payloadJson = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WalkForecastCacheCompanion(
+                transectId: transectId,
+                payloadJson: payloadJson,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String transectId,
+                required String payloadJson,
+                required DateTime fetchedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WalkForecastCacheCompanion.insert(
+                transectId: transectId,
+                payloadJson: payloadJson,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WalkForecastCacheTable, WalkForecastCacheRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WalkForecastCacheTable,
+                    WalkForecastCacheRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WalkForecastCacheTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WalkForecastCacheTable,
+      WalkForecastCacheRow,
+      $$WalkForecastCacheTableFilterComposer,
+      $$WalkForecastCacheTableOrderingComposer,
+      $$WalkForecastCacheTableAnnotationComposer,
+      $$WalkForecastCacheTableCreateCompanionBuilder,
+      $$WalkForecastCacheTableUpdateCompanionBuilder,
+      (
+        WalkForecastCacheRow,
+        BaseReferences<
+          _$AppDatabase,
+          $WalkForecastCacheTable,
+          WalkForecastCacheRow
+        >,
+      ),
+      WalkForecastCacheRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -33951,4 +34425,6 @@ class $AppDatabaseManager {
       $$EvalEventsTableTableManager(_db, _db.evalEvents);
   $$SensorStationLinksTableTableManager get sensorStationLinks =>
       $$SensorStationLinksTableTableManager(_db, _db.sensorStationLinks);
+  $$WalkForecastCacheTableTableManager get walkForecastCache =>
+      $$WalkForecastCacheTableTableManager(_db, _db.walkForecastCache);
 }

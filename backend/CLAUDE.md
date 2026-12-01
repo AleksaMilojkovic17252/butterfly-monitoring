@@ -45,6 +45,10 @@ $DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_sta_snapshots --
 # EDR snapshots (T084, D-128; docs/setup/edr.md): edr rows for finished visits, read from pygeoapi's weather-grid.
 # --missing: visits without them (those the grid cannot serve are listed every time); --visit <uuid> (repeatable) fetches again.
 $DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_edr_snapshots --missing [--project <uuid>] [--timeout 10]
+
+# Walk forecast (T117, D-130; docs/setup/weather-forecast.md): the latest ECMWF run for a project's area, written to
+# data/edr/ for pygeoapi's weather-forecast (one project at a time; about 50 MB).
+$DC exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_weather_forecast --project <uuid>
 ```
 
 Dependencies are pip + `requirements.txt`, installed in the image: after a change, rebuild with
@@ -106,6 +110,10 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   (project members, JWT; nothing stored): the transect's station (`sta_snapshots.choose_station`, which takes a transect)
   through EDR, else the grid, with the Beaufort and cloud-cover formulas. It writes no visit: the phone saves
   `weather_source_start` / `weather_source_end` on the visit.
+- The walk forecast (T117, D-130), also in `apps/environment/`: `forecast.py` downloads the ECMWF GRIB fields and writes
+  the NetCDF and its `.json` (the only module importing numpy and xarray; only the command imports it), and
+  `walk_forecast.py` answers `GET /api/v1/projects/{id}/walk-forecast?transect=` (project members) from pygeoapi's
+  `weather-forecast`. Real data: it never fills a visit.
 - `apps/exports/` (T064, D-077) builds the admin-only exports: `datasets.py` defines the datasets and columns, `writers.py` the
   CSV/GeoJSON/JSON streams, `service.py` is the single implementation (`export`, `bundle`) that the API views and T065's admin
   actions call. A new exportable table is a `Dataset` there, with `help_text` on its model fields. `geopackage.py` (T066, D-103) runs

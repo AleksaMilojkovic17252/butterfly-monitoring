@@ -10,4 +10,9 @@ urlpatterns = [
         name="station-latest",
     ),
     path("weather/current", views.CurrentWeatherView.as_view(), name="weather-current"),
+    path(
+        "projects/<uuid:project_id>/walk-forecast",
+        views.WalkForecastView.as_view(),
+        name="walk-forecast",
+    ),
 ]
