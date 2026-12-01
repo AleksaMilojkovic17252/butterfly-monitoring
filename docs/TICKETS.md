@@ -119,7 +119,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T079 | [#96](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/96) | Sensor data simulator | P2 | must | T071, T078 | 2.5 d | done |
 | T080 | [#97](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/97) | Station map layer and OGC collections | P2 | should | T068, T078, T079 | 1.5 d | done |
 | T081 | [#98](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/98) | Environmental snapshots from SensorThings | P2 | must | T063, T079 | 2 d | done |
-| T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | todo |
+| T082 | [#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) | Standards study: OGC API – EDR | P2 | must | — | 1 d | done |
 | T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | todo |
 | T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | todo |
 | T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | todo |
@@ -1701,18 +1701,20 @@ Checked on the developer's stack (demo project) with the command and throwaway s
 Fixed after a code review (2026-11-30): an unexpected error in the fetch could answer a saved completion with 500; a station's stored Datastream ids are now checked before reading; the command exits 1 when a visit fails. Each was checked on the stack in rolled-back transactions. The developer also tested the ticket by hand (before these fixes).
 
 ### T082 · Standards study: OGC API – EDR
-[#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) · E13 · P2 · must · labels: `research`, `docs`, `must` · implements F89 · est. 1 d · **todo**
+[#99](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/99) · E13 · P2 · must · labels: `research`, `docs`, `must` · implements F89 · est. 1 d · **done**
 
 Depends on: —
 
-- [ ] `docs/standards/edr.md` covers:
+- [x] `docs/standards/edr.md` covers:
   - query types (position, area, cube, trajectory, corridor, radius, items, locations, instances)
   - response formats (CoverageJSON, GeoJSON, CSV)
   - pygeoapi providers and their supported queries
   - how EDR differs from SensorThings (data retrieval vs sensor management)
   - the butterfly use cases: weather at visit time and place, seasonal series per site
   - which use cases are possible with available providers and which are not
-- [ ] A short table: use case, EDR query, provider, status.
+- [x] A short table: use case, EDR query, provider, status.
+
+Note (T082, 2026-12-01): built as D-126. The note is written against EDR 1.2 and, at the developer's request, also compares pygeoapi 0.24.0 with its requirements (§6). The findings come from the pygeoapi source and from running it in memory; no EDR request has been sent over HTTP (T083). No criterion asks only for tests or CI.
 
 ### T083 · EDR collections in pygeoapi
 [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) · E13 · P2 · must · labels: `ogc`, `infra`, `must` · implements F52 · est. 2 d · **todo**
