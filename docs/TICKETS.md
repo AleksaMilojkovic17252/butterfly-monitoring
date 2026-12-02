@@ -124,7 +124,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | done |
 | T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | done |
 | T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | done |
-| T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | todo |
+| T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | done |
 | T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | todo |
 | T089 | [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) | Focal-follow data model and sync | P2 | must | T026, T044, T087 | 2 d | todo |
 | T090 | [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) | App focal-follow session | P2 | must | T037, T045, T089 | 2.5 d | todo |
@@ -1804,21 +1804,23 @@ Depends on: —
 Note (T086, 2026-12-02): built as D-131. The version is OGC API – MF Part 1: Core 1.0, OGC 22-003r3 (approved 2024-06-10, published 2024-10-24), with MF-JSON 1.0 (19-045r3). The criterion's "pygeoapi status (roadmap only)" no longer holds: pygeoapi's MF issue and PR were closed unmerged in 2025. MobilityDB facts come from the 1.3.0 extension script and source, as agreed with the developer: no MobilityDB container was started; the earlier study (`gis-standards-research`) already ran `asMFJSON` on 1.3.0. **The developer decided (2026-12-02) that the project writes its own MF API** (T092/T093 option B, D-131 point 4); T087's criterion to run the AIST fork is to be dropped with the developer's agreement when T087 starts. No criterion asks only for tests or CI.
 
 ### T087 · MobilityDB research and design spike
-[#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) · E14 · P2 · must · labels: `research`, `database`, `must` · implements F70 · est. 2 d (time-boxed) · **todo**
+[#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) · E14 · P2 · must · labels: `research`, `database`, `must` · implements F70 · est. 2 d (time-boxed) · **done**
 
 Depends on: T071, T086
 
-- [ ] On a scratch database (same image), enable the extension and build `tgeompoint` sequences from simulated `survey_track_point` data. Record the exact constructor functions that work in 1.3 (VERIFY names such as `tgeompoint(geom, t)` and `tgeompointSeq(array_agg(...))`).
-- [ ] Run the needed queries in **both** MobilityDB and plain PostGIS (LineStringM or ordered points), and record SQL length and timings:
+- [x] On a scratch database (same image), enable the extension and build `tgeompoint` sequences from simulated `survey_track_point` data. Record the exact constructor functions that work in 1.3 (VERIFY names such as `tgeompoint(geom, t)` and `tgeompointSeq(array_agg(...))`).
+- [x] Run the needed queries in **both** MobilityDB and plain PostGIS (LineStringM or ordered points), and record SQL length and timings:
   1. trajectory length in metres
   2. speed profile
   3. time spent inside each habitat polygon
   4. stops (speed below a threshold for at least N s)
   5. position at time t
   6. MF-JSON output
-- [ ] Clone and run `aistairc/pygeoapi-mf-api` in a container against the scratch data. Record its base pygeoapi version, last commit date, the expected schema and tables, and whether it serves `tgsequence`.
-- [ ] Write `docs/adr/0001-trajectory-storage.md`: the decision (MobilityDB expected), and the serving option, either **(A)** the AIST fork as a second pygeoapi service, or **(B)** DRF endpoints, with reasons.
-- [ ] Choose the metric strategy: store `tgeompoint` in EPSG:4326 for output, and use `transform(trip, 32634)` (UTM 34N, which covers Serbia) for metres, or use `tgeogpoint` (VERIFY function support).
+- [ ] ~~Clone and run `aistairc/pygeoapi-mf-api` in a container against the scratch data. Record its base pygeoapi version, last commit date, the expected schema and tables, and whether it serves `tgsequence`.~~ Dropped with the developer's agreement, D-131 point 4 (the facts are already known: pygeoapi 0.19.dev0, last commit 2024-12-14, own five tables, exposes writes).
+- [x] Write `docs/adr/0001-trajectory-storage.md`: the decision (MobilityDB expected), and the serving option, either **(A)** the AIST fork as a second pygeoapi service, or **(B)** DRF endpoints, with reasons.
+- [x] Choose the metric strategy: store `tgeompoint` in EPSG:4326 for output, and use `transform(trip, 32634)` (UTM 34N, which covers Serbia) for metres, or use `tgeogpoint` (VERIFY function support).
+
+Note (T087, 2026-12-02): built as D-132 and `docs/adr/0001-trajectory-storage.md`; scripts and how to rerun them in `evaluation/mobilitydb/` (README). Run on a scratch copy of the dev database, which stays without MobilityDB. Differences from the text above: the AIST fork was not run (dropped, D-131 point 4); the stops query is compared as a distance rule (`stops()`) against the ticket's speed rule, which find different stops (planted-stop test in the ADR); query 3 used the project's transect sections buffered by 10 m as habitat polygons, because only 4 `habitat_feature` polygons cross the routes. VERIFY, constructor names: `tgeompoint(geometry, timestamptz)`, `tgeompointSeq(tgeompoint[], ...)`, `tgeompointSeqSetGaps` work in 1.3.0; metric: `::tgeogpoint` chosen (`speed`, `stops`, `length` accept it, `atGeometry` does not). No criterion asks only for tests or CI. Criterion 3 was dropped, not skipped: see its line above.
 
 ### T088 · Enable MobilityDB and trajectory storage
 [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) · E14 · P2 · must · labels: `database`, `infra`, `must` · implements F57 · est. 2 d · **todo**
