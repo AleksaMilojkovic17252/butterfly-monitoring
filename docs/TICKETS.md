@@ -123,7 +123,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T083 | [#100](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/100) | EDR collections in pygeoapi | P2 | must | T068, T079, T082 | 2 d | done |
 | T084 | [#101](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/101) | Weather for a visit via EDR | P2 | must | T081, T083 | 1.5 d | done |
 | T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | done |
-| T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | todo |
+| T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | done |
 | T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | todo |
 | T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | todo |
 | T089 | [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) | Focal-follow data model and sync | P2 | must | T026, T044, T087 | 2 d | todo |
@@ -1788,18 +1788,20 @@ Fixed after a code review (2026-12-01): the weather fields and save buttons are 
 
 
 ### T086 · Standards study: OGC API – Moving Features
-[#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) · E14 · P2 · must · labels: `research`, `docs`, `must` · implements F89 · est. 1 d · **todo**
+[#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) · E14 · P2 · must · labels: `research`, `docs`, `must` · implements F89 · est. 1 d · **done**
 
 Depends on: —
 
-- [ ] `docs/standards/moving-features.md` covers:
+- [x] `docs/standards/moving-features.md` covers:
   - the MF-JSON encoding
   - OGC API – MF Part 1 resources: collections, items (MovingFeature), `tgsequence` (temporal geometry), `tproperties` (temporal properties)
   - temporal geometry types and interpolation
   - MobilityDB/MEOS types (`tgeompoint`, `tgeogpoint`, `ttext`) and how they map to MF-JSON
   - pygeoapi status (roadmap only), the AIST fork, and other implementations found
   - the GPS-accuracy caveat and how a focal follow is recorded (observer GPS vs tapped estimates)
-- [ ] Records the exact standard document version (VERIFY the current OGC API – MF Part 1 document number and status).
+- [x] Records the exact standard document version (VERIFY the current OGC API – MF Part 1 document number and status).
+
+Note (T086, 2026-12-02): built as D-131. The version is OGC API – MF Part 1: Core 1.0, OGC 22-003r3 (approved 2024-06-10, published 2024-10-24), with MF-JSON 1.0 (19-045r3). The criterion's "pygeoapi status (roadmap only)" no longer holds: pygeoapi's MF issue and PR were closed unmerged in 2025. MobilityDB facts come from the 1.3.0 extension script and source, as agreed with the developer: no MobilityDB container was started; the earlier study (`gis-standards-research`) already ran `asMFJSON` on 1.3.0. **The developer decided (2026-12-02) that the project writes its own MF API** (T092/T093 option B, D-131 point 4); T087's criterion to run the AIST fork is to be dropped with the developer's agreement when T087 starts. No criterion asks only for tests or CI.
 
 ### T087 · MobilityDB research and design spike
 [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) · E14 · P2 · must · labels: `research`, `database`, `must` · implements F70 · est. 2 d (time-boxed) · **todo**
