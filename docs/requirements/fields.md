@@ -136,6 +136,23 @@ Mandatory: `observation`, `decision`, `previous_status`, `new_status`, `decided_
 `server_snapshot`, `base_snapshot`, `conflicting_fields`, `status`; resolution (admin): `resolved_by`,
 `resolved_at`, `resolution_note`.
 
+## FocalFollowSession ⟳ (T089)
+Mandatory: `project`, `observation` (one session per observation), `taxon`, `started_at`, `position_method`.
+Optional: `survey_visit`, `individual_label` (≤ 50), `ended_at` (≥ `started_at`), `lost_sight` (D false), `notes`.
+`recorded_by` S (the user who created it). The observation is a live one the user may write, of the same project, with
+`source = focal_follow`, the same `taxon` and the same `survey_visit` (or both without one); checked on create and when
+`observation` or `taxon` changes. `project` and `survey_visit` cannot change. A session of a locked visit refuses every
+change, also to its points and events. The sync entity type is `focal_follow_session`.
+
+## FocalFollowPoint ⟳ (T089; not audited)
+`session` M · `recorded_at` M · `geometry` M Point · `method` M · `sequence_number` M (unique per session) ·
+`accuracy_m` O. Pushed with `create_batch` only (`entity_id` = the session; the pull sends it as `focal_follow_session`).
+Equal `recorded_at` values are allowed; a new point with a used `sequence_number` rejects the batch. The sync entity type is `focal_follow_point`.
+
+## TrajectoryEvent ⟳ (T089)
+Mandatory: `session` (`focal_follow_session` on the wire; cannot change), `event_type`, `occurred_at`.
+Optional: `ended_at` (not before `occurred_at`), `geometry` (Point), `plant_resource` (a record of the session's project; only a changed link is
+checked), `notes`. `derived` S (D false; only T091 sets it). The sync entity type is `trajectory_event`.
+
 ## Phase 2 entities (listed for the ER diagram only)
-`SensorStationLink` (T078), `FocalFollowSession`, `FocalFollowPoint`, `FocalFollowTrajectory`,
-`TrajectoryEvent` (T089, T091). Fields are defined in their tickets.
+`SensorStationLink` (T078), `FocalFollowTrajectory` (T088). Fields are defined in their tickets.

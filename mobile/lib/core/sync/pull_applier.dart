@@ -45,6 +45,12 @@ class PullApplier {
     'survey_visit': (rows) => _store(_db.surveyVisits, rows, _surveyVisit),
     'butterfly_observation': (rows) =>
         _store(_db.butterflyObservations, rows, _butterflyObservation),
+    'focal_follow_session': (rows) =>
+        _store(_db.focalFollowSessions, rows, _focalFollowSession),
+    'focal_follow_point': (rows) =>
+        _store(_db.focalFollowPoints, rows, _focalFollowPoint),
+    'trajectory_event': (rows) =>
+        _store(_db.trajectoryEvents, rows, _trajectoryEvent),
     'photo': (rows) => _store(_db.photos, rows, _photo),
     'plant_resource_observation': (rows) =>
         _store(_db.plantResourceObservations, rows, _plantResource),
@@ -604,6 +610,73 @@ class PullApplier {
       // otherwise stay on the phone (T052).
       hostPlantRecordId: Value(json['host_plant_record'] as String?),
       nectarPlantRecordId: Value(json['nectar_plant_record'] as String?),
+      createdAt: DateTime.parse(json['created_at'] as String),
+      syncStatus: const Value(SyncStatus.synced),
+      serverVersion: Value(json['server_version'] as int?),
+      deletedAt: const Value(null),
+    );
+  }
+
+  /// A focal follow of the project, the caller's or another member's (T089).
+  /// The server's `recorded_by` is who made it (`createdById` here).
+  static FocalFollowSessionsCompanion _focalFollowSession(_Json json) {
+    return FocalFollowSessionsCompanion.insert(
+      id: json['id'] as String,
+      projectId: json['project'] as String,
+      surveyVisitId: Value(json['survey_visit'] as String?),
+      observationId: json['observation'] as String,
+      taxonId: json['taxon'] as String,
+      individualLabel: Value(json['individual_label'] as String),
+      startedAt: DateTime.parse(json['started_at'] as String),
+      endedAt: Value(_dateOrNull(json['ended_at'])),
+      positionMethod: json['position_method'] as String,
+      lostSight: Value(json['lost_sight'] as bool),
+      notes: Value(json['notes'] as String),
+      createdAt: DateTime.parse(json['created_at'] as String),
+      createdById: Value(json['recorded_by'] as String?),
+      syncStatus: const Value(SyncStatus.synced),
+      serverVersion: Value(json['server_version'] as int?),
+      deletedAt: const Value(null),
+    );
+  }
+
+  /// A position of a focal follow (T089). The geometry is a GeoJSON Point
+  /// (`[lon, lat]`).
+  static FocalFollowPointsCompanion _focalFollowPoint(_Json json) {
+    final coordinates = (json['geometry']['coordinates'] as List).cast<num>();
+    return FocalFollowPointsCompanion.insert(
+      id: json['id'] as String,
+      sessionId: json['focal_follow_session'] as String,
+      recordedAt: DateTime.parse(json['recorded_at'] as String),
+      lat: coordinates[1].toDouble(),
+      lon: coordinates[0].toDouble(),
+      accuracyM: Value(_decimalOrNull(json['accuracy_m'])),
+      method: json['method'] as String,
+      sequenceNumber: json['sequence_number'] as int,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      syncStatus: const Value(SyncStatus.synced),
+      serverVersion: Value(json['server_version'] as int?),
+      deletedAt: const Value(null),
+    );
+  }
+
+  /// An event of a focal follow (T089). The geometry is a GeoJSON Point, or
+  /// null for an event with no place. The nullable columns are always written,
+  /// null included, so a value cleared on the server is cleared here too.
+  static TrajectoryEventsCompanion _trajectoryEvent(_Json json) {
+    final geometry = json['geometry'] as _Json?;
+    final coordinates = (geometry?['coordinates'] as List?)?.cast<num>();
+    return TrajectoryEventsCompanion.insert(
+      id: json['id'] as String,
+      sessionId: json['focal_follow_session'] as String,
+      eventType: json['event_type'] as String,
+      occurredAt: DateTime.parse(json['occurred_at'] as String),
+      endedAt: Value(_dateOrNull(json['ended_at'])),
+      lat: Value(coordinates?[1].toDouble()),
+      lon: Value(coordinates?[0].toDouble()),
+      plantResourceId: Value(json['plant_resource'] as String?),
+      derived: Value(json['derived'] as bool),
+      notes: Value(json['notes'] as String),
       createdAt: DateTime.parse(json['created_at'] as String),
       syncStatus: const Value(SyncStatus.synced),
       serverVersion: Value(json['server_version'] as int?),

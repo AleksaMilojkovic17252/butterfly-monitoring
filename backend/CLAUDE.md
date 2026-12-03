@@ -78,6 +78,10 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   `resources.services`, never the reverse. The observation admin has Add (`check_admin_add` / `admin_add_observation`, T113, D-108: the visit's researcher
   is the recorder and `created_by`), and photos are editable on both pages from the `PhotoInline` / `PhotoAddInline` pair through `admin_add_photo`, `admin_make_primary_photo` and
   `admin_soft_delete_photo`; bytes are checked by `admin_store_photo_file` → `store_content`, and a photo's owner is the parent's `created_by`.
+- `apps/mobility/` (T089, D-133) holds the focal follows: `FocalFollowSession` and `TrajectoryEvent` (audited) and
+  `FocalFollowPoint` (append-only, `create_batch` only, pulled per project unlike track points). Their pushes, pulls and the
+  visit lock are in its `services.py`; the wire name of a point's and an event's `session` is `focal_follow_session`. No REST
+  endpoints, export or `geo` view.
 - `apps/transects/` also holds `TransectProposal` (T108, D-098): a route the phone recorded, pushed like a plant record (the
   proposer is `created_by`; `status`, the review fields, `created_transect` and `length_m` are server-owned; `guard_proposal` refuses
   any change after a review with `proposal_reviewed`). Its rules are `transects/rules.py`, and `services.accept_proposal` /

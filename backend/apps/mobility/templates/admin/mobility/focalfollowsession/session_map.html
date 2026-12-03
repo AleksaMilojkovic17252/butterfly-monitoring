@@ -1,0 +1,15 @@
+{% load i18n %}
+{% comment %}
+Read-only map of a focal follow (T089), drawn by mobility/session_map.js: the positions as dots,
+joined in recorded order, and the events that have a place.
+{% endcomment %}
+{% if shapes %}
+<div class="session_map" data-shapes-id="{{ map_id }}"></div>
+{{ shapes|json_script:map_id }}
+<p class="help">
+  {% blocktranslate count counter=point_count %}{{ counter }} position, joined in recorded order, unfiltered.{% plural %}{{ counter }} positions, joined in recorded order, unfiltered.{% endblocktranslate %}
+  {% translate "The larger orange circles are the events that have a place." %}
+</p>
+{% else %}
+<p>{% translate "No positions and no events with a place." %}</p>
+{% endif %}

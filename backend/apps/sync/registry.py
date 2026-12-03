@@ -20,6 +20,12 @@ from apps.catalogues.serializers import (
 )
 from apps.environment import services as environment
 from apps.environment.serializers import SensorStationLinkSyncSerializer
+from apps.mobility import services as mobility
+from apps.mobility.serializers import (
+    FocalFollowPointSyncSerializer,
+    FocalFollowSessionSyncSerializer,
+    TrajectoryEventSyncSerializer,
+)
 from apps.observations import services as observations
 from apps.observations.serializers import ButterflyObservationSyncSerializer, PhotoSyncSerializer
 from apps.projects import services as projects
@@ -132,6 +138,43 @@ ENTITIES = [
             guard=observations.guard_observation,
         ),
         server_fills_null=frozenset({"transect_section"}),
+    ),
+    # Focal follows (T089, D-133): every member's, per project. The entity types are the table
+    # names (D-086). `recorded_by` is the user who created the follow.
+    SyncEntity(
+        "focal_follow_session",
+        FocalFollowSessionSyncSerializer,
+        mobility.pull_sessions,
+        push=PushHandlers(
+            create=mobility.push_create,
+            update=mobility.push_update,
+            delete=mobility.push_delete,
+            project_of=mobility.project_of,
+            guard=mobility.guard_session,
+        ),
+        server_owned=frozenset({"recorded_by"}),
+    ),
+    # Pushed in batches of a session (`entity_id` = the session), never changed or deleted one
+    # by one. Unlike track points they are pulled, for the whole project (D-133).
+    SyncEntity(
+        "focal_follow_point",
+        FocalFollowPointSyncSerializer,
+        mobility.pull_points,
+        push=PushHandlers(create_batch=mobility.push_points),
+    ),
+    # Events of a session, locked through its visit. `derived` is set only by the server (T091).
+    SyncEntity(
+        "trajectory_event",
+        TrajectoryEventSyncSerializer,
+        mobility.pull_events,
+        push=PushHandlers(
+            create=mobility.push_create_event,
+            update=mobility.push_update_event,
+            delete=mobility.push_delete_event,
+            project_of=mobility.project_of_event,
+            guard=mobility.guard_event,
+        ),
+        server_owned=frozenset({"derived"}),
     ),
     # Scoped to created_by = user. The upload fields are the server's own (the three upload steps
     # set them, not the phone); the bytes never travel through push (T049).

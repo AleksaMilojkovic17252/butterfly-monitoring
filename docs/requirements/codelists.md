@@ -71,6 +71,15 @@ Only `none` is within the protocol thresholds.
 
 **Location provider** (`SurveyTrackPoint.provider`): `gps`, `fused`, `network`, `simulated`.
 
+## Focal follows (T089)
+
+**Position method** (`FocalFollowSession.position_method`): `observer_gps`, `manual_estimate`, `mixed`.
+
+**Point method** (`FocalFollowPoint.method`): `observer_gps`, `manual_estimate`.
+
+**Event type** (`TrajectoryEvent.event_type`): `landing`, `feeding`, `resting`, `territorial`,
+`oviposition`, `road_crossing`, `habitat_change`, `lost_sight`, `other`.
+
 ## Catalogues
 
 **Taxon rank**: `family`, `genus`, `species_group`, `species`, `subspecies`.

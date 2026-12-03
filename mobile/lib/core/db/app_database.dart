@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/db/app_database.steps.dart';
 import 'package:mobile/core/db/butterfly_observations.dart';
 import 'package:mobile/core/db/eval_events.dart';
+import 'package:mobile/core/db/focal_follow_points.dart';
+import 'package:mobile/core/db/focal_follow_sessions.dart';
 import 'package:mobile/core/db/habitat_features.dart';
 import 'package:mobile/core/db/habitat_types.dart';
 import 'package:mobile/core/db/management_types.dart';
@@ -25,6 +27,7 @@ import 'package:mobile/core/db/search_text.dart';
 import 'package:mobile/core/db/taxa.dart';
 import 'package:mobile/core/db/taxon_list_versions.dart';
 import 'package:mobile/core/db/taxon_usages.dart';
+import 'package:mobile/core/db/trajectory_events.dart';
 import 'package:mobile/core/db/transect_proposals.dart';
 import 'package:mobile/core/db/transect_sections.dart';
 import 'package:mobile/core/db/transects.dart';
@@ -59,13 +62,16 @@ part 'app_database.g.dart';
     EvalEvents,
     SensorStationLinks,
     WalkForecastCache,
+    FocalFollowSessions,
+    FocalFollowPoints,
+    TrajectoryEvents,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 23;
+  int get schemaVersion => 24;
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'butterfly');
@@ -288,6 +294,18 @@ class AppDatabase extends _$AppDatabase {
       from22To23: (m, schema) async {
         // Local only (T117): no pull cursors are reset.
         await m.createTable(schema.walkForecastCache);
+      },
+      from23To24: (m, schema) async {
+        await m.createTable(schema.focalFollowSession);
+        await m.createTable(schema.focalFollowPoint);
+        await m.createTable(schema.trajectoryEvent);
+        // Focal follows the server sent before this version had no table here,
+        // so pull skipped them and moved its cursor past them. Start every
+        // pull from the beginning, as from19To20 did. Rows waiting in the
+        // queue are not touched.
+        await m.database.customStatement(
+          "DELETE FROM sync_state WHERE key LIKE 'cursor:%'",
+        );
       },
     ),
   );

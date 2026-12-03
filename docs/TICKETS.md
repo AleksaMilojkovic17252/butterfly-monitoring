@@ -126,7 +126,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | done |
 | T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | done |
 | T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | todo |
-| T089 | [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) | Focal-follow data model and sync | P2 | must | T026, T044, T087 | 2 d | todo |
+| T089 | [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) | Focal-follow data model and sync | P2 | must | T026, T044, T087 | 2 d | done |
 | T090 | [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) | App focal-follow session | P2 | must | T037, T045, T089 | 2.5 d | todo |
 | T091 | [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) | Behaviour events on trajectories | P2 | should | T053, T088, T089 | 1.5 d | todo |
 | T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | todo |
@@ -1836,14 +1836,14 @@ Depends on: T087, T089
 - [ ] Backups and restore tested with MobilityDB data (same version on both sides).
 
 ### T089 · Focal-follow data model and sync
-[#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) · E14 · P2 · must · labels: `backend`, `database`, `sync`, `must` · implements F58 · est. 2 d · **todo**
+[#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) · E14 · P2 · must · labels: `backend`, `database`, `sync`, `must` · implements F58 · est. 2 d · **done**
 
 Depends on: T026, T044, T087
 
-- [ ] Models below. New push/pull entity types: `focal_follow_session`, `focal_follow_point` (with `create_batch`) and `trajectory_event`.
-- [ ] A session links to the `ButterflyObservation` with `source = focal_follow` created at start (same taxon), and optionally to the visit during which it happened.
-- [ ] Locking (T042) also covers sessions attached to locked visits.
-- [ ] Admin: a session list with a map of points and an events inline.
+- [x] Models below. New push/pull entity types: `focal_follow_session`, `focal_follow_point` (with `create_batch`) and `trajectory_event`.
+- [x] A session links to the `ButterflyObservation` with `source = focal_follow` created at start (same taxon), and optionally to the visit during which it happened.
+- [x] Locking (T042) also covers sessions attached to locked visits.
+- [x] Admin: a session list with a map of points and an events inline.
 
 ### T090 · App focal-follow session
 [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) · E14 · P2 · must · labels: `mobile`, `must` · implements F58 · est. 2.5 d · **todo**

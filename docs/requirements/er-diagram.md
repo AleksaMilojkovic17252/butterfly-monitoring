@@ -16,6 +16,7 @@ erDiagram
     project ||--o{ butterfly_observation : has
     project ||--o{ plant_resource_observation : has
     project ||--o{ habitat_feature : has
+    project ||--o{ focal_follow_session : has
 
     taxon_list_version ||--o{ taxon : introduces
     taxon ||--o| taxon : "accepted_name"
@@ -34,6 +35,14 @@ erDiagram
     survey_visit ||--o{ habitat_feature : contains
     survey_visit ||--o{ environmental_snapshot : "weather of"
     transect_section ||--o{ butterfly_observation : "located in"
+
+    survey_visit ||--o{ focal_follow_session : "followed during"
+    butterfly_observation ||--o| focal_follow_session : "starts"
+    taxon ||--o{ focal_follow_session : "followed as"
+    app_user ||--o{ focal_follow_session : records
+    focal_follow_session ||--o{ focal_follow_point : "positioned by"
+    focal_follow_session ||--o{ trajectory_event : has
+    plant_resource_observation ||--o{ trajectory_event : "event at"
 
     taxon ||--o{ butterfly_observation : "seen as"
     taxon ||--o{ butterfly_observation : "validated as"
@@ -173,6 +182,32 @@ erDiagram
         uuid management_type_id FK
         geometry geometry
     }
+    focal_follow_session {
+        uuid id PK
+        uuid project_id FK
+        uuid survey_visit_id FK
+        uuid observation_id FK
+        uuid taxon_id FK
+        uuid recorded_by_id FK
+        timestamptz started_at
+        string position_method
+    }
+    focal_follow_point {
+        uuid id PK
+        uuid session_id FK
+        timestamptz recorded_at
+        point geometry
+        int sequence_number
+    }
+    trajectory_event {
+        uuid id PK
+        uuid session_id FK
+        uuid plant_resource_id FK
+        string event_type
+        timestamptz occurred_at
+        point geometry
+        boolean derived
+    }
     photo {
         uuid id PK
         uuid observation_id FK
@@ -210,5 +245,5 @@ erDiagram
     }
 ```
 
-Not shown: the `geo` views (T067), `report_transect_indicators` (T061), the columns and other relations of
-the Phase 2 table `sensor_station_link` (T078), and the Phase 2 tables `focal_follow_*` and `trajectory_event`.
+Not shown: the `geo` views (T067), `report_transect_indicators` (T061), and the columns and other relations of
+the Phase 2 table `sensor_station_link` (T078).
