@@ -20,7 +20,8 @@ Three ways to send credentials, all in the `Authorization` header:
 | `Bearer <jwt>` | The 15-minute access token from `POST /api/v1/auth/login`. Fine for a quick `curl`, useless in QGIS. |
 | `Basic <base64 of email:password>` | Fallback for tools without a custom header. The password travels with every request. |
 
-A personal token opens **only** `/ogc`, `/sta` and `GET /api/v1/stations` (the sensor simulator, T079,
+A personal token opens **only** `/ogc`, `/sta`, the Moving Features endpoint `/api/v1/mf/`
+([below](#moving-features-t092)) and `GET /api/v1/stations` (the sensor simulator, T079,
 [sensor-simulator.md](sensor-simulator.md)). It is not accepted by the sync, any other REST path or
 `/mqtt`.
 
@@ -118,6 +119,43 @@ features <- resp_body_json(resp)$features
 The stations are two collections: `sensor-stations` (from the database: code, name, habitat type, whether
 simulated and active) and `sta-datastreams` (pygeoapi reading FROST: one feature per measured property of a
 station, at the station point, with its newest Observation).
+
+## Moving Features (T092)
+
+Django serves a read-only subset of OGC API – Moving Features Part 1 at `/api/v1/mf/` (D-131, D-136),
+for admins, with the same three kinds of credential. It claims **no Moving Features conformance
+class**; `conformance` lists OGC API – Common and Features Part 1 Core. Start at the landing page.
+
+| Path under `/api/v1/mf/` | Answer |
+|---|---|
+| (empty) | Landing page |
+| `conformance` | The classes met |
+| `collections` | `focal-follows` and `observer-routes` |
+| `collections/{collectionId}` | Extent in space and time; `updateFrequency` (ms) for `observer-routes` |
+| `collections/{collectionId}/items` | Moving features without their tracks: `id`, `bbox`, `time`, properties |
+| `collections/{collectionId}/items/{mFeatureId}` | One of them |
+
+```fish
+set KEY <key>
+set MF http://localhost:8080/api/v1/mf
+curl -s -H "Authorization: Token $KEY" $MF/ | jq
+curl -s -H "Authorization: Token $KEY" $MF/collections | jq
+curl -s -H "Authorization: Token $KEY" "$MF/collections/focal-follows/items?limit=2" | jq
+curl -s -H "Authorization: Token $KEY" "$MF/collections/observer-routes/items?bbox=19.82,45.15,19.85,45.17&datetime=2026-06-01T00:00:00Z/2026-06-30T23:59:59Z" | jq
+```
+
+Items parameters:
+
+- `limit` (default 10; above 10000 is read as 10000) and `offset`; follow the `next` and `prev` links.
+- `bbox=west,south,east,north` (CRS84; six numbers are accepted and the heights ignored; west greater than
+  east crosses the antimeridian): features whose path touches the box at some time.
+- `datetime`: an instant or an interval (`a/b`, `../b`, `a/..`), with `Z` or an offset (write `+` as `%2B`):
+  features whose first-to-last position overlaps it, gaps included.
+- Neither filter cuts a feature. Any other parameter, on any of these paths, answers 400.
+
+A feature appears only while it has a trajectory: at least two usable positions (D-134). If rows are
+missing for older data, run `manage.py rebuild_trajectories` (backend/CLAUDE.md). Tracks and temporal
+properties are T093.
 
 ## Known limits
 

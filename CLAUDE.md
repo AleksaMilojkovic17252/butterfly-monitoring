@@ -24,7 +24,7 @@ Key directories (T002 created the layout; app code arrives with T003 and T006):
 
 | Path | What |
 |---|---|
-| `backend/` | Django project: `config/` (settings, urls, wsgi) and `apps/<name>/` for `core accounts projects catalogues transects surveys observations resources mobility sync validation exports environment reports`. Import as `apps.<name>`; the app label stays `<name>` (so `accounts.User`, table names and migrations are unaffected) |
+| `backend/` | Django project: `config/` (settings, urls, wsgi) and `apps/<name>/` for `core accounts projects catalogues transects surveys observations resources mobility mfapi sync validation exports environment reports`. Import as `apps.<name>`; the app label stays `<name>` (so `accounts.User`, table names and migrations are unaffected) |
 | `mobile/` | Flutter app: `lib/core/` (config, http, db, location), `lib/features/<feature>/{data,domain,ui}`, `drift_schemas/` |
 | `pygeoapi/` | `config/` (pygeoapi configuration), `data/` (the placeholder weather grid, T083) |
 | `data/edr/` | the files pygeoapi's grid collections read: the weather grid (`sensorsim export-grid`, T083) and the ECMWF forecast (`fetch_weather_forecast`, T117); gitignored |

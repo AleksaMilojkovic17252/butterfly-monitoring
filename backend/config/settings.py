@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "apps.environment",
     "apps.reports",
     "apps.mobility",
+    "apps.mfapi",
 ]
 
 MIDDLEWARE = [

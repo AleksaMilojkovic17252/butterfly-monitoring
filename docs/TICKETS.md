@@ -129,7 +129,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T089 | [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) | Focal-follow data model and sync | P2 | must | T026, T044, T087 | 2 d | done |
 | T090 | [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) | App focal-follow session | P2 | must | T037, T045, T089 | 2.5 d | done |
 | T091 | [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) | Behaviour events on trajectories | P2 | should | T053, T088, T089 | 1.5 d | todo |
-| T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | todo |
+| T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | done |
 | T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | todo |
 | T094 | [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) | Trajectory display | P2 | must | T090, T093 | 2 d | todo |
 | T095 | [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) | Interoperability and conformance evaluation of SensorThings, EDR and Moving Features | P2 | must | T083, T094 | 2.5 d | todo |
@@ -1883,23 +1883,25 @@ Depends on: T053, T088, T089
 - [ ] Events are exposed as temporal properties in the MF API (T093).
 
 ### T092 · Moving Features API: service and collections
-[#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) · E14 · P2 · must · labels: `ogc`, `infra`, `must` · implements F56 · est. 2 d · **todo**
+[#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) · E14 · P2 · must · labels: `ogc`, `infra`, `must` · implements F56 · est. 2 d · **done**
 
 Depends on: T087, T088
 
-- **Option A (AIST fork):**
-  - [ ] Compose service `pygeoapi-mf` built from a pinned commit of `aistairc/pygeoapi-mf-api`, configured to read the tables or views it expects. Create them as views over `focal_follow_trajectory` in schema `mobility` if needed.
-  - [ ] nginx `/ogc-mf/` with the same `auth_request` (admin-only).
+- ~~**Option A (AIST fork):**~~ Not applicable: the project writes its own MF API (D-131 point 4).
+  - [ ] ~~Compose service `pygeoapi-mf` built from a pinned commit of `aistairc/pygeoapi-mf-api`, configured to read the tables or views it expects. Create them as views over `focal_follow_trajectory` in schema `mobility` if needed.~~
+  - [ ] ~~nginx `/ogc-mf/` with the same `auth_request` (admin-only).~~
 - **Option B (DRF):**
-  - [ ] Django app `mfapi` with read-only endpoints under `/api/v1/mf/`:
+  - [x] Django app `mfapi` with read-only endpoints under `/api/v1/mf/`:
     - landing page
     - `conformance`
     - `collections`
     - `collections/{collectionId}`
     - `collections/{collectionId}/items`: MovingFeature summaries with id, temporal extent, bbox and properties (taxon, label, method)
     - `collections/{collectionId}/items/{mFeatureId}`
-- [ ] Collections: `focal-follows` (sessions) and `observer-routes` (visit routes from Phase 1 data).
-- [ ] Paging with `limit` and `bbox`/`datetime` filters on items.
+- [x] Collections: `focal-follows` (sessions) and `observer-routes` (visit routes from Phase 1 data).
+- [x] Paging with `limit` and `bbox`/`datetime` filters on items.
+
+Note (T092, 2026-12-03): built as D-136; paths, parameters and curl examples in `docs/setup/ogc-access.md`. Option A is not applicable (D-131.4). Differences from the handoff plan, agreed with the developer: no `updateFrequency` on `focal-follows`; the parameters follow OGC API – Features Core, which `conformance` claims (an unknown parameter is 400, a 6-number `bbox` is accepted). Checked on the dev data with DRF's `APIClient` and `force_authenticate` (5 focal follows, 237 observer routes): the six endpoints, 401, 403, 404 and 400, counts and one feature's `bbox` and `time` against SQL, paging, both filters, and deleted parents (rolled back); through nginx without a credential the 401 and the schema. The developer then ran `focal-follows/items?limit=2` on the live stack with their admin token (5 matched, 2 returned, a `next` link). No criterion asks only for tests or CI.
 
 ### T093 · Moving Features API: temporal geometry and properties
 [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) · E14 · P2 · must · labels: `ogc`, `must` · implements F56, F59 · est. 1.5 d · **todo**

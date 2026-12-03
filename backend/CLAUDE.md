@@ -153,9 +153,14 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   (`project_closed`, 409) for a change the phone made after the close: `sync.services._apply` calls it for every update, delete and resent create, the `build_new_*` functions for creates,
   `push_track_points` for track points, and the REST `update_*` services with `None`. `made_at` is the mutation's `client_created_at` (`sync.handlers.current_client_time`). Django admin saves do not call it.
 - `apps/accounts/` has `OgcVerifyView` (`/api/v1/auth/verify`, T069, D-080): nginx `auth_request` calls it for `/ogc`, and
-  `authentication.py` adds Basic auth with its own failed-login counter. Personal tokens (`rest_framework.authtoken`) are accepted there and by `GET /api/v1/stations` (T079) only.
+  `authentication.py` adds Basic auth with its own failed-login counter. Personal tokens (`rest_framework.authtoken`) are accepted there, by `GET /api/v1/stations` (T079) and under `/api/v1/mf/` (T092) only.
   Its 204 carries FROST's admin credential, which nginx sends for `/sta` (T115, D-123), so keep it closed from outside. `MqttVerifyView`
   (`/api/v1/auth/mqtt-verify`) is the same for `/mqtt`: JWT only, any project member. Both answer 204, 401 or 403 only (nginx turns the rest into a 500).
+- `apps/mfapi/` (T092, D-136) is the read-only OGC API – Moving Features subset under `/api/v1/mf/`: no models. `queries.py`
+  has the two collections (`focal-follows`, `observer-routes`) as raw SQL over the trajectory tables, `params.py` the query
+  parameters and `views.py` the endpoints. Admins only (Basic, JWT or personal token, as `/ogc`). Its `conformance` claims
+  OGC API – Features Core, so keep that class's rules: an undeclared query parameter is 400 (add a new one to
+  `query_parameters` and to `extend_schema`). `schema.py` describes the Basic authenticator to drf-spectacular.
 - Business rules go in `apps/<name>/services.py`. Views, serializers, admin and sync push all
   call these service functions; they do not hold rules themselves. Visibility goes through
   `projects.services.projects_for(user)`.
