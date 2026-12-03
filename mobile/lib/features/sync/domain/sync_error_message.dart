@@ -84,6 +84,9 @@ List<String> _messagesOf(Object? value) {
 String entityTypeLabel(String type) {
   return switch (type) {
     'butterfly_observation' => 'Butterfly observations',
+    'focal_follow_session' => 'Focal follows',
+    'focal_follow_point' => 'Focal follow positions',
+    'trajectory_event' => 'Behaviour events',
     'habitat_feature' => 'Habitat features',
     'habitat_type' => 'Habitat types',
     'management_type' => 'Management types',

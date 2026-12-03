@@ -296,8 +296,9 @@ class PlantRepository {
   /// its queue item; a synced record is soft-deleted and a `delete` is queued,
   /// so other devices learn of it.
   ///
-  /// Throws a [StateError] when a live butterfly observation still links to the
-  /// record, or when its visit is locked.
+  /// Throws a [StateError] when a live butterfly observation or an event of a
+  /// focal follow (T090) still links to the record, or when its visit is
+  /// locked.
   Future<void> delete(PlantResourceObservation row) async {
     final files = await _db.transaction(() async {
       final current = await (_db.select(
@@ -311,6 +312,13 @@ class PlantRepository {
         throw StateError(
           'Linked to $linked butterfly '
           '${linked == 1 ? 'record' : 'records'}. Remove the link first.',
+        );
+      }
+      final events = await _linkedEventCount(current.id);
+      if (events > 0) {
+        throw StateError(
+          'Linked to $events focal follow '
+          '${events == 1 ? 'event' : 'events'}, so it cannot be deleted.',
         );
       }
       final paths = await _photos.deletePlantPhotos(current.id);
@@ -349,6 +357,27 @@ class PlantRepository {
     final query = _db.selectOnly(observations)
       ..addColumns([count])
       ..where(observations.deletedAt.isNull() & linkedToPlant);
+    final row = await query.getSingle();
+    return row.read(count) ?? 0;
+  }
+
+  /// How many live events of live focal follows name the plant record (the
+  /// plant of an oviposition). An event sent after its plant was deleted
+  /// unsent would be refused.
+  Future<int> _linkedEventCount(String plantId) async {
+    final events = _db.trajectoryEvents;
+    final sessions = _db.focalFollowSessions;
+    final count = events.id.count();
+    final query =
+        _db.selectOnly(events).join([
+            innerJoin(sessions, sessions.id.equalsExp(events.sessionId)),
+          ])
+          ..addColumns([count])
+          ..where(
+            events.plantResourceId.equals(plantId) &
+                events.deletedAt.isNull() &
+                sessions.deletedAt.isNull(),
+          );
     final row = await query.getSingle();
     return row.read(count) ?? 0;
   }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mobile/core/db/app_database.dart';
 import 'package:mobile/core/location/location_provider.dart';
+import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
 import 'package:mobile/features/projects/domain/project_closed.dart';
 import 'package:mobile/features/projects/domain/project_stats.dart';
 import 'package:mobile/features/proposals/data/route_recording_repository.dart';
@@ -121,11 +122,15 @@ class _TransectListScreenState extends ConsumerState<TransectListScreen> {
   }
 
   /// The app bar menu of route proposals (T108). Propose a route is off while
-  /// a visit is in progress: one GPS stream at a time (D-087).
+  /// a visit or a focal follow is in progress: one GPS stream at a time
+  /// (D-087).
   Widget _proposalsMenu() {
     final visitRunning = ref.watch(deviceVisitInProgressProvider).value != null;
     // A closed project takes no new proposals; My proposals stays (T099).
     final closed = ref.watch(projectClosedProvider(widget.projectId));
+    final following = ref.watch(
+      focalFollowRecorderProvider.select((f) => f.active),
+    );
     final base = '/projects/${widget.projectId}/proposals';
     return PopupMenuButton<String>(
       tooltip: 'Route proposals',
@@ -137,10 +142,14 @@ class _TransectListScreenState extends ConsumerState<TransectListScreen> {
       itemBuilder: (context) => [
         PopupMenuItem(
           value: 'record',
-          enabled: !visitRunning && !closed,
+          enabled: !visitRunning && !following && !closed,
           child: Text(
-            visitRunning && !closed
+            closed
+                ? 'Propose a route'
+                : visitRunning
                 ? 'Propose a route (finish the visit in progress first)'
+                : following
+                ? 'Propose a route (stop the focal follow first)'
                 : 'Propose a route',
           ),
         ),

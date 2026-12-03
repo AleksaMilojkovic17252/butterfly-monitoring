@@ -11,6 +11,7 @@ import 'package:mobile/core/validation/visit_rules.dart';
 import 'package:mobile/core/validation/visit_values.dart';
 import 'package:mobile/features/auth/domain/auth_controller.dart';
 import 'package:mobile/features/auth/domain/auth_state.dart';
+import 'package:mobile/features/focal_follow/data/focal_follow_repository.dart';
 import 'package:mobile/features/visits/domain/finish_values.dart';
 import 'package:mobile/features/visits/domain/route_length.dart';
 import 'package:mobile/features/visits/domain/visit_pauses.dart';
@@ -24,10 +25,11 @@ import 'package:uuid/uuid.dart';
 /// "mine" filters by `observerId`. Writes go through
 /// [SyncRepository.write], so each one is queued for push (T035).
 class VisitRepository {
-  VisitRepository(this._db, this._sync, this._syncState);
+  VisitRepository(this._db, this._sync, this._syncState, this._follows);
   final AppDatabase _db;
   final SyncRepository _sync;
   final SyncStateRepository _syncState;
+  final FocalFollowRepository _follows;
 
   /// The server's entity type and the local table name.
   static const _entityType = 'survey_visit';
@@ -261,6 +263,11 @@ class VisitRepository {
           'A route recording is in progress. Finish or discard it first.',
         );
       }
+      // Nor next to a focal follow with its own stream (T090). With no visit
+      // in progress, an open follow on this phone has one.
+      if (await _follows.openNow(observerId) != null) {
+        throw StateError('A focal follow is in progress. Stop it first.');
+      }
       if (draft == null) {
         return _create(
           protocol: protocol,
@@ -362,6 +369,10 @@ class VisitRepository {
   /// time, the end weather and the true-zero confirmation, in one `update`
   /// that sends only the fields that changed (D-054).
   ///
+  /// A focal follow of the visit that is still running ends with it (T090),
+  /// in the same transaction; the caller writes the follow recorder's buffer
+  /// first.
+  ///
   /// A pause that is still running is closed first, as [resume] does. When
   /// this phone recorded the route (the visit's `deviceId` is this phone's),
   /// the update also carries the number of track points and the distance
@@ -449,6 +460,7 @@ class VisitRepository {
           );
         },
       );
+      await _stopFollows(current);
     });
   }
 
@@ -458,7 +470,8 @@ class VisitRepository {
   /// recorded the route, the track point count and the distance, in one
   /// `update` that sends only the fields that changed (D-054). The
   /// observations recorded so far are kept. The end weather and the true-zero
-  /// confirmation are not touched.
+  /// confirmation are not touched. A running focal follow of the visit ends,
+  /// as in [finish].
   ///
   /// [note] replaces the visit's notes; the Cancel sheet starts with the
   /// current ones. The caller must stop the tracker first, as for [finish].
@@ -525,7 +538,32 @@ class VisitRepository {
           );
         },
       );
+      await _stopFollows(current);
     });
+  }
+
+  /// Ends the observer's focal follows of a visit that is ending (T090). A
+  /// follow left running would go on after the walk, and once an admin locks
+  /// the visit nothing of it could be saved or sent.
+  Future<void> _stopFollows(SurveyVisit visit) async {
+    final running =
+        await (_db.select(_db.focalFollowSessions)..where(
+              (f) =>
+                  f.surveyVisitId.equals(visit.id) &
+                  f.createdById.equals(visit.observerId) &
+                  f.endedAt.isNull() &
+                  f.deletedAt.isNull(),
+            ))
+            .get();
+    for (final follow in running) {
+      // One being recorded on another phone is that phone's to end.
+      if (!_follows.startedHere(follow.id)) continue;
+      await _follows.stop(
+        follow.id,
+        chosenMethod: follow.positionMethod,
+        lostSight: false,
+      );
+    }
   }
 
   /// Cancels a visit in progress on this phone only, because an admin closed its
@@ -535,8 +573,9 @@ class VisitRepository {
   /// waiting to be sent is dropped.
   ///
   /// - The visit's queue items go, and so do its unsent records (observations,
-  ///   plant records, habitat features and their photos, and track points)
-  ///   along with the photo files.
+  ///   plant records, habitat features and their photos, focal follows with
+  ///   their positions and events, and track points) along with the photo
+  ///   files. A follow that is still running ends.
   /// - A visit the server never had is deleted. Otherwise it becomes
   ///   `cancelled` here, and what the server already has stays as it is.
   /// - A record the server has, with an edit that was never sent, keeps the
@@ -566,6 +605,13 @@ class VisitRepository {
       final habitats = await (_db.select(
         _db.habitatFeatures,
       )..where((h) => h.surveyVisitId.equals(visitId))).get();
+      final follows = await (_db.select(
+        _db.focalFollowSessions,
+      )..where((f) => f.surveyVisitId.equals(visitId))).get();
+      final followIds = [for (final f in follows) f.id];
+      final followEvents = await (_db.select(
+        _db.trajectoryEvents,
+      )..where((e) => e.sessionId.isIn(followIds))).get();
       final observationIds = [for (final o in observations) o.id];
       final plantIds = [for (final p in plants) p.id];
       final photos =
@@ -589,6 +635,9 @@ class VisitRepository {
       await dropQueue('plant_resource_observation', plantIds);
       await dropQueue('habitat_feature', [for (final h in habitats) h.id]);
       await dropQueue('photo', [for (final p in photos) p.id]);
+      await dropQueue('focal_follow_session', followIds);
+      await dropQueue('focal_follow_point', followIds);
+      await dropQueue('trajectory_event', [for (final e in followEvents) e.id]);
 
       // Records the server never had go. With a visit the server never had,
       // that is all of them.
@@ -628,6 +677,32 @@ class VisitRepository {
         _db.habitatFeatures,
       )..where((h) => h.id.isIn(unsentHabitats))).go();
 
+      // The same for focal follows (T090). Positions have no server version,
+      // so like track points the unsent ones are the `pending` ones.
+      final unsentFollows = [
+        for (final f in follows)
+          if (unsent(f.serverVersion)) f.id,
+      ];
+      await (_db.delete(_db.focalFollowPoints)..where(
+            (p) =>
+                p.sessionId.isIn(unsentFollows) |
+                (p.sessionId.isIn(followIds) &
+                    p.syncStatus.equals(SyncStatus.pending.name)),
+          ))
+          .go();
+      await (_db.delete(_db.trajectoryEvents)..where(
+            (e) => e.id.isIn([
+              for (final e in followEvents)
+                if (unsent(e.serverVersion) ||
+                    unsentFollows.contains(e.sessionId))
+                  e.id,
+            ]),
+          ))
+          .go();
+      await (_db.delete(
+        _db.focalFollowSessions,
+      )..where((f) => f.id.isIn(unsentFollows))).go();
+
       // Track points that were not sent. Sent ones stay: they are the route.
       await (_db.delete(_db.surveyTrackPoints)..where(
             (t) =>
@@ -653,6 +728,17 @@ class VisitRepository {
                 p.plantResourceId.isIn(plantIds),
           ))
           .write(const PhotosCompanion(syncStatus: synced));
+      await (_db.update(_db.focalFollowSessions)
+            ..where((f) => f.id.isIn(followIds)))
+          .write(const FocalFollowSessionsCompanion(syncStatus: synced));
+      await (_db.update(_db.trajectoryEvents)
+            ..where((e) => e.sessionId.isIn(followIds)))
+          .write(const TrajectoryEventsCompanion(syncStatus: synced));
+      await (_db.update(
+        _db.focalFollowSessions,
+      )..where((f) => f.id.isIn(followIds) & f.endedAt.isNull())).write(
+        FocalFollowSessionsCompanion(endedAt: Value(DateTime.now().toUtc())),
+      );
 
       if (serverHasVisit) {
         await (_db.update(
@@ -1149,6 +1235,7 @@ final visitRepositoryProvider = Provider<VisitRepository>(
     ref.watch(appDatabaseProvider),
     ref.watch(syncRepositoryProvider),
     ref.watch(syncStateRepositoryProvider),
+    ref.watch(focalFollowRepositoryProvider),
   ),
 );
 

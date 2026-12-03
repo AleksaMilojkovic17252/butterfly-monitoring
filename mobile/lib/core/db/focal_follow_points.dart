@@ -4,7 +4,9 @@ import 'package:mobile/core/db/sync_columns.dart';
 
 /// Local copy of the server's `focal_follow_point` table (T089): one position
 /// of a followed butterfly. Points are only added, in `create_batch` pushes of
-/// their session (T090).
+/// their session: `FocalFollowRepository.addPoints` (T090) writes the follow
+/// recorder's buffer and each tap. They stay in the queue until the follow
+/// ends (`SyncRepository.nextBatch`), so a tap can be undone.
 ///
 /// Unlike track points (`survey_track_point`), pull brings these back, for the
 /// whole project (D-133). That is why they have `deletedAt`: a pulled point can

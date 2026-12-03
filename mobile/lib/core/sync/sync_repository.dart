@@ -134,8 +134,10 @@ class SyncRepository {
   /// - `create_batch`: the child rows of every batch of the parent are deleted.
   /// - A create the server never had (`server_version` null): the row is
   ///   deleted. For a visit its track points, observations, plant records,
-  ///   habitat features and their queued items go too, or they would be pushed
-  ///   for a visit the server never gets (T036, T045, T052, T054).
+  ///   habitat features, focal follows and their queued items go too, or they
+  ///   would be pushed for a visit the server never gets (T036, T045, T052,
+  ///   T054, T090). A focal follow takes its positions and events with it, and
+  ///   an observation its focal follow.
   /// - Otherwise the row becomes `synced` and the project's pull cursor goes
   ///   back to 0, so the next pull brings the server's version back.
   Future<void> discard(SyncQueueItem item) {
@@ -222,6 +224,20 @@ class SyncRepository {
           final habitatRows = _db.habitatFeatures.delete()
             ..where((t) => t.surveyVisitId.equals(item.entityId));
           await habitatRows.go();
+          // And its focal follows (T090).
+          final follows = await (_db.select(
+            _db.focalFollowSessions,
+          )..where((t) => t.surveyVisitId.equals(item.entityId))).get();
+          await _dropFollows([for (final f in follows) f.id]);
+        }
+        if (item.entityType == 'butterfly_observation') {
+          final follows = await (_db.select(
+            _db.focalFollowSessions,
+          )..where((t) => t.observationId.equals(item.entityId))).get();
+          await _dropFollows([for (final f in follows) f.id]);
+        }
+        if (item.entityType == 'focal_follow_session') {
+          await dropFollowChildren([item.entityId]);
         }
         if (item.entityType == 'plant_resource_observation') {
           await _dropUnsentPlants([item.entityId]);
@@ -239,12 +255,56 @@ class SyncRepository {
     });
   }
 
+  /// Removes the positions and events of focal follows the server never had,
+  /// rows and queue items (T090): nothing could ever accept them. The sessions
+  /// themselves stay.
+  Future<void> dropFollowChildren(List<String> sessionIds) {
+    return _db.transaction(() async {
+      if (sessionIds.isEmpty) return;
+      final events = await (_db.select(
+        _db.trajectoryEvents,
+      )..where((t) => t.sessionId.isIn(sessionIds))).get();
+      // A point batch's `entityId` is its session, an event's is its own id.
+      await (_db.delete(_db.syncQueue)..where(
+            (t) =>
+                (t.entityType.equals('focal_follow_point') &
+                    t.entityId.isIn(sessionIds)) |
+                (t.entityType.equals('trajectory_event') &
+                    t.entityId.isIn([for (final e in events) e.id])),
+          ))
+          .go();
+      await (_db.delete(
+        _db.focalFollowPoints,
+      )..where((t) => t.sessionId.isIn(sessionIds))).go();
+      await (_db.delete(
+        _db.trajectoryEvents,
+      )..where((t) => t.sessionId.isIn(sessionIds))).go();
+    });
+  }
+
+  /// Removes focal follows the server never had, with [dropFollowChildren].
+  /// Runs inside [discard]'s transaction.
+  Future<void> _dropFollows(List<String> sessionIds) async {
+    if (sessionIds.isEmpty) return;
+    await dropFollowChildren(sessionIds);
+    await (_db.delete(_db.syncQueue)..where(
+          (t) =>
+              t.entityType.equals('focal_follow_session') &
+              t.entityId.isIn(sessionIds),
+        ))
+        .go();
+    await (_db.delete(
+      _db.focalFollowSessions,
+    )..where((t) => t.id.isIn(sessionIds))).go();
+  }
+
   /// Removes plant records the server never had, and what hangs on them
   /// (T052): their photos (rows and queue items), and the links from local
-  /// observations. Those observations keep existing, so the link is cleared in
-  /// the row and in their queued payloads (`host_plant_record`,
-  /// `nectar_plant_record`), or the server would reject them for pointing at a
-  /// record it does not know. Runs inside [discard]'s transaction.
+  /// observations and focal follow events (T090). Those keep existing, so the
+  /// link is cleared in the row and in their queued payloads
+  /// (`host_plant_record`, `nectar_plant_record`, `plant_resource`), or the
+  /// server would reject them for pointing at a record it does not know. Runs
+  /// inside [discard]'s transaction.
   Future<void> _dropUnsentPlants(List<String> plantIds) async {
     if (plantIds.isEmpty) return;
 
@@ -302,6 +362,28 @@ class SyncRepository {
         }
       }
       if (!changed) continue;
+      await (_db.update(_db.syncQueue)
+            ..where((t) => t.seq.equals(queueItem.seq)))
+          .write(SyncQueueCompanion(payload: Value(jsonEncode(payload))));
+    }
+
+    final events = await (_db.select(
+      _db.trajectoryEvents,
+    )..where((t) => t.plantResourceId.isIn(plantIds))).get();
+    await (_db.update(_db.trajectoryEvents)
+          ..where((t) => t.plantResourceId.isIn(plantIds)))
+        .write(const TrajectoryEventsCompanion(plantResourceId: Value(null)));
+    final queuedEvents =
+        await (_db.select(_db.syncQueue)..where(
+              (t) =>
+                  t.entityType.equals('trajectory_event') &
+                  t.entityId.isIn([for (final e in events) e.id]),
+            ))
+            .get();
+    for (final queueItem in queuedEvents) {
+      final payload = jsonDecode(queueItem.payload) as Map<String, dynamic>;
+      if (!plantIds.contains(payload['plant_resource'])) continue;
+      payload['plant_resource'] = null;
       await (_db.update(_db.syncQueue)
             ..where((t) => t.seq.equals(queueItem.seq)))
           .write(SyncQueueCompanion(payload: Value(jsonEncode(payload))));
@@ -386,6 +468,54 @@ class SyncRepository {
           updates: _tablesOf(entityType),
         );
       }
+    });
+  }
+
+  /// Takes the child row [rowId] of [parentId] out of a `create_batch` item
+  /// that was never sent, and deletes the local row (T090, Undo of a tapped
+  /// position). A batch left empty is removed. Returns false, changing
+  /// nothing, when no unsent batch holds the row: the server may have it.
+  Future<bool> removeBatchRow({
+    required String entityType,
+    required String parentId,
+    required String rowId,
+  }) {
+    return _db.transaction(() async {
+      final items =
+          await (_db.select(_db.syncQueue)..where(
+                (t) =>
+                    t.entityType.equals(entityType) &
+                    t.entityId.equals(parentId),
+              ))
+              .get();
+      for (final item in items) {
+        if (!_isUnsent(item)) continue;
+        final json = jsonDecode(item.payload) as Map<String, dynamic>;
+        final rows = json['rows'] as List;
+        final kept = [
+          for (final row in rows)
+            if ((row as Map)['id'] != rowId) row,
+        ];
+        if (kept.length == rows.length) continue;
+
+        final queued = _db.syncQueue;
+        if (kept.isEmpty) {
+          await (_db.delete(queued)..where((t) => t.seq.equals(item.seq))).go();
+        } else {
+          await (_db.update(
+            queued,
+          )..where((t) => t.seq.equals(item.seq))).write(
+            SyncQueueCompanion(payload: Value(jsonEncode({'rows': kept}))),
+          );
+        }
+        await _db.customUpdate(
+          'DELETE FROM "$entityType" WHERE id = ?',
+          variables: [Variable.withString(rowId)],
+          updates: _tablesOf(entityType),
+        );
+        return true;
+      }
+      return false;
     });
   }
 
@@ -539,7 +669,9 @@ class SyncRepository {
   }
 
   /// The next items to push: `queued` ones in `seq` order, at most [max]. Items
-  /// of an entity with a `conflict` item are held back (skipped). The batch
+  /// of an entity with a `conflict` item are held back (skipped), and so are
+  /// the positions of a focal follow that is still running: the server cannot
+  /// delete a position, so Undo only works while it is here (T090). The batch
   /// stops, rather than skips, at the first item that is not due yet (unless
   /// [ignoreBackoff]) and before an `update` or `delete` of an entity that is
   /// already in the batch, so later items never overtake earlier ones.
@@ -558,6 +690,12 @@ class SyncRepository {
       )..where((t) => t.status.equalsValue(QueueStatus.conflict))).get();
 
       final held = {for (final item in conflicts) _entityKey(item)};
+      final running = await (_db.select(
+        _db.focalFollowSessions,
+      )..where((s) => s.endedAt.isNull() & s.deletedAt.isNull())).get();
+      for (final session in running) {
+        held.add('focal_follow_point/${session.id}');
+      }
       final batchKeys = <String>{};
       final batch = <SyncQueueItem>[];
       final now = DateTime.now();

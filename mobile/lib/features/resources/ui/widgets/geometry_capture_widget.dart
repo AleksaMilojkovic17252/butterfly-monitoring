@@ -7,6 +7,7 @@ import 'package:mobile/core/geo/polygon_math.dart';
 import 'package:mobile/core/location/location_message.dart';
 import 'package:mobile/core/location/location_provider.dart';
 import 'package:mobile/core/location/walk_positions.dart';
+import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
 import 'package:mobile/features/map/data/mbtiles_provider.dart';
 import 'package:mobile/features/map/ui/widgets/basemap_layers.dart';
 import 'package:mobile/features/proposals/domain/route_recorder.dart';
@@ -233,15 +234,19 @@ class _GeometryCaptureWidgetState extends ConsumerState<GeometryCaptureWidget> {
   // --- Point ---------------------------------------------------------------
 
   /// The newest fix: the visit tracker's while it records (it owns the one GPS
-  /// stream, D-087), otherwise a fresh reading. Null with a [_note] when there
-  /// is none.
+  /// stream, D-087), the same for a route recording or a focal follow with its
+  /// own stream, otherwise a fresh reading. Null with a [_note] when there is
+  /// none.
   Future<LatLng?> _currentFix() async {
     final tracking = ref.read(trackingControllerProvider);
     final recorder = ref.read(routeRecorderProvider);
+    final follow = ref.read(focalFollowRecorderProvider);
     final live = tracking.recording && !tracking.paused
         ? tracking.lastPosition
         : recorder.recording && !recorder.paused
         ? recorder.lastPosition
+        : follow.ownStream
+        ? follow.lastPosition
         : null;
     if (live != null) return LatLng(live.latitude, live.longitude);
     try {
@@ -444,7 +449,8 @@ class _GeometryCaptureWidgetState extends ConsumerState<GeometryCaptureWidget> {
   void _chooseStartCamera() {
     final tracker =
         ref.read(trackingControllerProvider).lastPosition ??
-        ref.read(routeRecorderProvider).lastPosition;
+        ref.read(routeRecorderProvider).lastPosition ??
+        ref.read(focalFollowRecorderProvider).lastPosition;
     final lines = [for (final line in widget.referenceLines) ...line];
     if (_points.length == 1) {
       _startCenter = _points.first;
@@ -512,10 +518,15 @@ class _GeometryCaptureWidgetState extends ConsumerState<GeometryCaptureWidget> {
       routeRecorderProvider.select((r) => r.recording && !r.paused),
     );
 
+    // Whether a focal follow's own stream (T090) has the GPS.
+    final followRunning = ref.watch(
+      focalFollowRecorderProvider.select((f) => f.ownStream),
+    );
+
     // Only while walking, and from only one source: geolocator keeps one
     // stream for the app, so during a visit the tracker's fixes are used, and
-    // during a route recording the recorder's, and our own stream is never
-    // started (D-087). Not listening lets the provider dispose, which
+    // during a route recording or a focal follow its recorder's, and our own
+    // stream is never started (D-087). Not listening lets the provider dispose, which
     // releases the GPS.
     if (_walking) {
       if (tracker.running) {
@@ -527,6 +538,13 @@ class _GeometryCaptureWidgetState extends ConsumerState<GeometryCaptureWidget> {
         });
       } else if (recorderRunning) {
         ref.listen(routeRecorderProvider.select((r) => r.lastPosition), (
+          _,
+          position,
+        ) {
+          if (position != null) _onFix(position);
+        });
+      } else if (followRunning) {
+        ref.listen(focalFollowRecorderProvider.select((f) => f.lastPosition), (
           _,
           position,
         ) {
@@ -580,6 +598,9 @@ class _GeometryCaptureWidgetState extends ConsumerState<GeometryCaptureWidget> {
                             'visit. Walk slowly, or use tap for small patches.'
                       : recorderRunning
                       ? 'Fixes come from the route recording. Walk slowly, '
+                            'or use tap for small patches.'
+                      : followRunning
+                      ? 'Fixes come from the focal follow. Walk slowly, '
                             'or use tap for small patches.'
                       : 'Walk along the edge of the patch. A corner is kept '
                             'about every 2 m.',

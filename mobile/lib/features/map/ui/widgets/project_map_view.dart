@@ -18,6 +18,7 @@ import 'package:mobile/features/map/ui/map_popups.dart';
 import 'package:mobile/features/map/ui/widgets/basemap_layers.dart';
 import 'package:mobile/features/map/ui/widgets/station_marker.dart';
 import 'package:mobile/features/observations/data/observation_repository.dart';
+import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
 import 'package:mobile/features/observations/data/photo_repository.dart';
 import 'package:mobile/features/observations/ui/free_observation_entry.dart';
 import 'package:mobile/features/proposals/domain/route_recorder.dart';
@@ -402,9 +403,10 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
   }
 
   /// The user's newest position, or null when there is none yet. During a
-  /// visit the tracker's fix, during a route recording the recorder's, else
-  /// the map's own stream: geolocator keeps one stream for the app, so a
-  /// second one is not started while another feature owns it (D-087).
+  /// visit the tracker's fix, during a route recording the recorder's, during
+  /// a focal follow with its own stream the follow's (T090), else the map's
+  /// own stream: geolocator keeps one stream for the app, so a second one is
+  /// not started while another feature owns it (D-087).
   Position? _watchMyPosition() {
     final trackerRunning = ref.watch(
       trackingControllerProvider.select((t) => t.recording && !t.paused),
@@ -419,6 +421,11 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
     );
     if (recorderRunning) {
       return ref.watch(routeRecorderProvider.select((r) => r.lastPosition));
+    }
+    if (ref.watch(focalFollowRecorderProvider.select((f) => f.ownStream))) {
+      return ref.watch(
+        focalFollowRecorderProvider.select((f) => f.lastPosition),
+      );
     }
     return ref.watch(mapPositionsProvider).value;
   }

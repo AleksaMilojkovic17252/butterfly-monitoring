@@ -3,7 +3,9 @@ import 'package:mobile/core/db/focal_follow_sessions.dart';
 import 'package:mobile/core/db/sync_columns.dart';
 
 /// Local copy of the server's `trajectory_event` table (T089): something a
-/// followed butterfly did (landing, feeding, ...).
+/// followed butterfly did (landing, feeding, ...). The buttons of the follow
+/// screen write them through `FocalFollowRepository` (T090); a resting event is
+/// updated once more with its end.
 ///
 /// Differences from the server:
 /// - `lat`/`lon` instead of a geometry, both null for an event with no place;

@@ -8,6 +8,8 @@ import 'package:mobile/core/sync/sync_runner.dart';
 import 'package:mobile/core/validation/visit_values.dart';
 import 'package:mobile/features/auth/domain/auth_controller.dart';
 import 'package:mobile/features/auth/domain/auth_state.dart';
+import 'package:mobile/features/focal_follow/data/focal_follow_repository.dart';
+import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
 import 'package:mobile/features/observations/data/observation_repository.dart';
 import 'package:mobile/features/observations/data/taxon_repository.dart';
 import 'package:mobile/features/stations/domain/current_weather.dart';
@@ -157,6 +159,15 @@ class _FinishVisitFormState extends ConsumerState<FinishVisitForm> {
     weatherSourceEnd: _weatherSource,
   );
 
+  /// Whether a focal follow of this visit is running. It ends with the visit,
+  /// so its buffered positions are written first (T090).
+  Future<bool> _flushFollow() async {
+    final follow = ref.read(openFollowProvider).value;
+    if (follow?.surveyVisitId != widget.visit.id) return false;
+    await ref.read(focalFollowRecorderProvider.notifier).flush();
+    return true;
+  }
+
   /// Asks why (the Cancel sheet), then stops the tracker, cancels the visit,
   /// starts a sync and goes to the transect. The butterflies recorded so far
   /// are kept. Going back from the sheet changes nothing.
@@ -174,8 +185,10 @@ class _FinishVisitFormState extends ConsumerState<FinishVisitForm> {
     final tracking = ref.read(trackingControllerProvider.notifier);
 
     setState(() => _saving = true);
+    var followStopped = false;
     try {
       if (widget.recordedHere) await tracking.stop();
+      followStopped = await _flushFollow();
       await repository.cancel(
         visit.id,
         reason: choice.reason,
@@ -188,7 +201,11 @@ class _FinishVisitFormState extends ConsumerState<FinishVisitForm> {
       _showMessage('Could not cancel the visit: $error');
       return;
     }
-    _leave('Visit cancelled');
+    _leave(
+      followStopped
+          ? 'Visit cancelled. The focal follow was stopped.'
+          : 'Visit cancelled',
+    );
   }
 
   /// The route stats for [points], worked out again only when the points,
@@ -257,8 +274,10 @@ class _FinishVisitFormState extends ConsumerState<FinishVisitForm> {
       return;
     }
 
+    var followStopped = false;
     try {
       if (widget.recordedHere) await tracking.stop();
+      followStopped = await _flushFollow();
       await repository.finish(visit.id, values);
     } catch (error) {
       if (widget.recordedHere) await tracking.restart();
@@ -267,7 +286,11 @@ class _FinishVisitFormState extends ConsumerState<FinishVisitForm> {
       _showMessage('Could not save the visit: $error');
       return;
     }
-    _leave('Visit saved');
+    _leave(
+      followStopped
+          ? 'Visit saved. The focal follow was stopped.'
+          : 'Visit saved',
+    );
   }
 
   /// After a save: starts a sync when logged in, goes to the transect and

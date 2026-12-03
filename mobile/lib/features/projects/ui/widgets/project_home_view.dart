@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile/core/db/app_database.dart';
+import 'package:mobile/features/focal_follow/data/focal_follow_repository.dart';
+import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
+import 'package:mobile/features/focal_follow/ui/follow_entry.dart';
 import 'package:mobile/features/observations/ui/free_observation_entry.dart';
 import 'package:mobile/features/projects/domain/project_closed.dart';
 import 'package:mobile/features/projects/domain/project_stats.dart';
@@ -27,8 +30,19 @@ class ProjectHomeView extends ConsumerWidget {
     // can still be reached, to cancel it on this phone, so the tile stays on
     // while one runs.
     final closed = ref.watch(projectClosedProvider(project.id));
-    final visitRunning = ref.watch(visitInProgressProvider).value != null;
+    final visitInProgress = ref.watch(visitInProgressProvider).value;
+    final visitRunning = visitInProgress != null;
     final startDisabled = closed && !visitRunning;
+
+    // A follow from here belongs to the user's visit in progress, when that
+    // visit is of this project (T090). A running follow is always reachable.
+    final followVisitId = visitInProgress?.projectId == project.id
+        ? visitInProgress?.id
+        : null;
+    final openFollowSession = ref.watch(openFollowProvider).value;
+    final followBlocked = ref.watch(followBlockedProvider(followVisitId));
+    final followDisabled =
+        openFollowSession == null && (closed || followBlocked != null);
 
     // A tile without onTap is drawn disabled ("Coming later"); the ticket
     // that builds its screen gives it an onTap.
@@ -53,6 +67,19 @@ class ProjectHomeView extends ConsumerWidget {
         onTap: closed
             ? null
             : () => openFreeObservation(context, ref, project.id),
+      ),
+      ProjectHomeTile(
+        icon: Icons.timeline,
+        label: 'Focal follow',
+        disabledText: closed ? '' : followBlocked ?? '',
+        onTap: followDisabled
+            ? null
+            : () => openFollow(
+                context,
+                open: openFollowSession,
+                projectId: project.id,
+                visitId: followVisitId,
+              ),
       ),
       ProjectHomeTile(
         icon: Icons.local_florist_outlined,

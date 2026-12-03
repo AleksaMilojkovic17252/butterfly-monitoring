@@ -5,6 +5,9 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:mobile/core/db/app_database.dart';
+import 'package:mobile/features/focal_follow/data/focal_follow_repository.dart';
+import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
+import 'package:mobile/features/focal_follow/ui/follow_entry.dart';
 import 'package:mobile/features/observations/data/observation_repository.dart';
 import 'package:mobile/features/observations/ui/widgets/quick_butterfly_sheet.dart';
 import 'package:mobile/features/projects/domain/project_closed.dart';
@@ -315,6 +318,9 @@ class _ActiveVisitViewState extends ConsumerState<ActiveVisitView> {
         ref.watch(visitObservationCountProvider(visit.id)).value ?? 0;
     final keepScreenOn = ref.watch(keepScreenOnProvider);
     final projectClosed = ref.watch(projectClosedProvider(visit.projectId));
+    // A running follow (T090) can be reached even when a new one cannot start.
+    final openFollowSession = ref.watch(openFollowProvider).value;
+    final followBlocked = ref.watch(followBlockedProvider(visit.id)) != null;
 
     final tracked = tracking.visitId == visit.id;
     final position = tracked ? tracking.lastPosition : null;
@@ -404,6 +410,14 @@ class _ActiveVisitViewState extends ConsumerState<ActiveVisitView> {
               onAddButterfly: _addButterfly,
               onAddPlant: _addPlant,
               onAddHabitat: _addHabitat,
+              onFollow: openFollowSession == null && (_paused || followBlocked)
+                  ? null
+                  : () => openFollow(
+                      context,
+                      open: openFollowSession,
+                      projectId: visit.projectId,
+                      visitId: visit.id,
+                    ),
               onPause: _togglePause,
               onFinish: _finish,
             ),

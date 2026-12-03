@@ -279,9 +279,47 @@ class ObservationRepository {
     );
   }
 
-  /// The write shared by [createQuick], [createAfterVisit] and [createFree]; the caller has opened
-  /// the transaction and checked the visit. [visit] is null for a free
-  /// observation.
+  /// Saves the observation a focal follow starts with (T090): one butterfly of
+  /// [taxonId] at the follow's first position, source `focal_follow`, and
+  /// returns its id. [visit] is null for a follow off a visit. The caller
+  /// (`FocalFollowRepository.start`) writes the session in the same
+  /// transaction.
+  ///
+  /// Throws a [StateError] when the visit is gone, locked or no longer in
+  /// progress, or when a rule of `core/validation` refuses the entry.
+  Future<String> createFocalFollow({
+    required String projectId,
+    required SurveyVisit? visit,
+    required String taxonId,
+    required double lat,
+    required double lon,
+    required double? accuracyM,
+    required DateTime observedAt,
+    required String recordedById,
+  }) {
+    return _db.transaction(() async {
+      final current = visit == null ? null : await _checkVisit(visit.id);
+      return _insert(
+        projectId: projectId,
+        visit: current,
+        source: 'focal_follow',
+        sectionId: null,
+        taxonId: taxonId,
+        count: 1,
+        lat: lat,
+        lon: lon,
+        accuracyM: accuracyM,
+        recordedById: recordedById,
+        photos: const [],
+        details: const ObservationDetails(),
+        observedAt: observedAt,
+      );
+    });
+  }
+
+  /// The write shared by [createQuick], [createAfterVisit], [createFree] and
+  /// [createFocalFollow]; the caller has opened the transaction and checked
+  /// the visit. [visit] is null for an observation without one.
   Future<String> _insert({
     required String projectId,
     required SurveyVisit? visit,
@@ -394,6 +432,8 @@ class ObservationRepository {
   /// Changes the species, count and details of [opened] and queues an `update`
   /// with only the fields that changed (T046, D-054). Nothing changed means
   /// nothing is queued. Position, time, section and source stay as they are.
+  /// A new species of a focal follow's observation is given to the follow too
+  /// (T090).
   ///
   /// [opened] is the row as the edit sheet loaded it. The changes are worked
   /// out against it, not against the row as it is now: a pull may have updated
@@ -473,6 +513,12 @@ class ObservationRepository {
         'host_plant_record',
         'nectar_plant_record',
       ].any((key) => changed[key] != null);
+      // The same for the species of a focal follow's observation (T090): the
+      // server checks that a session has its observation's species, so the
+      // change must not slip into an earlier create, and the follow's own
+      // change (below) must go after it.
+      final changesFollowSpecies =
+          current.source == 'focal_follow' && changed.containsKey('taxon');
       await _sync.write(
         projectId: current.projectId,
         entityType: _entityType,
@@ -480,7 +526,7 @@ class ObservationRepository {
         operation: SyncOperation.update,
         payload: changed,
         baseVersion: current.serverVersion,
-        mergeUpdate: !linksAPlant,
+        mergeUpdate: !linksAPlant && !changesFollowSpecies,
         // Only the changed columns, so a value a pull brought in is kept.
         writeRow: () {
           final query = _db.update(_db.butterflyObservations)
@@ -525,6 +571,7 @@ class ObservationRepository {
           );
         },
       );
+      if (changesFollowSpecies) await _setFollowSpecies(current.id, taxonId);
       if (changed.containsKey('taxon')) {
         await _taxa.recordUse(current.projectId, taxonId);
       }
@@ -539,13 +586,15 @@ class ObservationRepository {
   /// Takes back an observation: a create the server never saw disappears
   /// with its queue item, otherwise the row is soft-deleted and a `delete` is
   /// queued. Its photos are deleted first (and their files, when the server
-  /// never saw them). Does nothing when it is already gone.
+  /// never saw them). A focal follow's observation takes its session with it
+  /// (T090). Does nothing when it is already gone.
   Future<void> undo(String observationId) async {
     final row = await (_db.select(
       _db.butterflyObservations,
     )..where((o) => o.id.equals(observationId))).getSingleOrNull();
     if (row == null || row.deletedAt != null) return;
     final files = await _db.transaction(() async {
+      if (row.source == 'focal_follow') await _deleteFollowsOf(row.id);
       final paths = await _photos.deleteObservationPhotos(row.id);
       await _sync.write(
         projectId: row.projectId,
@@ -559,6 +608,67 @@ class ObservationRepository {
     });
     // After the commit: a rollback must not leave rows without their files.
     await _photos.deleteFiles(files);
+  }
+
+  /// Gives the focal follow of an observation its new species (T090). Queued
+  /// as an item of its own, so the server has the observation's change when it
+  /// checks the two match. Throws a [StateError] when the follow has a sync
+  /// problem, which also undoes the observation's change.
+  Future<void> _setFollowSpecies(String observationId, String taxonId) async {
+    final sessions =
+        await (_db.select(_db.focalFollowSessions)..where(
+              (s) =>
+                  s.observationId.equals(observationId) & s.deletedAt.isNull(),
+            ))
+            .get();
+    for (final session in sessions) {
+      if (session.syncStatus == SyncStatus.conflict ||
+          session.syncStatus == SyncStatus.rejected) {
+        throw StateError(syncProblemMessage);
+      }
+      await _sync.write(
+        projectId: session.projectId,
+        entityType: 'focal_follow_session',
+        entityId: session.id,
+        operation: SyncOperation.update,
+        payload: {'taxon': taxonId},
+        baseVersion: session.serverVersion,
+        mergeUpdate: false,
+        writeRow: () =>
+            (_db.update(_db.focalFollowSessions)
+                  ..where((s) => s.id.equals(session.id)))
+                .write(FocalFollowSessionsCompanion(taxonId: Value(taxonId))),
+      );
+    }
+  }
+
+  /// Deletes the focal follow of an observation that is being deleted (T090),
+  /// as `SyncRepository.write` deletes any row. When the server never had the
+  /// session, its positions and events are dropped too: they could not be
+  /// sent. This is here and not in `FocalFollowRepository`, which already
+  /// depends on this class.
+  Future<void> _deleteFollowsOf(String observationId) async {
+    final sessions =
+        await (_db.select(_db.focalFollowSessions)..where(
+              (s) =>
+                  s.observationId.equals(observationId) & s.deletedAt.isNull(),
+            ))
+            .get();
+    for (final session in sessions) {
+      await _sync.write(
+        projectId: session.projectId,
+        entityType: 'focal_follow_session',
+        entityId: session.id,
+        operation: SyncOperation.delete,
+        payload: {},
+        baseVersion: session.serverVersion,
+      );
+      final left = await (_db.select(
+        _db.focalFollowSessions,
+      )..where((s) => s.id.equals(session.id))).getSingleOrNull();
+      // The row is gone: the delete cancelled a create that was never sent.
+      if (left == null) await _sync.dropFollowChildren([session.id]);
+    }
   }
 
   /// What the rules need to know besides the observation: its visit (null for

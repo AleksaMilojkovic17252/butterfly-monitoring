@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:mobile/core/db/app_database.dart';
 import 'package:mobile/core/location/location_provider.dart';
 import 'package:mobile/core/location/location_source.dart';
+import 'package:mobile/features/focal_follow/data/focal_follow_repository.dart';
 import 'package:mobile/features/proposals/data/route_recording_repository.dart';
 import 'package:mobile/features/transects/data/transect_repository.dart';
 import 'package:mobile/features/visits/data/visit_repository.dart';
@@ -131,6 +132,8 @@ class RouteRecorder extends Notifier<RouteRecorderState> {
         }
       });
     }, fireImmediately: true);
+    // [_start] reads its `.future`; listening keeps the provider running.
+    ref.listen(openFollowProvider, (_, _) {});
 
     // The provider lives as long as the app, so this runs only when the app
     // goes away; the buffer cannot be written then.
@@ -187,6 +190,15 @@ class RouteRecorder extends Notifier<RouteRecorderState> {
     if (visit != null) {
       state = state.copyWith(
         problem: 'A visit is in progress, so the route is not being recorded.',
+      );
+      return;
+    }
+    // Nor next to a focal follow with its own stream (T090).
+    if (await ref.read(openFollowProvider.future) != null) {
+      state = state.copyWith(
+        problem:
+            'A focal follow is in progress, so the route is not being '
+            'recorded.',
       );
       return;
     }

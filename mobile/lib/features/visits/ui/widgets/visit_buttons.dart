@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// The buttons under the map: a large Add butterfly, the other two entries,
-/// then Pause/Resume and Finish. Sized for one thumb.
+/// The buttons under the map: a large Add butterfly, the other entries (plant,
+/// habitat, focal follow), then Pause/Resume and Finish. Sized for one thumb.
 class VisitButtons extends StatelessWidget {
   const VisitButtons({
     super.key,
@@ -10,6 +10,7 @@ class VisitButtons extends StatelessWidget {
     required this.onAddButterfly,
     required this.onAddPlant,
     required this.onAddHabitat,
+    required this.onFollow,
     required this.onPause,
     required this.onFinish,
   });
@@ -21,12 +22,22 @@ class VisitButtons extends StatelessWidget {
   final VoidCallback onAddButterfly;
   final VoidCallback onAddPlant;
   final VoidCallback onAddHabitat;
+
+  /// Opens the focal follow (T090); null disables the button.
+  final VoidCallback? onFollow;
   final VoidCallback onPause;
   final VoidCallback onFinish;
 
   @override
   Widget build(BuildContext context) {
     const gap = SizedBox(width: 8);
+    // Three buttons share a row, so they get less padding, and a label that
+    // is still too long shrinks.
+    const narrow = ButtonStyle(
+      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8)),
+    );
+    Widget label(String text) =>
+        FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
     return SafeArea(
       top: false,
       child: Padding(
@@ -51,17 +62,28 @@ class VisitButtons extends StatelessWidget {
               children: [
                 Expanded(
                   child: FilledButton.tonalIcon(
+                    style: narrow,
                     onPressed: onAddPlant,
                     icon: const Icon(Icons.local_florist_outlined),
-                    label: const Text('Add plant'),
+                    label: label('Add plant'),
                   ),
                 ),
                 gap,
                 Expanded(
                   child: FilledButton.tonalIcon(
+                    style: narrow,
                     onPressed: onAddHabitat,
                     icon: const Icon(Icons.forest_outlined),
-                    label: const Text('Add habitat'),
+                    label: label('Add habitat'),
+                  ),
+                ),
+                gap,
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    style: narrow,
+                    onPressed: onFollow,
+                    icon: const Icon(Icons.timeline),
+                    label: label('Follow'),
                   ),
                 ),
               ],

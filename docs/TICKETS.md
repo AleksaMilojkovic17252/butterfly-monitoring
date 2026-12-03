@@ -127,7 +127,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | done |
 | T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | done |
 | T089 | [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) | Focal-follow data model and sync | P2 | must | T026, T044, T087 | 2 d | done |
-| T090 | [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) | App focal-follow session | P2 | must | T037, T045, T089 | 2.5 d | todo |
+| T090 | [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) | App focal-follow session | P2 | must | T037, T045, T089 | 2.5 d | done |
 | T091 | [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) | Behaviour events on trajectories | P2 | should | T053, T088, T089 | 1.5 d | todo |
 | T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | todo |
 | T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | todo |
@@ -1848,19 +1848,29 @@ Depends on: T026, T044, T087
 - [x] Admin: a session list with a map of points and an events inline.
 
 ### T090 · App focal-follow session
-[#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) · E14 · P2 · must · labels: `mobile`, `must` · implements F58 · est. 2.5 d · **todo**
+[#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) · E14 · P2 · must · labels: `mobile`, `must` · implements F58 · est. 2.5 d · **done**
 
 Depends on: T037, T045, T089
 
-- [ ] **Start:** "Follow an individual" from the active visit or project home. Pick the species (quick picker from T045) and an optional label (for example "F1"). This creates the session and its `focal_follow` observation.
-- [ ] **Position modes:**
+- [x] **Start:** "Focal follow" from the active visit or project home. Pick the species (quick picker from T045) and an optional label (for example "F1"). This creates the session and its `focal_follow` observation.
+- [x] **Position modes:**
   - **Observer GPS**: 1–2 s interval via `LocationSource`
   - **Tap estimate**: tap the map where the butterfly is now; each tap records a point with the current time
-  - **Mixed**: both at once
-- [ ] An event button row: land, feed, rest (start/stop), territorial, oviposit (links a plant), road crossing, lost sight (ends the session).
-- [ ] **Stop** shows a summary: duration, path length, number of events, and a mini-map of the path.
-- [ ] A banner shows GPS accuracy, with the warning "Phone GPS is too coarse for small movements; prefer tap estimates" when accuracy is over 5 m (outline §9.3).
-- [ ] Works offline. Points are batched like track points.
+  - ~~**Mixed**: both at once~~ (removed, see below)
+- [x] An event button row: land, feed, rest (start/stop), territorial, oviposit (links a plant), road crossing, lost sight (ends the session).
+- [x] **Stop** shows a summary: duration, path length, number of events, and a mini-map of the path.
+- [x] A banner shows GPS accuracy, with the warning "Phone GPS is too coarse for small movements; prefer tap estimates" when accuracy is over 5 m (outline §9.3).
+- [x] Works offline. Points are batched like track points.
+
+Note: inside a visit, observer GPS uses the visit's interval (developer's choice).
+
+Note: the events are behind one **Log event** button that opens a sheet, not a button row (developer's choice, D-135).
+
+Note: the **Mixed** mode was removed (developer's choice after the phone test). Observer and butterfly positions recorded at once zigzag the path, its length and the trajectory. Switching between GPS and Tap during a follow covers it; such a follow is saved as `mixed`.
+
+Note: **Undo** was added (developer's request) for the latest event or tapped position. The server cannot delete a position, so a running follow's positions are sent only after it ends. The saved `position_method` always matches the recorded points.
+
+Note: finishing or cancelling a visit also stops its focal follow (developer's choice). A follow left running on a locked visit could neither save nor send anything.
 
 ### T091 · Behaviour events on trajectories
 [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) · E14 · P2 · should · labels: `backend`, `database`, `should` · implements F59 · est. 1.5 d · **todo**

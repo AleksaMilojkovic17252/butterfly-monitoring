@@ -5,6 +5,8 @@ import 'package:mobile/features/auth/domain/auth_state.dart';
 import 'package:mobile/features/auth/domain/auth_controller.dart';
 import 'package:mobile/features/auth/ui/login_screen.dart';
 import 'package:mobile/features/auth/ui/splash_screen.dart';
+import 'package:mobile/features/focal_follow/ui/focal_follow_screen.dart';
+import 'package:mobile/features/focal_follow/ui/start_follow_screen.dart';
 import 'package:mobile/features/map/ui/project_map_screen.dart';
 import 'package:mobile/features/observations/ui/observation_detail_screen.dart';
 import 'package:mobile/features/projects/domain/last_project.dart';
@@ -84,6 +86,28 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ),
                   ),
                 ],
+              ),
+              // Focal follows (T090). There is no list route, so no parent.
+              // `new` and `pending` come before `:sessionId`, or they would be
+              // read as ids. `pending` is a follow with no position yet.
+              GoRoute(
+                path: 'follows/new',
+                builder: (_, state) => StartFollowScreen(
+                  projectId: state.pathParameters['id']!,
+                  visitId: state.uri.queryParameters['visit'],
+                ),
+              ),
+              GoRoute(
+                path: 'follows/pending',
+                builder: (_, state) =>
+                    FocalFollowScreen(projectId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'follows/:sessionId',
+                builder: (_, state) => FocalFollowScreen(
+                  projectId: state.pathParameters['id']!,
+                  sessionId: state.pathParameters['sessionId']!,
+                ),
               ),
               // One observation, read-only (T106). Under the project and not
               // the visit, so the map popup (T059) and observations without a

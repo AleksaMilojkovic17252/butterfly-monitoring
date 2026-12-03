@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile/core/db/app_database.dart';
 import 'package:mobile/core/validation/visit_values.dart';
+import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
 import 'package:mobile/features/proposals/ui/draw_proposal_entry.dart';
 import 'package:mobile/features/projects/domain/project_closed.dart';
 import 'package:mobile/features/transects/data/transect_repository.dart';
@@ -75,6 +76,10 @@ class TransectDetailView extends ConsumerWidget {
     final projectClosed = ref.watch(projectClosedProvider(projectId));
     // One GPS stream (D-087, T108): no route proposal during a visit.
     final visitRunning = ref.watch(deviceVisitInProgressProvider).value != null;
+    // A focal follow off a visit has the GPS too (T090).
+    final following =
+        !visitRunning &&
+        ref.watch(focalFollowRecorderProvider.select((f) => f.active));
 
     return Scaffold(
       appBar: AppBar(
@@ -98,10 +103,14 @@ class TransectDetailView extends ConsumerWidget {
               // Recording needs the one GPS stream (D-087); drawing does not.
               PopupMenuItem(
                 value: 'record',
-                enabled: !visitRunning && !projectClosed,
+                enabled: !visitRunning && !following && !projectClosed,
                 child: Text(
-                  visitRunning && !projectClosed
+                  projectClosed
+                      ? 'Record a replacement'
+                      : visitRunning
                       ? 'Record a replacement (finish the visit first)'
+                      : following
+                      ? 'Record a replacement (stop the focal follow first)'
                       : 'Record a replacement',
                 ),
               ),
@@ -229,6 +238,11 @@ class TransectDetailView extends ConsumerWidget {
                     'This transect is inactive and cannot be walked.',
                   ),
                 ),
+              if (following)
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: Text('Stop the focal follow before starting a visit.'),
+                ),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
@@ -236,7 +250,7 @@ class TransectDetailView extends ConsumerWidget {
                   // A saved draft is opened again by the form (T035).
                   label: Text(draft == null ? 'Start visit' : 'Continue draft'),
                   // Null disables the button.
-                  onPressed: transect.active && !projectClosed
+                  onPressed: transect.active && !projectClosed && !following
                       ? () => _startVisit(context, protocol)
                       : null,
                 ),

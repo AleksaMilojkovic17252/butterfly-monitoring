@@ -5,8 +5,9 @@ import 'package:mobile/core/db/sync_columns.dart';
 /// Local copy of the server's `focal_follow_session` table (T089): one
 /// butterfly followed for a few minutes. Its positions are in
 /// `focal_follow_point` and what it did in `trajectory_event`. Pull brings back
-/// every member's follows of the project; nothing on the phone writes here yet
-/// (the follow screen is T090).
+/// every member's follows of the project; the phone's own are written by
+/// `FocalFollowRepository` (T090), created at their first position and open
+/// until `endedAt` is set.
 ///
 /// Differences from the server:
 /// - `createdById` is the server's `recorded_by`, the user who made the follow;

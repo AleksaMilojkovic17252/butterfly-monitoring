@@ -160,7 +160,8 @@ class PullApplier {
 
   /// For each pulled visit an admin has locked (T042): the local changes never
   /// sent yet (the visit's updates, its track point batches and the changes to
-  /// its observations, plant records and habitat features) become `rejected`, because the server would refuse them, and the sync screen
+  /// its observations, plant records, habitat features and focal follows)
+  /// become `rejected`, because the server would refuse them, and the sync screen
   /// shows them with the lock message. The row is then set `synced`, so the
   /// pending guard lets the server's locked row in and the visit shows as
   /// locked. Changes the server has already rejected keep their message.
@@ -204,9 +205,31 @@ class PullApplier {
           _db.syncQueue.entityType.equals('habitat_feature') &
           _db.syncQueue.entityId.isIn([for (final h in habitats) h.id]);
 
+      // And its focal follows (T090): their sessions, point batches
+      // (`entityId` is the session) and events.
+      final follows = await (_db.select(
+        _db.focalFollowSessions,
+      )..where((t) => t.surveyVisitId.equals(id))).get();
+      final followIds = [for (final f in follows) f.id];
+      final events = await (_db.select(
+        _db.trajectoryEvents,
+      )..where((t) => t.sessionId.isIn(followIds))).get();
+      final followItems =
+          (_db.syncQueue.entityType.isIn([
+                'focal_follow_session',
+                'focal_follow_point',
+              ]) &
+              _db.syncQueue.entityId.isIn(followIds)) |
+          (_db.syncQueue.entityType.equals('trajectory_event') &
+              _db.syncQueue.entityId.isIn([for (final e in events) e.id]));
+
       await (_db.update(_db.syncQueue)..where(
             (t) =>
-                (visitItems | observationItems | plantItems | habitatItems) &
+                (visitItems |
+                    observationItems |
+                    plantItems |
+                    habitatItems |
+                    followItems) &
                 t.status.equalsValue(QueueStatus.queued) &
                 t.retryCount.equals(0),
           ))
