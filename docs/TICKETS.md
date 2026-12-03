@@ -125,7 +125,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T085 | [#102](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/102) | Weather auto-fill in the app | P2 | should | T035, T040, T081, T083 | 2 d | done |
 | T086 | [#103](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/103) | Standards study: OGC API – Moving Features | P2 | must | — | 1 d | done |
 | T087 | [#104](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/104) | MobilityDB research and design spike | P2 | must | T071, T086 | 2 d (time-boxed) | done |
-| T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | todo |
+| T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | done |
 | T089 | [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) | Focal-follow data model and sync | P2 | must | T026, T044, T087 | 2 d | done |
 | T090 | [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) | App focal-follow session | P2 | must | T037, T045, T089 | 2.5 d | todo |
 | T091 | [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) | Behaviour events on trajectories | P2 | should | T053, T088, T089 | 1.5 d | todo |
@@ -1823,17 +1823,19 @@ Depends on: T071, T086
 Note (T087, 2026-12-02): built as D-132 and `docs/adr/0001-trajectory-storage.md`; scripts and how to rerun them in `evaluation/mobilitydb/` (README). Run on a scratch copy of the dev database, which stays without MobilityDB. Differences from the text above: the AIST fork was not run (dropped, D-131 point 4); the stops query is compared as a distance rule (`stops()`) against the ticket's speed rule, which find different stops (planted-stop test in the ADR); query 3 used the project's transect sections buffered by 10 m as habitat polygons, because only 4 `habitat_feature` polygons cross the routes. VERIFY, constructor names: `tgeompoint(geometry, timestamptz)`, `tgeompointSeq(tgeompoint[], ...)`, `tgeompointSeqSetGaps` work in 1.3.0; metric: `::tgeogpoint` chosen (`speed`, `stops`, `length` accept it, `atGeometry` does not). No criterion asks only for tests or CI. Criterion 3 was dropped, not skipped: see its line above.
 
 ### T088 · Enable MobilityDB and trajectory storage
-[#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) · E14 · P2 · must · labels: `database`, `infra`, `must` · implements F57 · est. 2 d · **todo**
+[#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) · E14 · P2 · must · labels: `database`, `infra`, `must` · implements F57 · est. 2 d · **done**
 
 Depends on: T087, T089
 
-- [ ] The DB service sets `shared_preload_libraries = 'postgis-3'` and `max_locks_per_transaction = 128` via `command:` arguments, if MobilityDB requires them (VERIFY in the image docs).
-- [ ] Django migration: `CREATE EXTENSION IF NOT EXISTS mobilitydb CASCADE;`.
-- [ ] Creates `mobility` schema **only if ADR option A** needs it. Otherwise the tables live in `public`.
-- [ ] Tables are rebuilt by SQL functions called after pushes (`on_commit`) and by `manage.py rebuild_trajectories`:
+- [x] The DB service sets `shared_preload_libraries = 'postgis-3'` and `max_locks_per_transaction = 128` via `command:` arguments, if MobilityDB requires them (VERIFY in the image docs).
+- [x] Django migration: `CREATE EXTENSION IF NOT EXISTS mobilitydb CASCADE;`.
+- [x] Creates `mobility` schema **only if ADR option A** needs it. Otherwise the tables live in `public`.
+- [x] Tables are rebuilt by SQL functions called after pushes (`on_commit`) and by `manage.py rebuild_trajectories`:
   - `focal_follow_trajectory`: one row per session, built from `focal_follow_point`
   - `visit_route_trajectory`: one row per visit, built from `survey_track_point`. This shows Phase 1 data reused in Phase 2 with no schema change.
-- [ ] Backups and restore tested with MobilityDB data (same version on both sides).
+- [x] Backups and restore tested with MobilityDB data (same version on both sides).
+
+Note (T088, 2026-12-03): built as D-134. VERIFY, `command:` arguments: not required by this image (run, and its docs name neither); added as hardening. The models are in `backend/apps/mobility/models.py`, not the path in the text above; both tables also have `trip_gaps`; `CREATE EXTENSION` needs a superuser (`db-init`, or `scripts/enable-mobilitydb.fish` on an older volume). Backup and restore were checked on a scratch database: restored visit trips differ slightly until rebuilt, so `restore.sh` now rebuilds them; the full wipe-and-restore with `restore.sh` was not run. No criterion asks for tests or CI.
 
 ### T089 · Focal-follow data model and sync
 [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) · E14 · P2 · must · labels: `backend`, `database`, `sync`, `must` · implements F58 · est. 2 d · **done**

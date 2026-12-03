@@ -4,8 +4,8 @@
 #   scripts/restore.sh <backup-dir>
 #
 # DELETES all current data: runs `docker compose down -v`, then brings up db and minio, restores the
-# database and the photos bucket, and starts the whole stack. Encrypted backups are decrypted with the
-# private gpg key in your keyring. See docs/setup/backup.md.
+# database and the photos bucket, starts the whole stack and builds the trajectories again (T088).
+# Encrypted backups are decrypted with the private gpg key in your keyring. See docs/setup/backup.md.
 set -euo pipefail
 
 MC_IMAGE=cgr.dev/chainguard/minio-client:latest@sha256:d8a93c5d335509ff353774eefec8f82fa2a2a975e800139702232d8be3dbe6b9
@@ -72,4 +72,15 @@ MC_DOCKER="-v $photos:/in:ro" mc mirror --quiet /in "local/$bucket"
 scripts/minio-setup.sh
 
 dc up -d --build --wait
+
+# A dump holds a trajectory as text and MobilityDB simplifies it again on reading, so build them from
+# the points (T088, D-134). The data is restored by now: a failure here only warns.
+if [ "$(dc exec -T db psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc \
+  "select to_regclass('public.visit_route_trajectory') is not null")" = t ]; then
+  echo "Rebuilding trajectories ..."
+  dc exec -T django python manage.py rebuild_trajectories ||
+    echo "WARNING: not every trajectory was rebuilt; see above, then run rebuild_trajectories again." >&2
+else
+  echo "This backup is from before T088: run scripts/enable-mobilitydb.fish, then manage.py migrate and rebuild_trajectories."
+fi
 echo "Restore finished. Check row counts and open a photo in admin (docs/setup/backup.md)."

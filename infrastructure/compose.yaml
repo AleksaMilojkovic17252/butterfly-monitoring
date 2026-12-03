@@ -53,6 +53,10 @@ x-pygeoapi: &pygeoapi
 services:
   db:
     image: mobilitydb/mobilitydb:17-3.5-1.3
+    # Hardening only (T088, D-134): MobilityDB 1.3.0 ran without either setting in T087. They apply on
+    # every start, also to a volume that already exists.
+    command:
+      ["postgres", "-c", "shared_preload_libraries=postgis-3", "-c", "max_locks_per_transaction=128"]
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?set in .env}
       POSTGRES_USER: ${POSTGRES_USER:?set in .env}

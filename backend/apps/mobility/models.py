@@ -1,5 +1,10 @@
 """Focal follows (T089, D-133): one butterfly followed for a few minutes, with its positions and
-events. The tables live in `public`; T088 builds trajectories from them."""
+events. The tables live in `public`.
+
+The two `*Trajectory` models (T088, D-134) are server-derived MobilityDB tables: created by
+`RunSQL` in migration 0003, unmanaged here, and rebuilt only by their SQL functions
+(`trajectories.py`). Django has no field for `tgeompoint`, so `trip` and `trip_gaps` are not on
+the models; read them with raw SQL."""
 
 from django.conf import settings
 from django.contrib.gis.db import models
@@ -201,3 +206,45 @@ class TrajectoryEvent(SyncableModel):
 
     def __str__(self):
         return f"{self.get_event_type_display()} @ {self.occurred_at:%Y-%m-%d %H:%M:%S}"
+
+
+class FocalFollowTrajectory(models.Model):
+    """The positions of one focal follow as a moving point. No row for a deleted session or one
+    with fewer than two usable positions. `trip` and `trip_gaps` are read with raw SQL."""
+
+    session = models.OneToOneField(
+        "mobility.FocalFollowSession",
+        on_delete=models.DO_NOTHING,  # the table's own foreign key cascades
+        primary_key=True,
+        db_column="session_id",
+        help_text="Focal follow the trajectory was built from",
+    )
+    point_count = models.IntegerField(
+        help_text="Positions used, after the accuracy filter and repeated times"
+    )
+    built_at = models.DateTimeField(help_text="When the trajectory was built (UTC)")
+
+    class Meta:
+        managed = False
+        db_table = "focal_follow_trajectory"
+
+
+class VisitRouteTrajectory(models.Model):
+    """The walked route of one visit (`survey_track_point`) as a moving point. No row for a deleted
+    visit or one with fewer than two usable fixes. `trip` and `trip_gaps` are read with raw SQL."""
+
+    survey_visit = models.OneToOneField(
+        "surveys.SurveyVisit",
+        on_delete=models.DO_NOTHING,  # the table's own foreign key cascades
+        primary_key=True,
+        db_column="survey_visit_id",
+        help_text="Visit the trajectory was built from",
+    )
+    point_count = models.IntegerField(
+        help_text="Fixes used, after the accuracy filter and repeated times"
+    )
+    built_at = models.DateTimeField(help_text="When the trajectory was built (UTC)")
+
+    class Meta:
+        managed = False
+        db_table = "visit_route_trajectory"

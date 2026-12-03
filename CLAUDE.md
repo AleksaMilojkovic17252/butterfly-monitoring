@@ -15,7 +15,7 @@ full original spec: [docs/reference/development-plan.md](docs/reference/developm
 
 - **Mobile** (`mobile/`): Flutter, Android only. Riverpod, go_router, dio, Drift (SQLite), flutter_map, geolocator (foreground service).
 - **Backend** (`backend/`): Python 3.12, Django 5.2 LTS + GeoDjango, DRF, simplejwt, drf-spectacular, django-simple-history, django-storages (S3).
-- **Data**: PostgreSQL 17 + PostGIS 3.5, image `mobilitydb/mobilitydb:17-3.5-1.3` (MobilityDB not enabled until Phase 2). Photos in MinIO, reached only through Django.
+- **Data**: PostgreSQL 17 + PostGIS 3.5, image `mobilitydb/mobilitydb:17-3.5-1.3` (MobilityDB enabled since T088, D-134). Photos in MinIO, reached only through Django.
 - **OGC**: pygeoapi 0.24.x, read-only, reads views in schema `geo` as role `pygeoapi_ro`.
 - **Runtime**: everything runs in Docker Compose on the developer's laptop behind nginx `:8080`; the phone reaches it over Tailscale (HTTPS) or USB (`adb reverse tcp:8080 tcp:8080`). Diagram: CONVENTIONS.md A.3.
 - **Writes** from the app go through `POST /api/v1/sync/push`; REST viewsets share the same service functions.
@@ -65,6 +65,10 @@ scripts/minio-setup.sh
 # FROST's database and role on a volume older than T077 (fresh volumes get them from db-init). Rerun after
 # changing FROST_DB_PASSWORD, then `$DC up -d`.
 scripts/create-frost-db.fish
+
+# MobilityDB on a volume older than T088 (fresh volumes get it from db-init): needs a superuser, so run it before
+# `migrate`. Then `manage.py rebuild_trajectories` once (backend/CLAUDE.md). D-134.
+scripts/enable-mobilitydb.fish
 
 # FROST's two users (T115, D-123; docs/setup/mqtt.md): needs FROST_ADMIN_* and FROST_SIM_* in .env. Every `up` writes
 # them (service `frost-users`; nginx waits for it), also after a change. The script is for a `frost` database made

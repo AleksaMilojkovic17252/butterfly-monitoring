@@ -38,11 +38,28 @@ scripts/restore.sh /path/to/disk/butterfly-backups/butterfly-<time>
 **This deletes the current data** (`docker compose down -v`) after you type `restore`. It then starts `db`
 and `minio`, restores the database and the bucket, recreates Django's MinIO user
 (`scripts/minio-setup.sh`, [minio.md](minio.md): `down -v` wiped it), and starts the whole stack, which writes
-FROST's users (service `frost-users`, [mqtt.md](mqtt.md)). Before it asks you to confirm, it checks the four
+FROST's users (service `frost-users`, [mqtt.md](mqtt.md)). Last, it builds the trajectories again
+([MobilityDB](#mobilitydb-t088-d-134) below). Before it asks you to confirm, it checks the four
 `FROST_ADMIN_*` / `FROST_SIM_*` variables in `.env` and stops if one is missing or wrong. Encrypted backups are
 decrypted with your gpg private key (gpg asks for the passphrase).
 
-Restoring MobilityDB data in Phase 2 needs the same MobilityDB version (1.3) in the target image.
+### MobilityDB (T088, D-134)
+
+The target needs the same MobilityDB version (1.3.0, the image in `compose.yaml`) as the source. `restore.sh` runs
+`pg_restore` as the database superuser, which the dump's `CREATE EXTENSION mobilitydb` needs.
+
+A dump stores a trajectory as text, and MobilityDB 1.3.0 simplifies it a little more when reading it, so some restored
+trips differ by a few instants. No survey data is affected: the trajectories are derived from the points, and
+`restore.sh` builds them again as its last step. If it warns that not every one was rebuilt, or after restoring a dump
+by hand, run:
+
+```bash
+docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml exec django python manage.py rebuild_trajectories
+```
+
+A backup made before T088 brings a database without the extension and without these tables, so `restore.sh` skips the
+rebuild and says so: run `scripts/enable-mobilitydb.fish`, then `manage.py migrate`, then `rebuild_trajectories`. A
+volume older than T088 that is not being restored needs the same three steps.
 
 ## Restore test
 

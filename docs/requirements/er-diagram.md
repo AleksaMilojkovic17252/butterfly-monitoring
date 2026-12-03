@@ -42,6 +42,8 @@ erDiagram
     app_user ||--o{ focal_follow_session : records
     focal_follow_session ||--o{ focal_follow_point : "positioned by"
     focal_follow_session ||--o{ trajectory_event : has
+    survey_visit ||--o| visit_route_trajectory : "route built as"
+    focal_follow_session ||--o| focal_follow_trajectory : "track built as"
     plant_resource_observation ||--o{ trajectory_event : "event at"
 
     taxon ||--o{ butterfly_observation : "seen as"
@@ -207,6 +209,20 @@ erDiagram
         timestamptz occurred_at
         point geometry
         boolean derived
+    }
+    visit_route_trajectory {
+        uuid survey_visit_id PK
+        tgeompoint trip
+        tgeompoint trip_gaps
+        int point_count
+        timestamptz built_at
+    }
+    focal_follow_trajectory {
+        uuid session_id PK
+        tgeompoint trip
+        tgeompoint trip_gaps
+        int point_count
+        timestamptz built_at
     }
     photo {
         uuid id PK

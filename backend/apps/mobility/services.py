@@ -6,14 +6,16 @@ a locked visit refuses every change to itself, its positions and its events (T04
 """
 
 import json
+from functools import partial
 
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.db import connection
+from django.db import connection, transaction
 from django.shortcuts import get_object_or_404
 from rest_framework import exceptions, serializers
 
 from apps.accounts.services import is_admin
 from apps.core.history import save_with_reason
+from apps.mobility import trajectories
 from apps.mobility.models import FocalFollowPoint, FocalFollowSession, TrajectoryEvent
 from apps.mobility.serializers import (
     FocalFollowPointSyncSerializer,
@@ -117,6 +119,8 @@ def push_delete(user, session):
     _lock_visit(session)
     _check_member(user, session.project)
     soft_delete_pushed(session, user)
+    # Removes the trajectory of the deleted session (T088).
+    transaction.on_commit(partial(trajectories.rebuild_session_after_commit, session.pk))
 
 
 def project_of(session):
@@ -161,6 +165,7 @@ def push_points(user, session_id, rows):
         for values in serializer.validated_data
     ]
     insert_batch(FocalFollowPoint, _new_points(session, points))
+    transaction.on_commit(partial(trajectories.rebuild_session_after_commit, session.pk))  # T088
 
 
 def _new_points(session, points):

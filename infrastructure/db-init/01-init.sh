@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs once, when the pgdata volume is first created (docker-entrypoint-initdb.d).
 # Roles and extensions only. Tables and the `geo` schema come from Django migrations (T004).
-# MobilityDB is installed in the image but NOT enabled in Phase 1 (D-016).
+# MobilityDB is enabled by 03-mobilitydb.sh (T088).
 set -e
 
 psql -v ON_ERROR_STOP=1 \

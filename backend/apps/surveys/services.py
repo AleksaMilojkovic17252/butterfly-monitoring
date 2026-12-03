@@ -21,6 +21,7 @@ from apps.accounts.services import is_admin
 from apps.core.history import save_with_reason
 from apps.environment import edr_snapshots, sta_snapshots
 from apps.environment import services as environment_services
+from apps.mobility import trajectories
 from apps.projects.services import ensure_project_open, is_member, projects_for
 from apps.surveys import coverage, rules
 from apps.surveys.models import CancelReason, SurveyTrackPoint, SurveyVisit, VisitStatus
@@ -260,6 +261,7 @@ def push_track_points(user, visit_id, rows):
     ]
     insert_batch(SurveyTrackPoint, points)
     refresh_after_points(visit, user)
+    transaction.on_commit(partial(trajectories.rebuild_visit_after_commit, visit.pk))  # T088
 
 
 def walked_distance_m(visit):
