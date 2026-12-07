@@ -40,6 +40,7 @@ $DC exec django python manage.py recompute_flags --project <uuid>   # also redoe
 
 # Trajectories (T088, D-134): visit routes and focal follows as MobilityDB values. Pushes rebuild them; run this for data
 # from before T088, a failed rebuild (logged) or a change of gps_gap_s / gps_accuracy_warning_m. restore.sh runs it itself.
+# Also rebuilds the follows' derived events (T091, D-137): run it with --project after habitat polygons change.
 $DC exec django python manage.py rebuild_trajectories [--project <uuid>] [--visit <uuid>] [--session <uuid>]   # no option: all
 
 # Station snapshots (T081, D-121; docs/setup/sensor-simulator.md): sensorthings rows for finished visits, read from FROST.
@@ -88,7 +89,9 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   endpoints, export or `geo` view.
   It also owns the trajectory tables `visit_route_trajectory` and `focal_follow_trajectory` (T088, D-134): server-derived,
   created by `RunSQL` (`0003`) with unmanaged models; `trip` and `trip_gaps` are `tgeompoint`, read with raw SQL. Their SQL
-  functions are called through `trajectories.py` (a leaf module: Django only), `on_commit` from the pushes. A change to
+  functions are called through `trajectories.py` (a leaf module, never a `services` import), `on_commit` from the pushes.
+  A rebuilt follow also gets its derived events (T091, D-137, `derived_events.py`: `habitat_change` and `resting`,
+  `derived = true`; pushes cannot change them). A change to
   `survey_track_point`, `focal_follow_point` or the protocol's GPS fields must be checked against those functions
   (replace them in a new migration).
 - `apps/transects/` also holds `TransectProposal` (T108, D-098): a route the phone recorded, pushed like a plant record (the

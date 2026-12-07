@@ -1,6 +1,7 @@
 """`manage.py rebuild_trajectories`: build the MobilityDB trajectories of visit routes and focal
-follows again (T088, D-134). The pushes do this themselves; the command is for data from before
-T088, for a failed rebuild and after a change of the protocol's GPS values.
+follows again (T088, D-134), and the follows' derived events (T091, D-137). The pushes do this
+themselves; the command is for data from before T088 or T091, for a failed rebuild, after a change
+of the protocol's GPS values and after habitat polygons changed.
 """
 
 import uuid
@@ -9,12 +10,20 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from apps.mobility import trajectories
-from apps.mobility.models import FocalFollowSession, FocalFollowTrajectory, VisitRouteTrajectory
+from apps.mobility.models import (
+    FocalFollowSession,
+    FocalFollowTrajectory,
+    TrajectoryEvent,
+    VisitRouteTrajectory,
+)
 from apps.surveys.models import SurveyVisit
 
 
 class Command(BaseCommand):
-    help = "Rebuild visit route and focal follow trajectories (T088). No option: all of them."
+    help = (
+        "Rebuild visit route and focal follow trajectories (T088) and the follows' derived events "
+        "(T091). No option: all of them."
+    )
 
     def add_arguments(self, parser):
         parser.add_argument("--project", type=uuid.UUID, help="Only this project's")
@@ -76,5 +85,9 @@ class Command(BaseCommand):
                 f"{label}s: {len(ids)} in scope, {written} trajectories written, {without} "
                 "without one (deleted, or fewer than two usable positions)"
             )
+        derived = TrajectoryEvent.objects.alive().filter(
+            derived=True, session_id__in=sessions.values("pk")
+        )
+        self.stdout.write(f"derived events of those focal follows: {derived.count()}")
         if failed:
             raise CommandError(f"{failed} failed or not found; see above.")

@@ -115,7 +115,8 @@ def push_update(user, session, data):
 
 
 def push_delete(user, session):
-    """Soft delete of the session only; its positions and events stay as they are (D-133)."""
+    """Soft delete of the session only; its positions and recorded events stay as they are
+    (D-133). The rebuild after commit removes its derived events (T091)."""
     _lock_visit(session)
     _check_member(user, session.project)
     soft_delete_pushed(session, user)
@@ -247,11 +248,13 @@ def push_create_event(user, event_id, data):
 
 
 def push_update_event(user, event, data):
+    _ensure_recorded(event)
     apply_event_changes(user, event, data)
     return save_event(event, user, current_push_reason())
 
 
 def push_delete_event(user, event):
+    _ensure_recorded(event)
     _lock_visit(event.session)
     _check_member(user, event.session.project)
     soft_delete_pushed(event, user)
@@ -262,8 +265,18 @@ def project_of_event(event):
 
 
 def guard_event(user, event):
-    """Push guard: an event is locked through its session's visit (T042)."""
+    """Push guard: an event is locked through its session's visit (T042), and a derived one never
+    changes, so a stale change to it is refused too and not turned into a conflict."""
     _lock_visit(event.session)
+    _ensure_recorded(event)
+
+
+def _ensure_recorded(event):
+    """A derived event is the server's (T091): the next rebuild would undo a change to it."""
+    if event.derived:
+        raise exceptions.ValidationError(
+            {"derived": ["Derived events are computed by the server and cannot be changed."]}
+        )
 
 
 # Admin (admin.py)

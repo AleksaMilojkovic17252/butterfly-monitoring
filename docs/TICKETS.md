@@ -128,7 +128,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T088 | [#105](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/105) | Enable MobilityDB and trajectory storage | P2 | must | T087, T089 | 2 d | done |
 | T089 | [#106](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/106) | Focal-follow data model and sync | P2 | must | T026, T044, T087 | 2 d | done |
 | T090 | [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) | App focal-follow session | P2 | must | T037, T045, T089 | 2.5 d | done |
-| T091 | [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) | Behaviour events on trajectories | P2 | should | T053, T088, T089 | 1.5 d | todo |
+| T091 | [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) | Behaviour events on trajectories | P2 | should | T053, T088, T089 | 1.5 d | done |
 | T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | done |
 | T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | todo |
 | T094 | [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) | Trajectory display | P2 | must | T090, T093 | 2 d | todo |
@@ -1873,14 +1873,18 @@ Note: **Undo** was added (developer's request) for the latest event or tapped po
 Note: finishing or cancelling a visit also stops its focal follow (developer's choice). A follow left running on a locked visit could neither save nor send anything.
 
 ### T091 · Behaviour events on trajectories
-[#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) · E14 · P2 · should · labels: `backend`, `database`, `should` · implements F59 · est. 1.5 d · **todo**
+[#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) · E14 · P2 · should · labels: `backend`, `database`, `should` · implements F59 · est. 1.5 d · **done**
 
 Depends on: T053, T088, T089
 
-- [ ] **`habitat_change`:** intersect the trajectory with habitat-feature polygons and create an event at each entry into a different habitat type (MobilityDB `atGeometry`/`eintersects`, VERIFY names, or the PostGIS fallback over consecutive points).
-- [ ] **Stops:** speed below 0.2 m/s for at least 10 s creates a `resting` event with `ended_at` (MobilityDB `speed()` plus `whenTrue`/`atValues`, VERIFY names).
-- [ ] Derived events have `derived = true`. Rebuilding deletes and recreates only derived events.
+Deferred: criterion 4 (events as MF temporal properties) to T093, with the developer's agreement.
+
+- [x] **`habitat_change`:** intersect the trajectory with habitat-feature polygons and create an event at each entry into a different habitat type (MobilityDB `atGeometry`/`eintersects`, VERIFY names, or the PostGIS fallback over consecutive points).
+- [x] **Stops:** speed below 0.2 m/s for at least 10 s creates a `resting` event with `ended_at` (MobilityDB `speed()` plus `whenTrue`/`atValues`, VERIFY names).
+- [x] Derived events have `derived = true`. Rebuilding deletes and recreates only derived events.
 - [ ] Events are exposed as temporal properties in the MF API (T093).
+
+Note (T091): built as D-137. Criterion 2 was **changed with the developer's agreement** (2026-12-07): a stop is `stops()` within 15 m for at least 30 s (D-132.4), not a speed below 0.2 m/s for 10 s. Criterion 4 stays unticked here (see Deferred). The developer saw both event types of a phone follow on the admin map (2026-12-07). No criterion asks only for tests or CI.
 
 ### T092 · Moving Features API: service and collections
 [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) · E14 · P2 · must · labels: `ogc`, `infra`, `must` · implements F56 · est. 2 d · **done**
