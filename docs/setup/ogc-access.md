@@ -21,7 +21,7 @@ Three ways to send credentials, all in the `Authorization` header:
 | `Basic <base64 of email:password>` | Fallback for tools without a custom header. The password travels with every request. |
 
 A personal token opens **only** `/ogc`, `/sta`, the Moving Features endpoint `/api/v1/mf/`
-([below](#moving-features-t092)) and `GET /api/v1/stations` (the sensor simulator, T079,
+([below](#moving-features-t092-t093)) and `GET /api/v1/stations` (the sensor simulator, T079,
 [sensor-simulator.md](sensor-simulator.md)). It is not accepted by the sync, any other REST path or
 `/mqtt`.
 
@@ -120,9 +120,9 @@ The stations are two collections: `sensor-stations` (from the database: code, na
 simulated and active) and `sta-datastreams` (pygeoapi reading FROST: one feature per measured property of a
 station, at the station point, with its newest Observation).
 
-## Moving Features (T092)
+## Moving Features (T092, T093)
 
-Django serves a read-only subset of OGC API – Moving Features Part 1 at `/api/v1/mf/` (D-131, D-136),
+Django serves a read-only subset of OGC API – Moving Features Part 1 at `/api/v1/mf/` (D-131, D-136, D-138),
 for admins, with the same three kinds of credential. It claims **no Moving Features conformance
 class**; `conformance` lists OGC API – Common and Features Part 1 Core. Start at the landing page.
 
@@ -134,6 +134,9 @@ class**; `conformance` lists OGC API – Common and Features Part 1 Core. Start 
 | `collections/{collectionId}` | Extent in space and time; `updateFrequency` (ms) for `observer-routes` |
 | `collections/{collectionId}/items` | Moving features without their tracks: `id`, `bbox`, `time`, properties |
 | `collections/{collectionId}/items/{mFeatureId}` | One of them |
+| `…/items/{mFeatureId}/tgsequence` | Its track as MF-JSON `MovingPoint`s |
+| `…/items/{mFeatureId}/tproperties` | Its temporal properties, without values |
+| `…/items/{mFeatureId}/tproperties/{name}` | The values of one of them over time |
 
 ```fish
 set KEY <key>
@@ -154,8 +157,39 @@ Items parameters:
 - Neither filter cuts a feature. Any other parameter, on any of these paths, answers 400.
 
 A feature appears only while it has a trajectory: at least two usable positions (D-134). If rows are
-missing for older data, run `manage.py rebuild_trajectories` (backend/CLAUDE.md). Tracks and temporal
-properties are T093.
+missing for older data, run `manage.py rebuild_trajectories` (backend/CLAUDE.md).
+
+### Tracks (`tgsequence`)
+
+One `MovingPoint` (`Linear`, `[longitude, latitude]`, times in UTC) per stretch without a GPS gap, with the
+id `<feature id>-<n>`. A stretch of a single position is left out, and the others keep their numbers.
+
+| Parameters | What comes back |
+|---|---|
+| `datetime=a/b` | The stretches that overlap the window, **whole** |
+| `datetime=a/b&subTrajectory=true` | The same stretches **cut** to the window, with interpolated ends. Both `a` and `b` are required |
+| `leaf=t1,t2,…` | One `Discrete` `MovingPoint` with the position at each instant. Up to 100, strictly increasing; one outside the track or in a gap is left out. Not with `datetime` or `subTrajectory=true` |
+| `limit`, `offset` | Paging over the stretches, as on items |
+
+### Temporal properties (`tproperties`)
+
+| Name | Collections | Type | Values |
+|---|---|---|---|
+| `speed` | both | `TReal`, m/s (`MTS`), `Step` | From the raw positions, so noisy. For `observer_gps` follows it is the observer's speed |
+| `behaviour` | `focal-follows` | `TText`, `Step` | The latest recorded or derived event, or `none`. Habitat changes are not in it |
+| `accuracy_m` | `focal-follows` | `TReal`, m (`MTR`), `Discrete` | Accuracy of each position; tapped positions have none |
+| `method` | `focal-follows` | `TText`, `Step` | `observer_gps` or `manual_estimate` |
+
+`tproperties/{name}` takes `datetime` (selects value sequences) and `subTemporalValue=true` (cuts them, as
+`subTrajectory` does). The listing takes no parameters.
+
+```fish
+curl -s -H "Authorization: Token $KEY" "$MF/collections/focal-follows/items?limit=1" | jq '.features[0].links'
+set ID (curl -s -H "Authorization: Token $KEY" "$MF/collections/focal-follows/items?limit=1" | jq -r '.features[0].id')
+curl -s -H "Authorization: Token $KEY" $MF/collections/focal-follows/items/$ID/tgsequence | jq
+curl -s -H "Authorization: Token $KEY" $MF/collections/focal-follows/items/$ID/tproperties | jq
+curl -s -H "Authorization: Token $KEY" $MF/collections/focal-follows/items/$ID/tproperties/behaviour | jq
+```
 
 ## Known limits
 

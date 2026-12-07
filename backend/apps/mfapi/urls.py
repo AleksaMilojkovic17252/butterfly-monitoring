@@ -21,4 +21,19 @@ urlpatterns = [
         views.ItemView.as_view(),
         name="mf-item",
     ),
+    path(
+        "mf/collections/<str:collection_id>/items/<str:feature_id>/tgsequence",
+        views.TGSequenceView.as_view(),
+        name="mf-tgsequence",
+    ),
+    path(
+        "mf/collections/<str:collection_id>/items/<str:feature_id>/tproperties",
+        views.TPropertiesView.as_view(),
+        name="mf-tproperties",
+    ),
+    path(
+        "mf/collections/<str:collection_id>/items/<str:feature_id>/tproperties/<str:property_name>",
+        views.TPropertyView.as_view(),
+        name="mf-tproperty",
+    ),
 ]

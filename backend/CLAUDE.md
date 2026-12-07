@@ -164,6 +164,9 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
   parameters and `views.py` the endpoints. Admins only (Basic, JWT or personal token, as `/ogc`). Its `conformance` claims
   OGC API – Features Core, so keep that class's rules: an undeclared query parameter is 400 (add a new one to
   `query_parameters` and to `extend_schema`). `schema.py` describes the Basic authenticator to drf-spectacular.
+  T093 (D-138) added `tgsequence` and `tproperties`; the properties are defined in `views.py` (`PROPERTIES`).
+  `queries.follow_points` copies the point filter of the SQL function `rebuild_focal_follow_trajectory`: a change
+  to that function has to be copied there.
 - Business rules go in `apps/<name>/services.py`. Views, serializers, admin and sync push all
   call these service functions; they do not hold rules themselves. Visibility goes through
   `projects.services.projects_for(user)`.

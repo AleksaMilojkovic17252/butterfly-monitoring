@@ -130,7 +130,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T090 | [#107](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/107) | App focal-follow session | P2 | must | T037, T045, T089 | 2.5 d | done |
 | T091 | [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) | Behaviour events on trajectories | P2 | should | T053, T088, T089 | 1.5 d | done |
 | T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | done |
-| T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | todo |
+| T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | done |
 | T094 | [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) | Trajectory display | P2 | must | T090, T093 | 2 d | todo |
 | T095 | [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) | Interoperability and conformance evaluation of SensorThings, EDR and Moving Features | P2 | must | T083, T094 | 2.5 d | todo |
 | T096 | [#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) | PostGIS vs MobilityDB comparison | P2 | must | T087, T088 | 1.5 d | todo |
@@ -1877,14 +1877,16 @@ Note: finishing or cancelling a visit also stops its focal follow (developer's c
 
 Depends on: T053, T088, T089
 
-Deferred: criterion 4 (events as MF temporal properties) to T093, with the developer's agreement.
+Deferred: criterion 4 (events as MF temporal properties) to T093, with the developer's agreement; done there.
 
 - [x] **`habitat_change`:** intersect the trajectory with habitat-feature polygons and create an event at each entry into a different habitat type (MobilityDB `atGeometry`/`eintersects`, VERIFY names, or the PostGIS fallback over consecutive points).
 - [x] **Stops:** speed below 0.2 m/s for at least 10 s creates a `resting` event with `ended_at` (MobilityDB `speed()` plus `whenTrue`/`atValues`, VERIFY names).
 - [x] Derived events have `derived = true`. Rebuilding deletes and recreates only derived events.
-- [ ] Events are exposed as temporal properties in the MF API (T093).
+- [x] Events are exposed as temporal properties in the MF API (T093).
 
-Note (T091): built as D-137. Criterion 2 was **changed with the developer's agreement** (2026-12-07): a stop is `stops()` within 15 m for at least 30 s (D-132.4), not a speed below 0.2 m/s for 10 s. Criterion 4 stays unticked here (see Deferred). The developer saw both event types of a phone follow on the admin map (2026-12-07). No criterion asks only for tests or CI.
+Note (T091): built as D-137. Criterion 2 was **changed with the developer's agreement** (2026-12-07): a stop is `stops()` within 15 m for at least 30 s (D-132.4), not a speed below 0.2 m/s for 10 s. The developer saw both event types of a phone follow on the admin map (2026-12-07). No criterion asks only for tests or CI.
+
+Note (T093): criterion 4 is met by the `behaviour` property (D-138.6). `habitat_change` events are not in it (the developer's decision, 2026-12-07: a place, not a behaviour).
 
 ### T092 · Moving Features API: service and collections
 [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) · E14 · P2 · must · labels: `ogc`, `infra`, `must` · implements F56 · est. 2 d · **done**
@@ -1908,16 +1910,18 @@ Depends on: T087, T088
 Note (T092, 2026-12-03): built as D-136; paths, parameters and curl examples in `docs/setup/ogc-access.md`. Option A is not applicable (D-131.4). Differences from the handoff plan, agreed with the developer: no `updateFrequency` on `focal-follows`; the parameters follow OGC API – Features Core, which `conformance` claims (an unknown parameter is 400, a 6-number `bbox` is accepted). Checked on the dev data with DRF's `APIClient` and `force_authenticate` (5 focal follows, 237 observer routes): the six endpoints, 401, 403, 404 and 400, counts and one feature's `bbox` and `time` against SQL, paging, both filters, and deleted parents (rolled back); through nginx without a credential the 401 and the schema. The developer then ran `focal-follows/items?limit=2` on the live stack with their admin token (5 matched, 2 returned, a `next` link). No criterion asks only for tests or CI.
 
 ### T093 · Moving Features API: temporal geometry and properties
-[#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) · E14 · P2 · must · labels: `ogc`, `must` · implements F56, F59 · est. 1.5 d · **todo**
+[#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) · E14 · P2 · must · labels: `ogc`, `must` · implements F56, F59 · est. 1.5 d · **done**
 
 Depends on: T092
 Notes: behaviour tproperty needs T091
 
-- [ ] `items/{id}/tgsequence` returns a MF-JSON `MovingPoint` (coordinates, datetimes, interpolation `Linear`), generated with MobilityDB `asMFJSON(trip)` (VERIFY the function and output shape).
-- [ ] `items/{id}/tproperties` lists `behaviour` (ttext, step interpolation, from events) and `speed` (tfloat, linear). `items/{id}/tproperties/{name}` returns values over time.
-- [ ] `?datetime=` sub-setting on `tgsequence` uses MobilityDB `atTime` (VERIFY).
-- [ ] Output validates against the MF-JSON schema (VERIFY the schema location) in a test.
-- [ ] Conformance classes are declared honestly (partial where applicable).
+- [x] `items/{id}/tgsequence` returns a MF-JSON `MovingPoint` (coordinates, datetimes, interpolation `Linear`), generated with MobilityDB `asMFJSON(trip)` (VERIFY the function and output shape).
+- [x] `items/{id}/tproperties` lists `behaviour` (ttext, step interpolation, from events) and `speed` (tfloat, linear). `items/{id}/tproperties/{name}` returns values over time.
+- [x] `?datetime=` sub-setting on `tgsequence` uses MobilityDB `atTime` (VERIFY).
+- [x] Output validates against the MF-JSON schema (VERIFY the schema location) in a test.
+- [x] Conformance classes are declared honestly (partial where applicable).
+
+Note (T093, 2026-12-07): built as D-138; paths, parameters and curl lines in `docs/setup/ogc-access.md`. Changed with the developer's agreement: `speed` is `Step`, not linear; `datetime` alone selects and **`subTrajectory=true`** cuts with `atTime` (D-131.7); `accuracy_m` and `method` were added; conformance stays as it was, with no Moving Features class (D-131.2). Criterion 4's "in a test" is a throwaway script, not a committed test (D-021): 243 features, 0 failures against the official schema, with the three gaps of that schema in D-138.9. Also checked on the dev data with DRF's `APIClient`: 401, 403, 404, 400, every track and `speed` against SQL, cutting, `leaf`, paging, and `behaviour` against the events. The developer then tried it and confirmed that it works (2026-12-07).
 
 ### T094 · Trajectory display
 [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) · E14 · P2 · must · labels: `mobile`, `ogc`, `must` · implements F60 · est. 2 d · **todo**
