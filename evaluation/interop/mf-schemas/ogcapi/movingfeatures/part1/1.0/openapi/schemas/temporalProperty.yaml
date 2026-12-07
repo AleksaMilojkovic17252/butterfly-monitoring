@@ -1,0 +1,33 @@
+type: object
+required:
+  - name
+  - type
+properties:
+  name:
+    type: string
+  type:
+    type: string
+    enum:
+      - 'TBoolean'
+      - 'TText'
+      - 'TInteger'
+      - 'TReal'
+      - 'TImage'
+  form:
+    oneOf:
+      - type: string
+        format: uri
+      - type: string
+        minLength: 3
+        maxLength: 3
+  valueSequence:
+    type: array
+    uniqueItems: true
+    items:
+      $ref: 'temporalPrimitiveValue.yaml'
+  description:
+    type: string
+  links:
+    type: array
+    items:
+      $ref: 'https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/schemas/link.yaml'

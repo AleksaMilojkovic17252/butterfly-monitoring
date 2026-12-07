@@ -30,7 +30,7 @@ JSON = "application/json"
 CRS84 = "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
 
 # No Moving Features class: Part 1 makes writes mandatory and this endpoint has none (D-131.2). Not
-# `geojson` (the items are served as application/json, with a null geometry) and not `oas30` (the
+# `geojson` (the items are served as application/json, without a geometry) and not `oas30` (the
 # schema is the whole API's and is not checked against that class).
 CONFORMS_TO = [
     "http://www.opengis.net/spec/ogcapi-common-1/1.0/conf/core",
@@ -117,7 +117,8 @@ def _describe(request, collection):
 
 
 def _feature(request, collection, row):
-    """The static part of a moving feature: no temporalGeometry or temporalProperties (D-131.7)."""
+    """The static part of a moving feature: no temporalGeometry or temporalProperties (D-131.7).
+    No `geometry` member either: OGC's movingFeature.yaml does not allow null there (D-140)."""
     box = [row.pop(name) for name in ("xmin", "ymin", "xmax", "ymax")]
     time = [_rfc3339(row.pop(name)) for name in ("first_instant", "last_instant")]
     feature_id = str(row.pop("id"))
@@ -128,7 +129,6 @@ def _feature(request, collection, row):
     return {
         "type": "Feature",
         "id": feature_id,
-        "geometry": None,
         "properties": properties,
         "bbox": box,
         "time": time,

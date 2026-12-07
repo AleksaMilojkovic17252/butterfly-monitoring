@@ -132,7 +132,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | done |
 | T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | done |
 | T094 | [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) | Trajectory display | P2 | must | T090, T093 | 2 d | done |
-| T095 | [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) | Interoperability and conformance evaluation of SensorThings, EDR and Moving Features | P2 | must | T083, T094 | 2.5 d | todo |
+| T095 | [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) | Interoperability and conformance evaluation of SensorThings, EDR and Moving Features | P2 | must | T083, T094 | 2.5 d | done |
 | T096 | [#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) | PostGIS vs MobilityDB comparison | P2 | must | T087, T088 | 1.5 d | todo |
 | T097 | [#114](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/114) | Standards comparison write-up | P2 | must | T095 | 1 d | todo |
 | T098 | [#115](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/115) | Study area editor: edit and remove single polygons, with in-map help | P1 | must | T016 | 0.5 d | done |
@@ -1936,21 +1936,23 @@ Depends on: T090, T093
 Note (T094, 2026-12-07): built as D-139; QGIS steps in `docs/setup/ogc-access.md`, viewer in `evaluation/mf-viewer/`. The developer ran the app on the phone and reported that it works (map layer, popup and Open, speed colours, events, slider, play, the trash icon and Done), took screenshots of the QGIS Temporal Controller (`evaluation/interop/qgis/06-focal-follow-*.png`) and ran the viewer on both collections (its README, Results: these and the screenshots are for T095). Also checked: the view and collection from inside the Docker network (154 positions, the `datetime` filter) and 401 without a credential through nginx; a run of `scripts/ogc-smoke.sh` with the new collection is not recorded. STINUUM was only read about (D-139.10). No criterion asks only for tests or CI.
 
 ### T095 · Interoperability and conformance evaluation of SensorThings, EDR and Moving Features
-[#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) · E15 · P2 · must · labels: `evaluation`, `ogc`, `must` · implements F61 · est. 2.5 d · **todo**
+[#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) · E15 · P2 · must · labels: `evaluation`, `ogc`, `must` · implements F61 · est. 2.5 d · **done**
 
 Depends on: T083, T094
 Notes: pygeoapi STA bridge test needs T080
 Changed 2026-12-01 (D-125): added the check against FMI's EDR server (+0.5 d).
 
-- [ ] **SensorThings:**
+- [x] **SensorThings:**
   - QGIS native SensorThings provider (VERIFY version)
   - a Python client (`requests` or an STA client library)
   - optional: OGC CITE `ets-sta10`, if available (VERIFY)
-- [ ] **EDR:** a Python notebook reading CoverageJSON for each supported query, with a check for QGIS or another EDR client (VERIFY), and the EDR CITE suite if available.
-- [ ] **EDR against an outside server:** the same EDR client code (the notebook's functions) runs against FMI's public EDR server, `https://opendata.fmi.fi/edr`, collection `ecmwf` (global ECMWF forecast, about 10 days ahead; temperature, humidity, wind and precipitation, no cloud cover). A `position` query at a transect midpoint of the study area for the next 24 h is recorded in the results table (request, status, parameters, values, time), with FMI's open-data licence cited. This is the evidence that the client is not tied to pygeoapi. VERIFY the parameter names (from `/collections/ecmwf`) and that no API key is needed (2026-12-01: `/collections/ecmwf` answers without one; no query tried).
-- [ ] **Moving Features:** STINUUM or the custom viewer (T094), plus validation of MF-JSON output.
-- [ ] Response times (p50/p95) for typical requests on the simulated season.
-- [ ] Results table (standard, client, operation, result, time, notes) in `evaluation/interop/part2-results.md`.
+- [x] **EDR:** a Python notebook reading CoverageJSON for each supported query, with a check for QGIS or another EDR client (VERIFY), and the EDR CITE suite if available.
+- [x] **EDR against an outside server:** the same EDR client code (the notebook's functions) runs against FMI's public EDR server, `https://opendata.fmi.fi/edr`, collection `ecmwf` (global ECMWF forecast, about 10 days ahead; temperature, humidity, wind and precipitation, no cloud cover). A `position` query at a transect midpoint of the study area for the next 24 h is recorded in the results table (request, status, parameters, values, time), with FMI's open-data licence cited. This is the evidence that the client is not tied to pygeoapi. VERIFY the parameter names (from `/collections/ecmwf`) and that no API key is needed (2026-12-01: `/collections/ecmwf` answers without one; no query tried).
+- [x] **Moving Features:** STINUUM or the custom viewer (T094), plus validation of MF-JSON output.
+- [x] Response times (p50/p95) for typical requests on the simulated season.
+- [x] Results table (standard, client, operation, result, time, notes) in `evaluation/interop/part2-results.md`.
+
+Note (T095, 2026-12-07): built as D-140; results in `evaluation/interop/part2-results.md`. STA CITE level 1 6/0/16 (levels 2–3 write, skipped on purpose), EDR CITE 37/3/4 (pygeoapi gaps), FMI `ecmwf` `position` 200 without a key (CC BY 4.0), MF answers valid against OGC's schemas after dropping `"geometry": null` from `mfapi/views.py`. QGIS 4.4.0: SensorThings provider pass (from Locations); EDR plugin 1.1.0 pass with three hand patches and a console workaround for its local-time reading of pygeoapi's times. STINUUM not run (no auth header, D-139.10). `weather-stations` keeps no temporal extent (the developer's decision, D-140.10).
 
 ### T096 · PostGIS vs MobilityDB comparison
 [#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) · E15 · P2 · must · labels: `evaluation`, `database`, `must` · implements F61, F70 · est. 1.5 d · **todo**

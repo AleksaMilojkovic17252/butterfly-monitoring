@@ -1,0 +1,301 @@
+standard,request,run,status,ms,bytes
+STA,Things with Locations,1,200,6.8,4317
+STA,Things with Locations,2,200,5.2,4317
+STA,Things with Locations,3,200,6.1,4317
+STA,Things with Locations,4,200,6.5,4317
+STA,Things with Locations,5,200,5.3,4317
+STA,Things with Locations,6,200,5.0,4317
+STA,Things with Locations,7,200,4.2,4317
+STA,Things with Locations,8,200,5.2,4317
+STA,Things with Locations,9,200,4.0,4317
+STA,Things with Locations,10,200,3.9,4317
+STA,Things with Locations,11,200,5.6,4317
+STA,Things with Locations,12,200,5.3,4317
+STA,Things with Locations,13,200,5.3,4317
+STA,Things with Locations,14,200,6.0,4317
+STA,Things with Locations,15,200,5.2,4317
+STA,Things with Locations,16,200,4.8,4317
+STA,Things with Locations,17,200,6.4,4317
+STA,Things with Locations,18,200,7.5,4317
+STA,Things with Locations,19,200,6.4,4317
+STA,Things with Locations,20,200,5.5,4317
+STA,"one Datastream, one day of Observations",1,200,9.5,8075
+STA,"one Datastream, one day of Observations",2,200,8.8,8075
+STA,"one Datastream, one day of Observations",3,200,9.3,8075
+STA,"one Datastream, one day of Observations",4,200,9.9,8075
+STA,"one Datastream, one day of Observations",5,200,10.2,8075
+STA,"one Datastream, one day of Observations",6,200,9.7,8075
+STA,"one Datastream, one day of Observations",7,200,9.7,8075
+STA,"one Datastream, one day of Observations",8,200,9.3,8075
+STA,"one Datastream, one day of Observations",9,200,9.8,8075
+STA,"one Datastream, one day of Observations",10,200,9.8,8075
+STA,"one Datastream, one day of Observations",11,200,9.3,8075
+STA,"one Datastream, one day of Observations",12,200,9.3,8075
+STA,"one Datastream, one day of Observations",13,200,9.3,8075
+STA,"one Datastream, one day of Observations",14,200,8.0,8075
+STA,"one Datastream, one day of Observations",15,200,8.9,8075
+STA,"one Datastream, one day of Observations",16,200,9.9,8075
+STA,"one Datastream, one day of Observations",17,200,9.0,8075
+STA,"one Datastream, one day of Observations",18,200,8.3,8075
+STA,"one Datastream, one day of Observations",19,200,10.0,8075
+STA,"one Datastream, one day of Observations",20,200,9.3,8075
+STA,latest value per Datastream of a station,1,200,28.5,4992
+STA,latest value per Datastream of a station,2,200,26.8,4992
+STA,latest value per Datastream of a station,3,200,25.4,4992
+STA,latest value per Datastream of a station,4,200,32.0,4992
+STA,latest value per Datastream of a station,5,200,25.3,4992
+STA,latest value per Datastream of a station,6,200,28.5,4992
+STA,latest value per Datastream of a station,7,200,27.4,4992
+STA,latest value per Datastream of a station,8,200,31.0,4992
+STA,latest value per Datastream of a station,9,200,26.7,4992
+STA,latest value per Datastream of a station,10,200,27.2,4992
+STA,latest value per Datastream of a station,11,200,24.2,4992
+STA,latest value per Datastream of a station,12,200,29.2,4992
+STA,latest value per Datastream of a station,13,200,22.3,4992
+STA,latest value per Datastream of a station,14,200,29.2,4992
+STA,latest value per Datastream of a station,15,200,27.0,4992
+STA,latest value per Datastream of a station,16,200,34.2,4992
+STA,latest value per Datastream of a station,17,200,27.8,4992
+STA,latest value per Datastream of a station,18,200,21.5,4992
+STA,latest value per Datastream of a station,19,200,27.2,4992
+STA,latest value per Datastream of a station,20,200,26.9,4992
+EDR,"weather-stations locations/{id}, one day, 4 parameters",1,200,43.0,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",2,200,39.8,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",3,200,44.1,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",4,200,37.8,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",5,200,43.0,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",6,200,45.0,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",7,200,49.2,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",8,200,71.7,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",9,200,40.4,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",10,200,37.2,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",11,200,43.8,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",12,200,44.9,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",13,200,35.0,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",14,200,40.2,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",15,200,38.8,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",16,200,35.6,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",17,200,47.4,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",18,200,41.7,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",19,200,36.9,56303
+EDR,"weather-stations locations/{id}, one day, 4 parameters",20,200,46.9,56303
+EDR,"weather-stations area, one hour",1,200,42.3,20630
+EDR,"weather-stations area, one hour",2,200,43.1,20630
+EDR,"weather-stations area, one hour",3,200,58.2,20630
+EDR,"weather-stations area, one hour",4,200,51.5,20630
+EDR,"weather-stations area, one hour",5,200,44.0,20630
+EDR,"weather-stations area, one hour",6,200,58.8,20630
+EDR,"weather-stations area, one hour",7,200,55.2,20630
+EDR,"weather-stations area, one hour",8,200,57.7,20630
+EDR,"weather-stations area, one hour",9,200,53.4,20630
+EDR,"weather-stations area, one hour",10,200,59.2,20630
+EDR,"weather-stations area, one hour",11,200,52.6,20630
+EDR,"weather-stations area, one hour",12,200,45.8,20630
+EDR,"weather-stations area, one hour",13,200,61.5,20630
+EDR,"weather-stations area, one hour",14,200,42.7,20630
+EDR,"weather-stations area, one hour",15,200,42.6,20630
+EDR,"weather-stations area, one hour",16,200,55.2,20630
+EDR,"weather-stations area, one hour",17,200,53.7,20630
+EDR,"weather-stations area, one hour",18,200,43.8,20630
+EDR,"weather-stations area, one hour",19,200,52.7,20630
+EDR,"weather-stations area, one hour",20,200,45.8,20630
+EDR,weather-stations items,1,200,18.1,51180
+EDR,weather-stations items,2,200,18.3,51180
+EDR,weather-stations items,3,200,17.0,51180
+EDR,weather-stations items,4,200,18.0,51180
+EDR,weather-stations items,5,200,20.2,51180
+EDR,weather-stations items,6,200,26.0,51180
+EDR,weather-stations items,7,200,25.3,51180
+EDR,weather-stations items,8,200,25.3,51180
+EDR,weather-stations items,9,200,24.7,51180
+EDR,weather-stations items,10,200,24.5,51180
+EDR,weather-stations items,11,200,22.9,51180
+EDR,weather-stations items,12,200,21.4,51180
+EDR,weather-stations items,13,200,18.0,51180
+EDR,weather-stations items,14,200,19.0,51180
+EDR,weather-stations items,15,200,18.4,51180
+EDR,weather-stations items,16,200,17.7,51180
+EDR,weather-stations items,17,200,15.9,51180
+EDR,weather-stations items,18,200,17.9,51180
+EDR,weather-stations items,19,200,15.8,51180
+EDR,weather-stations items,20,200,17.3,51180
+EDR,"weather-grid position, one day",1,200,29.7,8762
+EDR,"weather-grid position, one day",2,200,35.0,8762
+EDR,"weather-grid position, one day",3,200,30.0,8762
+EDR,"weather-grid position, one day",4,200,30.7,8762
+EDR,"weather-grid position, one day",5,200,28.2,8762
+EDR,"weather-grid position, one day",6,200,29.3,8762
+EDR,"weather-grid position, one day",7,200,27.6,8762
+EDR,"weather-grid position, one day",8,200,30.4,8762
+EDR,"weather-grid position, one day",9,200,31.1,8762
+EDR,"weather-grid position, one day",10,200,30.7,8762
+EDR,"weather-grid position, one day",11,200,26.8,8762
+EDR,"weather-grid position, one day",12,200,29.8,8762
+EDR,"weather-grid position, one day",13,200,28.0,8762
+EDR,"weather-grid position, one day",14,200,29.9,8762
+EDR,"weather-grid position, one day",15,200,29.9,8762
+EDR,"weather-grid position, one day",16,200,30.5,8762
+EDR,"weather-grid position, one day",17,200,32.7,8762
+EDR,"weather-grid position, one day",18,200,35.2,8762
+EDR,"weather-grid position, one day",19,200,31.9,8762
+EDR,"weather-grid position, one day",20,200,31.5,8762
+EDR,"weather-grid cube, one hour",1,200,31.8,48252
+EDR,"weather-grid cube, one hour",2,200,34.0,48252
+EDR,"weather-grid cube, one hour",3,200,30.0,48252
+EDR,"weather-grid cube, one hour",4,200,30.2,48252
+EDR,"weather-grid cube, one hour",5,200,29.5,48252
+EDR,"weather-grid cube, one hour",6,200,29.6,48252
+EDR,"weather-grid cube, one hour",7,200,31.9,48252
+EDR,"weather-grid cube, one hour",8,200,29.5,48252
+EDR,"weather-grid cube, one hour",9,200,31.6,48252
+EDR,"weather-grid cube, one hour",10,200,31.6,48252
+EDR,"weather-grid cube, one hour",11,200,31.4,48252
+EDR,"weather-grid cube, one hour",12,200,31.0,48252
+EDR,"weather-grid cube, one hour",13,200,30.7,48252
+EDR,"weather-grid cube, one hour",14,200,29.0,48252
+EDR,"weather-grid cube, one hour",15,200,34.7,48252
+EDR,"weather-grid cube, one hour",16,200,31.4,48252
+EDR,"weather-grid cube, one hour",17,200,35.2,48252
+EDR,"weather-grid cube, one hour",18,200,33.2,48252
+EDR,"weather-grid cube, one hour",19,200,105.6,48252
+EDR,"weather-grid cube, one hour",20,200,40.1,48252
+EDR,"weather-forecast position, whole forecast",1,200,22.8,7288
+EDR,"weather-forecast position, whole forecast",2,200,20.5,7288
+EDR,"weather-forecast position, whole forecast",3,200,22.7,7288
+EDR,"weather-forecast position, whole forecast",4,200,21.3,7288
+EDR,"weather-forecast position, whole forecast",5,200,20.2,7288
+EDR,"weather-forecast position, whole forecast",6,200,21.4,7288
+EDR,"weather-forecast position, whole forecast",7,200,20.3,7288
+EDR,"weather-forecast position, whole forecast",8,200,26.0,7288
+EDR,"weather-forecast position, whole forecast",9,200,20.9,7288
+EDR,"weather-forecast position, whole forecast",10,200,21.2,7288
+EDR,"weather-forecast position, whole forecast",11,200,19.1,7288
+EDR,"weather-forecast position, whole forecast",12,200,20.8,7288
+EDR,"weather-forecast position, whole forecast",13,200,23.0,7288
+EDR,"weather-forecast position, whole forecast",14,200,22.8,7288
+EDR,"weather-forecast position, whole forecast",15,200,19.3,7288
+EDR,"weather-forecast position, whole forecast",16,200,20.6,7288
+EDR,"weather-forecast position, whole forecast",17,200,20.1,7288
+EDR,"weather-forecast position, whole forecast",18,200,19.1,7288
+EDR,"weather-forecast position, whole forecast",19,200,23.1,7288
+EDR,"weather-forecast position, whole forecast",20,200,23.9,7288
+EDR,"FMI ecmwf position, next 24 h (Internet)",1,200,186.7,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",2,200,195.0,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",3,200,189.0,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",4,200,196.5,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",5,200,191.6,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",6,200,194.8,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",7,200,185.9,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",8,200,191.2,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",9,200,194.5,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",10,200,197.4,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",11,200,186.5,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",12,200,185.6,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",13,200,190.1,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",14,200,197.6,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",15,200,191.4,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",16,200,191.8,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",17,200,190.7,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",18,200,192.6,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",19,200,187.5,2221
+EDR,"FMI ecmwf position, next 24 h (Internet)",20,200,190.2,2221
+MF,"focal-follows items, limit 10",1,200,28.4,7565
+MF,"focal-follows items, limit 10",2,200,28.4,7565
+MF,"focal-follows items, limit 10",3,200,25.3,7565
+MF,"focal-follows items, limit 10",4,200,32.3,7565
+MF,"focal-follows items, limit 10",5,200,26.2,7565
+MF,"focal-follows items, limit 10",6,200,25.1,7565
+MF,"focal-follows items, limit 10",7,200,26.6,7565
+MF,"focal-follows items, limit 10",8,200,29.0,7565
+MF,"focal-follows items, limit 10",9,200,29.3,7565
+MF,"focal-follows items, limit 10",10,200,24.5,7565
+MF,"focal-follows items, limit 10",11,200,30.2,7565
+MF,"focal-follows items, limit 10",12,200,31.6,7565
+MF,"focal-follows items, limit 10",13,200,28.4,7565
+MF,"focal-follows items, limit 10",14,200,24.4,7565
+MF,"focal-follows items, limit 10",15,200,23.4,7565
+MF,"focal-follows items, limit 10",16,200,30.2,7565
+MF,"focal-follows items, limit 10",17,200,26.2,7565
+MF,"focal-follows items, limit 10",18,200,29.8,7565
+MF,"focal-follows items, limit 10",19,200,31.8,7565
+MF,"focal-follows items, limit 10",20,200,30.1,7565
+MF,"observer-routes items, bbox and a month",1,200,42.0,11833
+MF,"observer-routes items, bbox and a month",2,200,41.3,11833
+MF,"observer-routes items, bbox and a month",3,200,31.1,11833
+MF,"observer-routes items, bbox and a month",4,200,36.3,11833
+MF,"observer-routes items, bbox and a month",5,200,35.9,11833
+MF,"observer-routes items, bbox and a month",6,200,36.9,11833
+MF,"observer-routes items, bbox and a month",7,200,34.4,11833
+MF,"observer-routes items, bbox and a month",8,200,30.3,11833
+MF,"observer-routes items, bbox and a month",9,200,36.4,11833
+MF,"observer-routes items, bbox and a month",10,200,37.8,11833
+MF,"observer-routes items, bbox and a month",11,200,30.5,11833
+MF,"observer-routes items, bbox and a month",12,200,32.4,11833
+MF,"observer-routes items, bbox and a month",13,200,33.5,11833
+MF,"observer-routes items, bbox and a month",14,200,33.2,11833
+MF,"observer-routes items, bbox and a month",15,200,41.8,11833
+MF,"observer-routes items, bbox and a month",16,200,32.1,11833
+MF,"observer-routes items, bbox and a month",17,200,41.9,11833
+MF,"observer-routes items, bbox and a month",18,200,37.5,11833
+MF,"observer-routes items, bbox and a month",19,200,39.0,11833
+MF,"observer-routes items, bbox and a month",20,200,33.8,11833
+MF,one follow's tgsequence,1,200,23.0,530
+MF,one follow's tgsequence,2,200,30.6,530
+MF,one follow's tgsequence,3,200,28.1,530
+MF,one follow's tgsequence,4,200,29.4,530
+MF,one follow's tgsequence,5,200,28.0,530
+MF,one follow's tgsequence,6,200,22.8,530
+MF,one follow's tgsequence,7,200,26.7,530
+MF,one follow's tgsequence,8,200,27.2,530
+MF,one follow's tgsequence,9,200,29.7,530
+MF,one follow's tgsequence,10,200,31.3,530
+MF,one follow's tgsequence,11,200,32.0,530
+MF,one follow's tgsequence,12,200,20.6,530
+MF,one follow's tgsequence,13,200,22.3,530
+MF,one follow's tgsequence,14,200,19.3,530
+MF,one follow's tgsequence,15,200,18.6,530
+MF,one follow's tgsequence,16,200,26.4,530
+MF,one follow's tgsequence,17,200,25.2,530
+MF,one follow's tgsequence,18,200,21.7,530
+MF,one follow's tgsequence,19,200,25.6,530
+MF,one follow's tgsequence,20,200,22.5,530
+MF,one follow's tproperties/speed,1,200,28.0,640
+MF,one follow's tproperties/speed,2,200,29.8,640
+MF,one follow's tproperties/speed,3,200,31.7,640
+MF,one follow's tproperties/speed,4,200,31.6,640
+MF,one follow's tproperties/speed,5,200,35.6,640
+MF,one follow's tproperties/speed,6,200,25.0,640
+MF,one follow's tproperties/speed,7,200,31.8,640
+MF,one follow's tproperties/speed,8,200,30.8,640
+MF,one follow's tproperties/speed,9,200,32.4,640
+MF,one follow's tproperties/speed,10,200,32.5,640
+MF,one follow's tproperties/speed,11,200,28.8,640
+MF,one follow's tproperties/speed,12,200,25.7,640
+MF,one follow's tproperties/speed,13,200,24.8,640
+MF,one follow's tproperties/speed,14,200,25.3,640
+MF,one follow's tproperties/speed,15,200,25.1,640
+MF,one follow's tproperties/speed,16,200,25.6,640
+MF,one follow's tproperties/speed,17,200,32.9,640
+MF,one follow's tproperties/speed,18,200,23.4,640
+MF,one follow's tproperties/speed,19,200,23.3,640
+MF,one follow's tproperties/speed,20,200,26.2,640
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",1,200,36.6,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",2,200,37.4,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",3,200,40.9,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",4,200,89.8,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",5,200,36.3,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",6,200,33.5,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",7,200,34.4,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",8,200,33.1,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",9,200,35.1,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",10,200,39.2,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",11,200,41.5,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",12,200,42.2,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",13,200,36.0,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",14,200,42.7,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",15,200,35.9,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",16,200,36.8,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",17,200,40.8,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",18,200,45.2,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",19,200,39.6,160028
+OAPIF,"butterfly-observations items, limit 100 (Part 1 baseline)",20,200,44.0,160028

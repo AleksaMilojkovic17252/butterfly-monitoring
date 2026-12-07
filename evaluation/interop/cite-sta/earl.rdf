@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?><rdf:RDF xmlns:dct="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:http="http://www.w3.org/2011/http#" xmlns:cnt="http://www.w3.org/2011/content#" xmlns:earl="http://www.w3.org/ns/earl#" xmlns:cite="http://cite.opengeospatial.org/">
+  <earl:Assertion rdf:about="assert-1">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy>
+      <earl:Assertor rdf:about="https://github.com/opengeospatial/teamengine">
+        <dct:title xml:lang="en">OGC TEAM Engine</dct:title>
+        <dct:description xml:lang="en">Official test harness of the OGC conformance testing program (CITE).</dct:description>
+      </earl:Assertor>
+    </earl:assertedBy>
+    <earl:subject>
+      <earl:TestSubject rdf:about="http://frost-cite:8080/FROST-Server/v1.0"/>
+    </earl:subject>
+    <earl:result>
+      <earl:TestResult rdf:about="result-1">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:38.937Z</dct:date>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#passed"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/sensingCore/Capability1Tests#checkResourcePaths">
+        <dct:title>check Resource Paths </dct:title>
+        <dct:description>Check Resource Path</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-5">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-5">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:38.939Z</dct:date>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#passed"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/sensingCore/Capability1Tests#checkServiceRootUri">
+        <dct:title>check Service Root Uri </dct:title>
+        <dct:description>Check Service Root UI</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-21">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-21">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.705Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithSkipQO">
+        <dct:title>read Entities With Skip Q O </dct:title>
+        <dct:description>GET Entities with $skip</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-9">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-9">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.702Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#deleteEntities">
+        <dct:title>delete Entities </dct:title>
+        <dct:description>DELETE Entities</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-13">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-13">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.701Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#createInvalidEntities">
+        <dct:title>create Invalid Entities </dct:title>
+        <dct:description>POST Invalid Entities</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-17">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-17">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.705Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithTopQO">
+        <dct:title>read Entities With Top Q O </dct:title>
+        <dct:description>GET Entities with $top</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-2">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-2">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.254Z</dct:date>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#passed"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/sensingCore/Capability1Tests#readEntitiesAndCheckResponse">
+        <dct:title>read Entities And Check Response </dct:title>
+        <dct:description>GET Entities</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-6">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-6">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.441Z</dct:date>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#passed"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/sensingCore/Capability1Tests#readEntityAndCheckResponse">
+        <dct:title>read Entity And Check Response </dct:title>
+        <dct:description>GET Specific Entity</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-10">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-10">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.701Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#createEntitiesWithDeepInsert">
+        <dct:title>create Entities With Deep Insert </dct:title>
+        <dct:description>POST Entities using Deep Insert</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-22">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-22">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.704Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithOrderbyQO">
+        <dct:title>read Entities With Orderby Q O </dct:title>
+        <dct:description>GET Entities with $orderby</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-14">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-14">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.702Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#patchEntities">
+        <dct:title>patch Entities </dct:title>
+        <dct:description>PATCH Entities</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-18">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-18">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.704Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/filteringExtension/Capability3Tests#checkQueriesPriorityOrdering">
+        <dct:title>check Queries Priority Ordering </dct:title>
+        <dct:description>Check priotity of query options</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-3">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-3">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.458Z</dct:date>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#passed"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/sensingCore/Capability1Tests#readNonexistentEntity">
+        <dct:title>read Nonexistent Entity </dct:title>
+        <dct:description>GET nonexistent Entity</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-7">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-7">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.701Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#createEntities">
+        <dct:title>create Entities </dct:title>
+        <dct:description>POST Entities</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-11">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-11">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.701Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#invalidPatchEntities">
+        <dct:title>invalid Patch Entities </dct:title>
+        <dct:description>Invalid PATCH Entities</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-15">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-15">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.704Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithExpandQO">
+        <dct:title>read Entities With Expand Q O </dct:title>
+        <dct:description>GET Entities with $expand</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-19">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-19">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.704Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithCountQO">
+        <dct:title>read Entities With Count Q O </dct:title>
+        <dct:description>GET Entities with $count</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-4">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-4">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.699Z</dct:date>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#passed"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test>
+      <earl:TestCase rdf:about="org/opengis/cite/sta10/sensingCore/Capability1Tests#readPropertyOfEntityAndCheckResponse">
+        <dct:title>read Property Of Entity And Check Response </dct:title>
+        <dct:description>GET Property of an Entity</dct:description>
+      </earl:TestCase>
+    </earl:test>
+  </earl:Assertion>
+  <cite:TestRun>
+    <dct:extent rdf:datatype="http://www.w3.org/2001/XMLSchema#duration">PT5.289S</dct:extent>
+    <cite:testsPassed rdf:datatype="http://www.w3.org/2001/XMLSchema#int">6</cite:testsPassed>
+    <cite:requirements>
+      <rdf:Seq>
+        <rdf:li>
+          <earl:TestRequirement rdf:about="Conformance-Level-1">
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/sensingCore/Capability1Tests#readNonexistentEntity"/>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/sensingCore/Capability1Tests#readPropertyOfEntityAndCheckResponse"/>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/sensingCore/Capability1Tests#readEntityAndCheckResponse"/>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/sensingCore/Capability1Tests#checkResourcePaths"/>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/sensingCore/Capability1Tests#readEntitiesAndCheckResponse"/>
+            <cite:testsPassed rdf:datatype="http://www.w3.org/2001/XMLSchema#int">6</cite:testsPassed>
+            <cite:isBasic>true</cite:isBasic>
+            <cite:testsFailed rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</cite:testsFailed>
+            <cite:testsSkipped rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</cite:testsSkipped>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/sensingCore/Capability1Tests#checkServiceRootUri"/>
+            <dct:title>Conformance Level 1</dct:title>
+          </earl:TestRequirement>
+        </rdf:li>
+        <rdf:li>
+          <earl:TestRequirement rdf:about="Conformance-Level-2">
+            <dct:description>A precondition was not met. All tests in this set were skipped.</dct:description>
+            <cite:testsSkipped rdf:datatype="http://www.w3.org/2001/XMLSchema#int">8</cite:testsSkipped>
+            <dct:title>Conformance Level 2</dct:title>
+            <dct:hasPart>
+              <earl:TestCase rdf:about="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#createInvalidEntitiesWithDeepInsert">
+                <dct:title>create Invalid Entities With Deep Insert </dct:title>
+                <dct:description>POST Invalid Entities using Deep Insert</dct:description>
+              </earl:TestCase>
+            </dct:hasPart>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#createEntitiesWithDeepInsert"/>
+            <cite:isBasic>true</cite:isBasic>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#deleteEntities"/>
+            <cite:testsFailed rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</cite:testsFailed>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#patchEntities"/>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#createEntities"/>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#createInvalidEntities"/>
+            <dct:hasPart>
+              <earl:TestCase rdf:about="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#deleteNoneexistentEntities">
+                <dct:title>delete Noneexistent Entities </dct:title>
+                <dct:description>DELETE nonexistent Entities</dct:description>
+              </earl:TestCase>
+            </dct:hasPart>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#invalidPatchEntities"/>
+            <cite:testsPassed rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</cite:testsPassed>
+          </earl:TestRequirement>
+        </rdf:li>
+        <rdf:li>
+          <earl:TestRequirement rdf:about="Conformance-Level-3">
+            <cite:testsPassed rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</cite:testsPassed>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithTopQO"/>
+            <cite:testsSkipped rdf:datatype="http://www.w3.org/2001/XMLSchema#int">8</cite:testsSkipped>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithSkipQO"/>
+            <cite:isBasic>true</cite:isBasic>
+            <cite:testsFailed rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</cite:testsFailed>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithExpandQO"/>
+            <dct:title>Conformance Level 3</dct:title>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/filteringExtension/Capability3Tests#checkQueriesPriorityOrdering"/>
+            <dct:hasPart>
+              <earl:TestCase rdf:about="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithFilterQO">
+                <dct:title>read Entities With Filter Q O </dct:title>
+                <dct:description>GET Entities with $filter</dct:description>
+              </earl:TestCase>
+            </dct:hasPart>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithOrderbyQO"/>
+            <dct:hasPart rdf:resource="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithCountQO"/>
+            <dct:description>A precondition was not met. All tests in this set were skipped.</dct:description>
+            <dct:hasPart>
+              <earl:TestCase rdf:about="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithSelectQO">
+                <dct:title>read Entities With Select Q O </dct:title>
+                <dct:description>Check Query Evaluation Priority.</dct:description>
+              </earl:TestCase>
+            </dct:hasPart>
+          </earl:TestRequirement>
+        </rdf:li>
+      </rdf:Seq>
+    </cite:requirements>
+    <cite:webDirPath>sta10/1.0/site</cite:webDirPath>
+    <dct:identifier>s0003</dct:identifier>
+    <cite:testsFailed rdf:datatype="http://www.w3.org/2001/XMLSchema#int">0</cite:testsFailed>
+    <cite:areCoreConformanceClassesPassed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</cite:areCoreConformanceClassesPassed>
+    <dct:title>sta10-1.5</dct:title>
+    <dct:created>2026-12-07T13:35:39.706005083Z</dct:created>
+    <cite:inputs>
+      <rdf:Bag>
+        <rdf:li rdf:parseType="Resource">
+          <dct:title>acceptMediaType</dct:title>
+          <dct:description>application/rdf+xml</dct:description>
+        </rdf:li>
+        <rdf:li rdf:parseType="Resource">
+          <dct:title>sourcesId</dct:title>
+          <dct:description>OGC_SensorThings API (STA)_1.5</dct:description>
+        </rdf:li>
+        <rdf:li rdf:parseType="Resource">
+          <dct:title>ics</dct:title>
+          <dct:description>1</dct:description>
+        </rdf:li>
+        <rdf:li rdf:parseType="Resource">
+          <dct:title>iut</dct:title>
+          <dct:description>http://frost-cite:8080/FROST-Server/v1.0</dct:description>
+        </rdf:li>
+        <rdf:li rdf:parseType="Resource">
+          <dct:title>sessionId</dct:title>
+          <dct:description>s0003</dct:description>
+        </rdf:li>
+        <rdf:li rdf:parseType="Resource">
+          <dct:title>logDir</dct:title>
+          <dct:description>/root/te_base/users/ogctest/rest</dct:description>
+        </rdf:li>
+      </rdf:Bag>
+    </cite:inputs>
+    <cite:testSuiteType>testng</cite:testSuiteType>
+    <cite:testsSkipped rdf:datatype="http://www.w3.org/2001/XMLSchema#int">16</cite:testsSkipped>
+  </cite:TestRun>
+  <earl:Assertion rdf:about="assert-20">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-20">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.705Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test rdf:resource="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithSelectQO"/>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-12">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-12">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.702Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test rdf:resource="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#deleteNoneexistentEntities"/>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-8">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-8">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.7Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test rdf:resource="org/opengis/cite/sta10/createUpdateDelete/Capability2Tests#createInvalidEntitiesWithDeepInsert"/>
+  </earl:Assertion>
+  <earl:Assertion rdf:about="assert-16">
+    <earl:mode rdf:resource="http://www.w3.org/ns/earl#automatic"/>
+    <earl:assertedBy rdf:resource="https://github.com/opengeospatial/teamengine"/>
+    <earl:subject rdf:resource="http://frost-cite:8080/FROST-Server/v1.0"/>
+    <earl:result>
+      <earl:TestResult rdf:about="result-16">
+        <dct:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-07T13:35:39.704Z</dct:date>
+        <dct:description>java.lang.AssertionError: Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]</dct:description>
+        <earl:outcome rdf:resource="http://www.w3.org/ns/earl#untested"/>
+      </earl:TestResult>
+    </earl:result>
+    <earl:test rdf:resource="org/opengis/cite/sta10/filteringExtension/Capability3Tests#readEntitiesWithFilterQO"/>
+  </earl:Assertion>
+</rdf:RDF>

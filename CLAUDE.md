@@ -114,6 +114,11 @@ OGC_AUTH='Token <key>' npm --prefix evaluation/mf-viewer run dev
 
 # OGC CITE conformance run (T070, D-113; evaluation/interop/README.md). Profile `test`: second pygeoapi + TEAM Engine, not started by a plain `up`.
 $DC --profile test up -d pygeoapi-cite ets-features   # then the REST call in evaluation/interop/README.md; stop both afterwards
+# EDR and SensorThings suites (T095, D-140): ets-edr, and ets-sta on frost-cite at level 1 only (higher levels write and delete)
+$DC --profile test up -d pygeoapi-cite ets-edr frost-cite ets-sta   # REST calls in evaluation/interop/README.md, Part 2
+
+# Part 2 clients (T095): notebook, then p50/p95; both read ~/.ogc-header. QGIS steps: evaluation/interop/QGIS-PART2.md
+evaluation/.venv/bin/python evaluation/interop/timing.py
 ```
 
 ## Code style and conventions

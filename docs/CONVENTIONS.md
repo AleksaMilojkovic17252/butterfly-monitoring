@@ -64,6 +64,7 @@ sensor-sim (Phase 2, compose profile `live`) ──► django :8000 /api/v1/stat
 | Pillow | 12.3.0 | thumbnails of uploaded photos (T049); approved for T049 |
 | pygeoapi | 0.24.x | 0.24.0 released mid-2026 |
 | OGC CITE suite (test profile only) | `ogccite/ets-ogcapi-features10:1.8-teamengine-5.7` | OGC API – Features 1.0 conformance run (T070, D-113); newest stable tag, 1.9 is a release candidate |
+| OGC CITE suites, Part 2 (test profile only) | `ogccite/ets-ogcapi-edr10:1.3-teamengine-6.0.0-RC2`, `ogccite/ets-sta10:1.5-teamengine-6.0.0-RC2` | EDR 1.0 and SensorThings 1.0 conformance runs (T095, D-140); the newest tag of each, approved by the developer |
 | PostgreSQL / PostGIS / MobilityDB | 17 / 3.5 / 1.3 | image `mobilitydb/mobilitydb:17-3.5-1.3` (built on `postgis/postgis`) |
 | FROST-Server (P2) | 2.8.2 | image `fraunhoferiosb/frost-server:2.8.2` (HTTP and MQTT in one); approved for T077 (D-117, D-118) |
 | eclipse-mosquitto (manual test only) | `eclipse-mosquitto:2.1.4-alpine` | throwaway MQTT client of the checks in `docs/setup/mqtt.md`, not part of the stack; approved for T115 |

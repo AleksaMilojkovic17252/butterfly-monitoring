@@ -1,0 +1,25 @@
+type: object
+required:
+  - datetimes
+  - values
+  - interpolation
+properties:
+  datetimes:
+    type: array
+    uniqueItems: true
+    minItems: 2
+    items:
+      type: string
+      format: date-time
+  values:
+    oneOf:
+      - type: number
+      - type: string
+      - type: boolean
+  interpolation:
+    type: string
+    enum:
+      - 'Discrete'
+      - 'Step'
+      - 'Linear'
+      - 'Regression'

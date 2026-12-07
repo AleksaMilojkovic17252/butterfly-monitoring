@@ -281,6 +281,44 @@ services:
       pygeoapi-cite:
         condition: service_healthy
 
+  # T095: the EDR suite against pygeoapi-cite, and the SensorThings 1.0 suite against FROST's /v1.0 on the Compose
+  # network (anonymous read, no nginx). Run the SensorThings one only at its read-only levels: level 3 creates,
+  # changes and deletes entities in FROST (evaluation/interop/README.md).
+  ets-edr:
+    image: ogccite/ets-ogcapi-edr10:1.3-teamengine-6.0.0-RC2
+    profiles: [test]
+    ports:
+      - "127.0.0.1:8082:8080"
+    depends_on:
+      pygeoapi-cite:
+        condition: service_healthy
+
+  ets-sta:
+    image: ogccite/ets-sta10:1.5-teamengine-6.0.0-RC2
+    profiles: [test]
+    ports:
+      - "127.0.0.1:8083:8080"
+    depends_on:
+      frost-cite:
+        condition: service_healthy
+
+  # A second FROST on the same database for ets-sta (T095), as pygeoapi-cite is for ets-features: the suite wants
+  # absolute URLs in the service root, and `frost` gives relative ones (serviceRootUrl empty, above). Same users,
+  # so anonymous clients can only read; it changes neither the schema nor the users, and has no MQTT.
+  frost-cite:
+    extends:
+      service: frost
+    profiles: [test]
+    environment:
+      serviceRootUrl: http://frost-cite:8080/FROST-Server
+      http_requestDecoder_autodetectRootUrl: "false"
+      persistence_autoUpdateDatabase: "false"
+      auth_autoUpdateDatabase: "false"
+      mqtt_Enabled: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+
   nginx:
     image: nginx:1.28-alpine
     volumes:

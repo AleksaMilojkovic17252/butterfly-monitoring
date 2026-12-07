@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?><testng-results ignored="0" total="22" passed="6" failed="0" skipped="16">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-07T13:35:15 UTC" name="sta10-1.5" finished-at="2026-12-07T13:35:22 UTC" duration-ms="7199">
+    <groups>
+      <group name="level-1">
+        <method signature="Capability1Tests.checkResourcePaths()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" name="checkResourcePaths" class="org.opengis.cite.sta10.sensingCore.Capability1Tests"/>
+        <method signature="Capability1Tests.checkServiceRootUri()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" name="checkServiceRootUri" class="org.opengis.cite.sta10.sensingCore.Capability1Tests"/>
+        <method signature="Capability1Tests.readEntitiesAndCheckResponse()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" name="readEntitiesAndCheckResponse" class="org.opengis.cite.sta10.sensingCore.Capability1Tests"/>
+        <method signature="Capability1Tests.readEntityAndCheckResponse()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" name="readEntityAndCheckResponse" class="org.opengis.cite.sta10.sensingCore.Capability1Tests"/>
+        <method signature="Capability1Tests.readNonexistentEntity()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" name="readNonexistentEntity" class="org.opengis.cite.sta10.sensingCore.Capability1Tests"/>
+        <method signature="Capability1Tests.readPropertyOfEntityAndCheckResponse()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" name="readPropertyOfEntityAndCheckResponse" class="org.opengis.cite.sta10.sensingCore.Capability1Tests"/>
+      </group> <!-- level-1 -->
+      <group name="level-2">
+        <method signature="Capability2Tests.createInvalidEntitiesWithDeepInsert()[pri:1, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" name="createInvalidEntitiesWithDeepInsert" class="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests"/>
+        <method signature="Capability2Tests.createEntities()[pri:2, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" name="createEntities" class="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests"/>
+        <method signature="Capability2Tests.createEntitiesWithDeepInsert()[pri:2, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" name="createEntitiesWithDeepInsert" class="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests"/>
+        <method signature="Capability2Tests.createInvalidEntities()[pri:3, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" name="createInvalidEntities" class="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests"/>
+        <method signature="Capability2Tests.invalidPatchEntities()[pri:4, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" name="invalidPatchEntities" class="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests"/>
+        <method signature="Capability2Tests.patchEntities()[pri:4, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" name="patchEntities" class="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests"/>
+        <method signature="Capability2Tests.deleteEntities()[pri:5, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" name="deleteEntities" class="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests"/>
+        <method signature="Capability2Tests.deleteNoneexistentEntities()[pri:5, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" name="deleteNoneexistentEntities" class="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests"/>
+      </group> <!-- level-2 -->
+      <group name="level-3">
+        <method signature="Capability3Tests.checkQueriesPriorityOrdering()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" name="checkQueriesPriorityOrdering" class="org.opengis.cite.sta10.filteringExtension.Capability3Tests"/>
+        <method signature="Capability3Tests.readEntitiesWithCountQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" name="readEntitiesWithCountQO" class="org.opengis.cite.sta10.filteringExtension.Capability3Tests"/>
+        <method signature="Capability3Tests.readEntitiesWithExpandQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" name="readEntitiesWithExpandQO" class="org.opengis.cite.sta10.filteringExtension.Capability3Tests"/>
+        <method signature="Capability3Tests.readEntitiesWithFilterQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" name="readEntitiesWithFilterQO" class="org.opengis.cite.sta10.filteringExtension.Capability3Tests"/>
+        <method signature="Capability3Tests.readEntitiesWithOrderbyQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" name="readEntitiesWithOrderbyQO" class="org.opengis.cite.sta10.filteringExtension.Capability3Tests"/>
+        <method signature="Capability3Tests.readEntitiesWithSelectQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" name="readEntitiesWithSelectQO" class="org.opengis.cite.sta10.filteringExtension.Capability3Tests"/>
+        <method signature="Capability3Tests.readEntitiesWithSkipQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" name="readEntitiesWithSkipQO" class="org.opengis.cite.sta10.filteringExtension.Capability3Tests"/>
+        <method signature="Capability3Tests.readEntitiesWithTopQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" name="readEntitiesWithTopQO" class="org.opengis.cite.sta10.filteringExtension.Capability3Tests"/>
+      </group> <!-- level-3 -->
+    </groups>
+    <test started-at="2026-12-07T13:35:15 UTC" name="Conformance Level 1" finished-at="2026-12-07T13:35:22 UTC" duration-ms="7189">
+      <class name="org.opengis.cite.sta10.sensingCore.Capability1Tests">
+        <test-method is-config="true" signature="obtainTestSubject(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" started-at="2026-12-07T13:35:15 UTC" name="obtainTestSubject" finished-at="2026-12-07T13:35:15 UTC" duration-ms="7" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6be805fe
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- obtainTestSubject -->
+        <test-method signature="checkResourcePaths()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" started-at="2026-12-07T13:35:15 UTC" name="checkResourcePaths" description="Check Resource Path" groups="level-1" finished-at="2026-12-07T13:35:21 UTC" duration-ms="6230" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- checkResourcePaths -->
+        <test-method signature="checkServiceRootUri()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" started-at="2026-12-07T13:35:21 UTC" name="checkServiceRootUri" description="Check Service Root UI" groups="level-1" finished-at="2026-12-07T13:35:21 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- checkServiceRootUri -->
+        <test-method signature="readEntitiesAndCheckResponse()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" started-at="2026-12-07T13:35:21 UTC" name="readEntitiesAndCheckResponse" description="GET Entities" groups="level-1" finished-at="2026-12-07T13:35:22 UTC" duration-ms="379" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntitiesAndCheckResponse -->
+        <test-method signature="readEntityAndCheckResponse()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" started-at="2026-12-07T13:35:22 UTC" name="readEntityAndCheckResponse" description="GET Specific Entity" groups="level-1" finished-at="2026-12-07T13:35:22 UTC" duration-ms="204" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntityAndCheckResponse -->
+        <test-method signature="readNonexistentEntity()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" started-at="2026-12-07T13:35:22 UTC" name="readNonexistentEntity" description="GET nonexistent Entity" groups="level-1" finished-at="2026-12-07T13:35:22 UTC" duration-ms="24" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readNonexistentEntity -->
+        <test-method signature="readPropertyOfEntityAndCheckResponse()[pri:0, instance:org.opengis.cite.sta10.sensingCore.Capability1Tests@7126fbe1]" started-at="2026-12-07T13:35:22 UTC" name="readPropertyOfEntityAndCheckResponse" description="GET Property of an Entity" groups="level-1" finished-at="2026-12-07T13:35:22 UTC" duration-ms="324" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readPropertyOfEntityAndCheckResponse -->
+      </class> <!-- org.opengis.cite.sta10.sensingCore.Capability1Tests -->
+    </test> <!-- Conformance Level 1 -->
+    <test started-at="2026-12-07T13:35:22 UTC" name="Conformance Level 2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="5">
+      <class name="org.opengis.cite.sta10.createUpdateDelete.Capability2Tests">
+        <test-method is-config="true" signature="obtainTestSubject(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="obtainTestSubject" finished-at="2026-12-07T13:35:22 UTC" duration-ms="1" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@4842e6e7
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- obtainTestSubject -->
+        <test-method signature="createInvalidEntitiesWithDeepInsert()[pri:1, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="createInvalidEntitiesWithDeepInsert" description="POST Invalid Entities using Deep Insert" groups="level-2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createInvalidEntitiesWithDeepInsert -->
+        <test-method signature="createEntities()[pri:2, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="createEntities" description="POST Entities" groups="level-2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createEntities -->
+        <test-method signature="createEntitiesWithDeepInsert()[pri:2, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="createEntitiesWithDeepInsert" description="POST Entities using Deep Insert" groups="level-2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createEntitiesWithDeepInsert -->
+        <test-method signature="patchEntities()[pri:4, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="patchEntities" description="PATCH Entities" groups="level-2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- patchEntities -->
+        <test-method signature="createInvalidEntities()[pri:3, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="createInvalidEntities" description="POST Invalid Entities" groups="level-2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createInvalidEntities -->
+        <test-method signature="invalidPatchEntities()[pri:4, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="invalidPatchEntities" description="Invalid PATCH Entities" groups="level-2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidPatchEntities -->
+        <test-method signature="deleteNoneexistentEntities()[pri:5, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="deleteNoneexistentEntities" description="DELETE nonexistent Entities" groups="level-2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteNoneexistentEntities -->
+        <test-method signature="deleteEntities()[pri:5, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="deleteEntities" description="DELETE Entities" groups="level-2" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 2 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteEntities -->
+        <test-method is-config="true" signature="deleteEverythings()[pri:0, instance:org.opengis.cite.sta10.createUpdateDelete.Capability2Tests@60a2d28f]" started-at="2026-12-07T13:35:22 UTC" name="deleteEverythings" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteEverythings -->
+      </class> <!-- org.opengis.cite.sta10.createUpdateDelete.Capability2Tests -->
+    </test> <!-- Conformance Level 2 -->
+    <test started-at="2026-12-07T13:35:22 UTC" name="Conformance Level 3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="4">
+      <class name="org.opengis.cite.sta10.filteringExtension.Capability3Tests">
+        <test-method is-config="true" signature="obtainTestSubject(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="obtainTestSubject" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@7b03b67
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- obtainTestSubject -->
+        <test-method signature="readEntitiesWithExpandQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="readEntitiesWithExpandQO" description="GET Entities with $expand" groups="level-3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntitiesWithExpandQO -->
+        <test-method signature="checkQueriesPriorityOrdering()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="checkQueriesPriorityOrdering" description="Check priotity of query options" groups="level-3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- checkQueriesPriorityOrdering -->
+        <test-method signature="readEntitiesWithCountQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="readEntitiesWithCountQO" description="GET Entities with $count" groups="level-3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntitiesWithCountQO -->
+        <test-method signature="readEntitiesWithSkipQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="readEntitiesWithSkipQO" description="GET Entities with $skip" groups="level-3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntitiesWithSkipQO -->
+        <test-method signature="readEntitiesWithFilterQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="readEntitiesWithFilterQO" description="GET Entities with $filter" groups="level-3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntitiesWithFilterQO -->
+        <test-method signature="readEntitiesWithSelectQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="readEntitiesWithSelectQO" description="Check Query Evaluation Priority." groups="level-3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntitiesWithSelectQO -->
+        <test-method signature="readEntitiesWithTopQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="readEntitiesWithTopQO" description="GET Entities with $top" groups="level-3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntitiesWithTopQO -->
+        <test-method signature="readEntitiesWithOrderbyQO()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="readEntitiesWithOrderbyQO" description="GET Entities with $orderby" groups="level-3" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <exception class="java.lang.AssertionError">
+            <message>
+              Conformance level 3 will not be checked since ics = 1 expected [true] but found [false]
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readEntitiesWithOrderbyQO -->
+        <test-method is-config="true" signature="deleteEverythings()[pri:0, instance:org.opengis.cite.sta10.filteringExtension.Capability3Tests@1b20528f]" started-at="2026-12-07T13:35:22 UTC" name="deleteEverythings" finished-at="2026-12-07T13:35:22 UTC" duration-ms="0" status="SKIP">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteEverythings -->
+      </class> <!-- org.opengis.cite.sta10.filteringExtension.Capability3Tests -->
+    </test> <!-- Conformance Level 3 -->
+  </suite> <!-- sta10-1.5 -->
+</testng-results>

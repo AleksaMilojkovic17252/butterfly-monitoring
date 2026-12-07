@@ -1,4 +1,6 @@
-"""Build evaluation/interop/cite/report.html from testng-results.xml (TEAM Engine REST gives no HTML)."""
+"""Build a report.html from a TEAM Engine testng-results.xml (TEAM Engine REST gives no HTML).
+
+Used for cite/ (T070), cite-edr/ and cite-sta/ (T095)."""
 import collections, html, sys
 import xml.etree.ElementTree as ET
 
@@ -16,7 +18,7 @@ for m in root.iter("test-method"):
     msg = (m.findtext("exception/message") or "").strip().replace("\n", " ")[:300]
     rows[m.get("status")].append((m.get("name"), target, msg, m.get("description") or ""))
 
-out = ["<!doctype html><meta charset=utf-8><title>CITE report (OGC API - Features 1.0)</title>",
+out = [f"<!doctype html><meta charset=utf-8><title>CITE report ({html.escape(suite.get('name'))})</title>",
        "<style>body{font:14px sans-serif;margin:2em}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}table{border-collapse:collapse}</style>",
        f"<h1>{html.escape(suite.get('name'))}</h1>",
        f"<p>Started {suite.get('started-at')}, finished {suite.get('finished-at')}. Generated from testng-results.xml "

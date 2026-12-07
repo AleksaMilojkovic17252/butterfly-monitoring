@@ -1,0 +1,3363 @@
+<?xml version="1.0" encoding="UTF-8"?><testng-results ignored="0" total="44" passed="37" failed="3" skipped="4">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-07T13:36:09 UTC" name="ogcapi-edr10-1.3" finished-at="2026-12-07T13:36:12 UTC" duration-ms="3335">
+    <groups>
+      <group name="conformance">
+        <method signature="Conformance.validateConformanceOperationAndResponse(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.Conformance@6a4c6a86]" name="validateConformanceOperationAndResponse" class="org.opengis.cite.ogcapiedr10.conformance.Conformance"/>
+      </group> <!-- conformance -->
+      <group name="landingpage">
+        <method signature="LandingPage.edrLandingPageValidation(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.landingpage.LandingPage@7a906157]" name="edrLandingPageValidation" class="org.opengis.cite.ogcapiedr10.landingpage.LandingPage"/>
+      </group> <!-- landingpage -->
+      <group name="apidefinition">
+        <method signature="ApiDefinition.openapiDocumentRetrieval()[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.ApiDefinition@359e625]" name="openapiDocumentRetrieval" class="org.opengis.cite.ogcapiedr10.conformance.ApiDefinition"/>
+        <method signature="ApiDefinition.apiDefinitionValidation(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.ApiDefinition@359e625]" name="apiDefinitionValidation" class="org.opengis.cite.ogcapiedr10.conformance.ApiDefinition"/>
+      </group> <!-- apidefinition -->
+    </groups>
+    <test started-at="2026-12-07T13:36:09 UTC" name="Preconditions" finished-at="2026-12-07T13:36:09 UTC" duration-ms="0">
+    </test> <!-- Preconditions -->
+    <test started-at="2026-12-07T13:36:09 UTC" name="Core" finished-at="2026-12-07T13:36:10 UTC" duration-ms="631">
+      <class name="org.opengis.cite.ogcapiedr10.conformance.ApiDefinition">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.ApiDefinition@359e625]" started-at="2026-12-07T13:36:10 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="retrieveApiUrl()[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.ApiDefinition@359e625]" started-at="2026-12-07T13:36:10 UTC" name="retrieveApiUrl" finished-at="2026-12-07T13:36:10 UTC" depends-on-methods="org.opengis.cite.ogcapiedr10.CommonFixture.initCommonFixture" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveApiUrl -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.ApiDefinition@359e625]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="openapiDocumentRetrieval()[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.ApiDefinition@359e625]" started-at="2026-12-07T13:36:10 UTC" name="openapiDocumentRetrieval" description="Implements Abstract Test 4 (/conf/core/api-definition)" groups="apidefinition" depends-on-groups="landingpage" finished-at="2026-12-07T13:36:10 UTC" duration-ms="30" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openapiDocumentRetrieval -->
+        <test-method signature="apiDefinitionValidation(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.ApiDefinition@359e625]" started-at="2026-12-07T13:36:10 UTC" name="apiDefinitionValidation" description="Implements Abstract Test 5 (/conf/core/api-definition-success)" groups="apidefinition" finished-at="2026-12-07T13:36:10 UTC" depends-on-methods="org.opengis.cite.ogcapiedr10.conformance.ApiDefinition.openapiDocumentRetrieval" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- apiDefinitionValidation -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.ApiDefinition@359e625]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.conformance.ApiDefinition -->
+      <class name="org.opengis.cite.ogcapiedr10.corecollections.Collections">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="requirementClasses(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="requirementClasses" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requirementClasses -->
+        <test-method is-config="true" signature="noOfCollections(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="noOfCollections" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noOfCollections -->
+        <test-method is-config="true" signature="retrieveApiModel(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="retrieveApiModel" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveApiModel -->
+        <test-method signature="validateCollectionsMetadataOperation(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="validateCollectionsMetadataOperation" description="Implements Abstract Test 82, meets Requirement /req/collections/rc-md-op" data-provider="collectionsUris" depends-on-groups="conformance" finished-at="2026-12-07T13:36:10 UTC" duration-ms="84" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /collections, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateCollectionsMetadataOperation -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="validateCollectionMetadata_Links(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="validateCollectionMetadata_Links" description="Implements Abstract Test 15, meets Requirement /req/edr/rc-md-query-links" data-provider="collectionsUris" finished-at="2026-12-07T13:36:10 UTC" depends-on-methods="org.opengis.cite.ogcapiedr10.corecollections.Collections.validateCollectionsMetadataOperation" duration-ms="10" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /collections, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.AssertionError">
+            <message>
+              Collection must include links for data or collection encodings. Missing links for collection transects
+            </message>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+          <attributes>
+            <attribute name="request">
+              
+            </attribute> <!-- request -->
+            <attribute name="response">
+              
+            </attribute> <!-- response -->
+          </attributes>
+        </test-method> <!-- validateCollectionMetadata_Links -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="validateCollectionsMetadata_Links(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="validateCollectionsMetadata_Links" description="Implements Abstract Test 16, meets Requirement /req/core/rc-collection-info-links" data-provider="collectionsUris" finished-at="2026-12-07T13:36:10 UTC" depends-on-methods="org.opengis.cite.ogcapiedr10.corecollections.Collections.validateCollectionsMetadataOperation" duration-ms="10" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /collections, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateCollectionsMetadata_Links -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.Collections@1c8f82a9]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.corecollections.Collections -->
+      <class name="org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:09 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="clearMessages" finished-at="2026-12-07T13:36:09 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="collectionsCRS84()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="collectionsCRS84" description="Implements Abstract Test 8 (/conf/core/crs84)" finished-at="2026-12-07T13:36:09 UTC" duration-ms="72" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- collectionsCRS84 -->
+        <test-method signature="collectionsParameters()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="collectionsParameters" description="Implements Abstract Test 17 (/conf/edr/rc-parameters)" finished-at="2026-12-07T13:36:09 UTC" duration-ms="73" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- collectionsParameters -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="clearMessages" finished-at="2026-12-07T13:36:09 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="clearMessages" finished-at="2026-12-07T13:36:09 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="validateRetrievalOfCollections(java.lang.Object)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="validateRetrievalOfCollections" description="Implements Abstract Test 9 (/conf/collections/rc-md-op) and Abstract Test 10 (/conf/rc-md-success)" data-provider="collectionIDs" finished-at="2026-12-07T13:36:09 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [focal-follow-points, transect-sections, plant-resources, weather-stations, weather-forecast, habitat-features, butterfly-observations, sensor-stations, observation-hexgrid, transects, weather-grid, sta-datastreams]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateRetrievalOfCollections -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="clearMessages" finished-at="2026-12-07T13:36:09 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="validateRetrievalOfEnvironmentalDataCollections(java.lang.Object)[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="validateRetrievalOfEnvironmentalDataCollections" description="Implements Abstract Test 11 (/conf/collections/src-md-op) and Abstract Test 12 (/conf/collections/src-md-success)" data-provider="collectionIDs" finished-at="2026-12-07T13:36:09 UTC" duration-ms="12" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [focal-follow-points, transect-sections, plant-resources, weather-stations, weather-forecast, habitat-features, butterfly-observations, sensor-stations, observation-hexgrid, transects, weather-grid, sta-datastreams]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateRetrievalOfEnvironmentalDataCollections -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="clearMessages" finished-at="2026-12-07T13:36:09 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="verifyCollectionsMetadata()[pri:0, instance:org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse@656cd2b6]" started-at="2026-12-07T13:36:09 UTC" name="verifyCollectionsMetadata" description="Implements Abstract Test 13 (/conf/core/rc-extent), Abstract Test 14 (/conf/edr/rc-collection-info), Abstract Test 15 (/conf/edr/rc-md-query-links), Abstract Test 16 (/conf/core/rc-collection-info-links)" finished-at="2026-12-07T13:36:10 UTC" duration-ms="162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyCollectionsMetadata -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.corecollections.CollectionsResponse -->
+      <class name="org.opengis.cite.ogcapiedr10.conformance.Conformance">
+        <test-method signature="http()[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.Conformance@6a4c6a86]" started-at="2026-12-07T13:36:10 UTC" name="http" description="Implements Abstract Test 1 and Requirement /req/core/http" finished-at="2026-12-07T13:36:10 UTC" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- http -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.Conformance@6a4c6a86]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.Conformance@6a4c6a86]" started-at="2026-12-07T13:36:10 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method signature="validateConformanceOperationAndResponse(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.Conformance@6a4c6a86]" started-at="2026-12-07T13:36:10 UTC" name="validateConformanceOperationAndResponse" description="Implements Abstract Test 6 (/conf/core/conformance) and Abstract Test 7 (/conf/core/conformance-success)" groups="conformance" data-provider="conformanceUris" finished-at="2026-12-07T13:36:10 UTC" duration-ms="9" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /conformance, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateConformanceOperationAndResponse -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.Conformance@6a4c6a86]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="storeRequirementClassesInTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.conformance.Conformance@6a4c6a86]" started-at="2026-12-07T13:36:10 UTC" name="storeRequirementClassesInTestContext" finished-at="2026-12-07T13:36:10 UTC" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- storeRequirementClassesInTestContext -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.conformance.Conformance -->
+      <class name="org.opengis.cite.ogcapiedr10.landingpage.LandingPage">
+        <test-method signature="edrLandingPageValidation(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.landingpage.LandingPage@7a906157]" started-at="2026-12-07T13:36:09 UTC" name="edrLandingPageValidation" description="Implements Abstract Test 2 (/conf/core/root-op) and Abstract Test 3 (/conf/core/root-success) - Landing Page validation" groups="landingpage" finished-at="2026-12-07T13:36:09 UTC" duration-ms="6" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- edrLandingPageValidation -->
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.landingpage.LandingPage@7a906157]" started-at="2026-12-07T13:36:09 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:09 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@375a55a
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.landingpage.LandingPage@7a906157]" started-at="2026-12-07T13:36:09 UTC" name="clearMessages" finished-at="2026-12-07T13:36:09 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.landingpage.LandingPage -->
+    </test> <!-- Core -->
+    <test started-at="2026-12-07T13:36:10 UTC" name="Collections" finished-at="2026-12-07T13:36:12 UTC" duration-ms="2590">
+      <class name="org.opengis.cite.ogcapiedr10.collections.AreaCollections">
+        <test-method is-config="true" signature="requirementClasses(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="requirementClasses" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requirementClasses -->
+        <test-method is-config="true" signature="retrieveApiModel(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="retrieveApiModel" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveApiModel -->
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="retrieveRequiredInformationFromTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="retrieveRequiredInformationFromTestContext" finished-at="2026-12-07T13:36:12 UTC" duration-ms="6" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveRequiredInformationFromTestContext -->
+        <test-method is-config="true" signature="noOfCollections(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="noOfCollections" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noOfCollections -->
+        <test-method signature="areaCoordsParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="areaCoordsParameterDefinition" description="Implements Abstract Test 54 (/conf/edr/rc-coords-definition)" data-provider="areaCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="31" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /area, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- areaCoordsParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="areaCrsParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="areaCrsParameterDefinition" description="Implements Abstract Test 62 (/conf/edr/REQ_rc-crs-definition)" data-provider="areaCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="28" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /area, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- areaCrsParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="areaDateTimeParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="areaDateTimeParameterDefinition" description="Implements Abstract Test 58 (/conf/core/datetime-definition)" data-provider="areaCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="32" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /area, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- areaDateTimeParameterDefinition -->
+        <test-method signature="areaFParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="areaFParameterDefinition" description="Implements Abstract Test 64 (/conf/edr/rc-f-definition)" data-provider="areaCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="25" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /area, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- areaFParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="areaParameternameParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="areaParameternameParameterDefinition" description="Implements Abstract Test 60 (/conf/collections/REQ_rc-parameter-name-definition)" data-provider="areaCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="22" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /area, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- areaParameternameParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="areaZParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="areaZParameterDefinition" description="Implements Abstract Test 56 (/conf/edr/rc-z-definition)" data-provider="areaCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="24" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /area, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- areaZParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.AreaCollections@3758c692]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.collections.AreaCollections -->
+      <class name="org.opengis.cite.ogcapiedr10.collections.TrajectoryCollections">
+        <test-method is-config="true" signature="requirementClasses(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.TrajectoryCollections@5a882f9d]" started-at="2026-12-07T13:36:12 UTC" name="requirementClasses" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requirementClasses -->
+        <test-method is-config="true" signature="retrieveApiModel(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.TrajectoryCollections@5a882f9d]" started-at="2026-12-07T13:36:12 UTC" name="retrieveApiModel" finished-at="2026-12-07T13:36:12 UTC" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveApiModel -->
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.TrajectoryCollections@5a882f9d]" started-at="2026-12-07T13:36:12 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="noOfCollections(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.TrajectoryCollections@5a882f9d]" started-at="2026-12-07T13:36:12 UTC" name="noOfCollections" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noOfCollections -->
+        <test-method is-config="true" signature="retrieveRequiredInformationFromTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.TrajectoryCollections@5a882f9d]" started-at="2026-12-07T13:36:12 UTC" name="retrieveRequiredInformationFromTestContext" finished-at="2026-12-07T13:36:12 UTC" duration-ms="6" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveRequiredInformationFromTestContext -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.collections.TrajectoryCollections -->
+      <class name="org.opengis.cite.ogcapiedr10.collections.LocationsCollections">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="retrieveRequiredInformationFromTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="retrieveRequiredInformationFromTestContext" finished-at="2026-12-07T13:36:10 UTC" duration-ms="6" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveRequiredInformationFromTestContext -->
+        <test-method is-config="true" signature="noOfCollections(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="noOfCollections" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noOfCollections -->
+        <test-method is-config="true" signature="requirementClasses(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="requirementClasses" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requirementClasses -->
+        <test-method is-config="true" signature="retrieveApiModel(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="retrieveApiModel" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveApiModel -->
+        <test-method signature="locationsCrsParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="locationsCrsParameterDefinition" description="Implements Abstract Test 143 (/conf/edr/REQ_rc-crs-definition)" data-provider="locationsCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="40" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /locations, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationsCrsParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="locationsDateTimeParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="locationsDateTimeParameterDefinition" description="Implements Abstract Test 139 (/conf/core/datetime-definition)" data-provider="locationsCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="28" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /locations, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationsDateTimeParameterDefinition -->
+        <test-method signature="locationsFParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="locationsFParameterDefinition" description="Abstract Test 145 (/conf/edr/rc-f-definition)" data-provider="locationsCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="27" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /locations, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationsFParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="locationsParameternameParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="locationsParameternameParameterDefinition" description="Implements Abstract Test 141 (/conf/collections/REQ_rc-parameter-name-definition)" data-provider="locationsCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="27" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /locations, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- locationsParameternameParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.LocationsCollections@40f4347b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.collections.LocationsCollections -->
+      <class name="org.opengis.cite.ogcapiedr10.queries.QueryCollections">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:10 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:10 UTC" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="noOfCollections(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:10 UTC" name="noOfCollections" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noOfCollections -->
+        <test-method signature="validateAreaQueryUsingParameters(java.lang.Object)[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:10 UTC" name="validateAreaQueryUsingParameters" description="Implements Abstract Test 53 (/conf/area), Abstract Test 55 (/conf/edr/rc-coords-response), Abstract Test 57 (/conf/edr/rc-z-response),  Abstract Test 59 (/conf/core/datetime-response),  Abstract Test 61 (/conf/edr/rc-parameter-name-response), Abstract Test 63 (/conf/edr/REQ_rc-crs-response), Abstract Test 65 (/conf/collections/rc-f-response)" data-provider="collectionIDs" finished-at="2026-12-07T13:36:10 UTC" duration-ms="84" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                [focal-follow-points, transect-sections, plant-resources, weather-stations, weather-forecast, habitat-features, butterfly-observations, sensor-stations, observation-hexgrid, transects, weather-grid, sta-datastreams]
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              Cannot invoke "java.util.List.size()" because "outputFormatList" is null
+            </message>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+          </reporter-output>
+          <attributes>
+            <attribute name="request">
+              Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/butterfly-observations
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/focal-follow-points
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/transect-sections
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/plant-resources
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/weather-stations
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+
+            </attribute> <!-- request -->
+            <attribute name="response">
+              HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:10 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 4088
+
+{
+    "id": "butterfly-observations",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/items?f=csv"
+        }
+    ],
+    "title": "Butterfly observations",
+    "description": "Butterfly records with the taxon as recorded (taxon_*) and as validated (effective_*)",
+    "keywords": [
+        "butterflies",
+        "observations"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+            "interval": [
+                [
+                    "2026-03-01T00:00:00+00:00",
+                    "2026-12-31T23:59:59+00:00"
+                ]
+            ]
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:10 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 3910
+
+{
+    "id": "focal-follow-points",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/items?f=csv"
+        }
+    ],
+    "title": "Focal follow positions",
+    "description": "Positions of followed butterflies as points with their time, for animation; raw, with accuracy and method",
+    "keywords": [
+        "butterflies",
+        "focal follow",
+        "trajectory",
+        "movement"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:10 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 3815
+
+{
+    "id": "transect-sections",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/items?f=csv"
+        }
+    ],
+    "title": "Transect sections",
+    "description": "Numbered sections of each transect, with habitat and management type",
+    "keywords": [
+        "transects",
+        "sections",
+        "habitat"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:10 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 4033
+
+{
+    "id": "plant-resources",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/items?f=csv"
+        }
+    ],
+    "title": "Plant records",
+    "description": "Host and nectar plants as points or patch polygons, with their role, abundance and state",
+    "keywords": [
+        "butterflies",
+        "plants",
+        "host plants",
+        "nectar"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+            "interval": [
+                [
+                    "2026-03-01T00:00:00+00:00",
+                    "2026-12-31T23:59:59+00:00"
+                ]
+            ]
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:10 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 7029
+
+{
+    "id": "weather-stations",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "items query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/items?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "items query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/items?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "locations query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/locations?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "locations query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/locations?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "cube query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/cube?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "cube query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/cube?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "area query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/area?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "area query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/area?f=html"
+        }
+    ],
+    "title": "Weather at the stations (EDR)",
+    "description": "Air temperature, relative humidity, wind speed and solar radiation at the stations (simulated values)",
+    "keywords": [
+        "weather",
+        "sensors",
+        "sensorthings",
+        "edr",
+        "microclimate",
+        "simulated"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "data_queries": {
+        "items": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/items",
+                "rel": "data",
+                "variables": {
+                    "query_type": "items"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        },
+        "locations": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/locations",
+                "rel": "data",
+                "variables": {
+                    "query_type": "locations"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        },
+        "cube": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/cube",
+                "rel": "data",
+                "variables": {
+                    "query_type": "cube"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        },
+        "area": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/area",
+                "rel": "data",
+                "variables": {
+                    "query_type": "area"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        }
+    },
+    "parameter_names": {
+        "1": {
+            "id": "1",
+            "type": "Parameter",
+            "name": "Air temperature",
+            "observedProperty": {
+                "id": "1",
+                "label": {
+                    "en": "Air temperature"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "°C",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "2": {
+            "id": "2",
+            "type": "Parameter",
+            "name": "Relative humidity",
+            "observedProperty": {
+                "id": "2",
+                "label": {
+                    "en": "Relative humidity"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "%",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "3": {
+            "id": "3",
+            "type": "Parameter",
+            "name": "Wind speed",
+            "observedProperty": {
+                "id": "3",
+                "label": {
+                    "en": "Wind speed"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "m/s",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "4": {
+            "id": "4",
+            "type": "Parameter",
+            "name": "Global solar radiation",
+            "observedProperty": {
+                "id": "4",
+                "label": {
+                    "en": "Global solar radiation"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "W/m²",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        }
+    }
+}
+
+            </attribute> <!-- response -->
+          </attributes>
+        </test-method> <!-- validateAreaQueryUsingParameters -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="validateCoordsQueryParameters(java.lang.Object)[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:10 UTC" name="validateCoordsQueryParameters" description="Implements Abstract Test 35 (/conf/position),Abstract Test 36 (/conf/position), Abstract Test 51 (/conf/area), Abstract Test 52 (/conf/area), Abstract Test 83 (/conf/trajectory), Abstract Test 101 (/conf/corridor)" data-provider="collectionIDs" finished-at="2026-12-07T13:36:11 UTC" duration-ms="387" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [focal-follow-points, transect-sections, plant-resources, weather-stations, weather-forecast, habitat-features, butterfly-observations, sensor-stations, observation-hexgrid, transects, weather-grid, sta-datastreams]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateCoordsQueryParameters -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:11 UTC" name="clearMessages" finished-at="2026-12-07T13:36:11 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="validateCorridorQueryUsingParameters(java.lang.Object)[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:11 UTC" name="validateCorridorQueryUsingParameters" description="Implements Abstract Test 115 (/conf/corridor), Abstract Test 117 (/conf/edr/rc-coords-response), Abstract Test 119 (/conf/collections/REQ_rc-corridor-width-response), Abstract Test 121 (/conf/collections/REQ_rc-corridor-height-response), Abstract Test 123 (/conf/collections/REQ_rc-width-units-response), Abstract Test 125 (/conf/collections/rc-height-units-response),  Abstract Test 127 (/conf/edr/rc-parameter-name-response), Abstract Test 129 (/conf/edr/REQ_rc-crs-response), Abstract Test 131 (/conf/collections/rc-f-response)" data-provider="collectionIDs" finished-at="2026-12-07T13:36:11 UTC" duration-ms="170" status="SKIP">
+          <params>
+            <param index="0">
+              <value>
+                [focal-follow-points, transect-sections, plant-resources, weather-stations, weather-forecast, habitat-features, butterfly-observations, sensor-stations, observation-hexgrid, transects, weather-grid, sta-datastreams]
+              </value>
+            </param>
+          </params>
+          <exception class="org.testng.SkipException">
+            <message>
+              None of the collections support this query type. Increase the number of collections to parse.
+            </message>
+          </exception> <!-- org.testng.SkipException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateCorridorQueryUsingParameters -->
+        <test-method signature="validateNoQueryParameters(java.lang.Object)[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:11 UTC" name="validateNoQueryParameters" description="Implements Abstract Test 34 (/conf/position), Abstract Test 50 (/conf/area), Abstract Test 66 (/conf/cube), Abstract Test 82 (/conf/trajectory), Abstract Test 100 (/conf/corridor), Abstract Test 136 (/conf/locations) " data-provider="collectionIDs" finished-at="2026-12-07T13:36:11 UTC" duration-ms="470" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                [focal-follow-points, transect-sections, plant-resources, weather-stations, weather-forecast, habitat-features, butterfly-observations, sensor-stations, observation-hexgrid, transects, weather-grid, sta-datastreams]
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateNoQueryParameters -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:11 UTC" name="clearMessages" finished-at="2026-12-07T13:36:11 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="validatePositionQueryUsingParameters(java.lang.Object)[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:11 UTC" name="validatePositionQueryUsingParameters" description="Implements Abstract Test 37 (/conf/position), Abstract Test 39 (/conf/edr/rc-coords-response), Abstract Test 41 (/conf/edr/rc-z-response),  Abstract Test 43 (/conf/core/datetime-response),  Abstract Test 45 (/conf/edr/rc-parameter-name-response), Abstract Test 47 (/conf/edr/REQ_rc-crs-response), Abstract Test 49 (/conf/collections/rc-f-response)" data-provider="collectionIDs" finished-at="2026-12-07T13:36:12 UTC" duration-ms="157" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                [focal-follow-points, transect-sections, plant-resources, weather-stations, weather-forecast, habitat-features, butterfly-observations, sensor-stations, observation-hexgrid, transects, weather-grid, sta-datastreams]
+              </value>
+            </param>
+          </params>
+          <exception class="java.lang.NullPointerException">
+            <message>
+              Cannot invoke "java.util.List.size()" because "outputFormatList" is null
+            </message>
+          </exception> <!-- java.lang.NullPointerException -->
+          <reporter-output>
+          </reporter-output>
+          <attributes>
+            <attribute name="request">
+              Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/butterfly-observations
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/focal-follow-points
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/transect-sections
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/plant-resources
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/weather-stations
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/sensor-stations
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/transects
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+Request method:GET
+Request URI:http://pygeoapi-cite:5000/ogc/collections/weather-grid
+Proxy:&lt;none&gt;
+Request params:&lt;none&gt;
+Query params:&lt;none&gt;
+Form params:&lt;none&gt;
+Path params:&lt;none&gt;
+Headers:Accept=application/json, application/javascript, text/javascript, text/json
+Cookies:&lt;none&gt;
+Multiparts:&lt;none&gt;
+Body:&lt;none&gt;
+
+            </attribute> <!-- request -->
+            <attribute name="response">
+              HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:11 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 4088
+
+{
+    "id": "butterfly-observations",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/butterfly-observations/items?f=csv"
+        }
+    ],
+    "title": "Butterfly observations",
+    "description": "Butterfly records with the taxon as recorded (taxon_*) and as validated (effective_*)",
+    "keywords": [
+        "butterflies",
+        "observations"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+            "interval": [
+                [
+                    "2026-03-01T00:00:00+00:00",
+                    "2026-12-31T23:59:59+00:00"
+                ]
+            ]
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:12 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 3910
+
+{
+    "id": "focal-follow-points",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/focal-follow-points/items?f=csv"
+        }
+    ],
+    "title": "Focal follow positions",
+    "description": "Positions of followed butterflies as points with their time, for animation; raw, with accuracy and method",
+    "keywords": [
+        "butterflies",
+        "focal follow",
+        "trajectory",
+        "movement"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:12 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 3815
+
+{
+    "id": "transect-sections",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transect-sections/items?f=csv"
+        }
+    ],
+    "title": "Transect sections",
+    "description": "Numbered sections of each transect, with habitat and management type",
+    "keywords": [
+        "transects",
+        "sections",
+        "habitat"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:12 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 4033
+
+{
+    "id": "plant-resources",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/plant-resources/items?f=csv"
+        }
+    ],
+    "title": "Plant records",
+    "description": "Host and nectar plants as points or patch polygons, with their role, abundance and state",
+    "keywords": [
+        "butterflies",
+        "plants",
+        "host plants",
+        "nectar"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+            "interval": [
+                [
+                    "2026-03-01T00:00:00+00:00",
+                    "2026-12-31T23:59:59+00:00"
+                ]
+            ]
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:12 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 7029
+
+{
+    "id": "weather-stations",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "items query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/items?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "items query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/items?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "locations query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/locations?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "locations query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/locations?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "cube query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/cube?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "cube query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/cube?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "area query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/area?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "area query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/area?f=html"
+        }
+    ],
+    "title": "Weather at the stations (EDR)",
+    "description": "Air temperature, relative humidity, wind speed and solar radiation at the stations (simulated values)",
+    "keywords": [
+        "weather",
+        "sensors",
+        "sensorthings",
+        "edr",
+        "microclimate",
+        "simulated"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "data_queries": {
+        "items": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/items",
+                "rel": "data",
+                "variables": {
+                    "query_type": "items"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        },
+        "locations": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/locations",
+                "rel": "data",
+                "variables": {
+                    "query_type": "locations"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        },
+        "cube": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/cube",
+                "rel": "data",
+                "variables": {
+                    "query_type": "cube"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        },
+        "area": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-stations/area",
+                "rel": "data",
+                "variables": {
+                    "query_type": "area"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        }
+    },
+    "parameter_names": {
+        "1": {
+            "id": "1",
+            "type": "Parameter",
+            "name": "Air temperature",
+            "observedProperty": {
+                "id": "1",
+                "label": {
+                    "en": "Air temperature"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "°C",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "2": {
+            "id": "2",
+            "type": "Parameter",
+            "name": "Relative humidity",
+            "observedProperty": {
+                "id": "2",
+                "label": {
+                    "en": "Relative humidity"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "%",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "3": {
+            "id": "3",
+            "type": "Parameter",
+            "name": "Wind speed",
+            "observedProperty": {
+                "id": "3",
+                "label": {
+                    "en": "Wind speed"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "m/s",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "4": {
+            "id": "4",
+            "type": "Parameter",
+            "name": "Global solar radiation",
+            "observedProperty": {
+                "id": "4",
+                "label": {
+                    "en": "Global solar radiation"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "W/m²",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        }
+    }
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:12 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 3839
+
+{
+    "id": "sensor-stations",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/sensor-stations/items?f=csv"
+        }
+    ],
+    "title": "Sensor stations",
+    "description": "Simulated microclimate stations as points, with their habitat type and whether they are in use",
+    "keywords": [
+        "sensors",
+        "stations",
+        "microclimate",
+        "simulated"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:12 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 3892
+
+{
+    "id": "observation-hexgrid",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/observation-hexgrid/items?f=csv"
+        }
+    ],
+    "title": "Observation hexagons",
+    "description": "Observations, individuals, species, nectaring and reproductive records per 100 m hexagon",
+    "keywords": [
+        "butterflies",
+        "observations",
+        "hexagon grid",
+        "density"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:12 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 3684
+
+{
+    "id": "transects",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects/schema?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+            "title": "Schema of collection in HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects/schema?f=html"
+        },
+        {
+            "type": "application/schema+json",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects/queryables?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+            "title": "Queryables for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects/queryables?f=html"
+        },
+        {
+            "type": "application/geo+json",
+            "rel": "items",
+            "title": "Items as GeoJSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects/items?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "items",
+            "title": "Items as RDF (GeoJSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects/items?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "items",
+            "title": "Items as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects/items?f=html"
+        },
+        {
+            "type": "text/csv; charset=utf-8",
+            "rel": "items",
+            "title": "Items as CSV",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/transects/items?f=csv"
+        }
+    ],
+    "title": "Transects",
+    "description": "Monitored butterfly transect routes, one line per transect",
+    "keywords": [
+        "transects",
+        "monitoring"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        }
+    },
+    "itemType": "feature",
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+}
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 07 Dec 2026 13:36:12 GMT
+Connection: keep-alive
+Content-Type: application/json
+X-Powered-By: pygeoapi 0.24.0
+Content-Language: en-US
+Content-Length: 5635
+
+{
+    "id": "weather-grid",
+    "links": [
+        {
+            "type": "application/json",
+            "rel": "root",
+            "title": "The landing page of this server as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "root",
+            "title": "The landing page of this server as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc?f=html"
+        },
+        {
+            "type": "application/json",
+            "rel": "self",
+            "title": "This document as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid?f=json"
+        },
+        {
+            "type": "application/ld+json",
+            "rel": "alternate",
+            "title": "This document as RDF (JSON-LD)",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid?f=jsonld"
+        },
+        {
+            "type": "text/html",
+            "rel": "alternate",
+            "title": "This document as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "position query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid/position?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "position query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid/position?f=html"
+        },
+        {
+            "type": "application/vnd.cov+json",
+            "rel": "data",
+            "title": "cube query for this collection as JSON",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid/cube?f=json"
+        },
+        {
+            "type": "text/html",
+            "rel": "data",
+            "title": "cube query for this collection as HTML",
+            "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid/cube?f=html"
+        }
+    ],
+    "title": "Weather grid (EDR)",
+    "description": "Hourly air temperature, relative humidity, wind speed and solar radiation on a grid over one project, interpolated from its simulated stations (doubly synthetic)",
+    "keywords": [
+        "weather",
+        "grid",
+        "netcdf",
+        "edr",
+        "simulated"
+    ],
+    "extent": {
+        "spatial": {
+            "bbox": [
+                [
+                    -25,
+                    34,
+                    45,
+                    72
+                ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+            "interval": [
+                [
+                    "2026-04-30T22:00:00+00:00",
+                    "2026-08-31T21:00:00+00:00"
+                ]
+            ]
+        }
+    },
+    "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    ],
+    "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+    "data_queries": {
+        "position": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid/position",
+                "rel": "data",
+                "variables": {
+                    "query_type": "position"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        },
+        "cube": {
+            "link": {
+                "href": "http://pygeoapi-cite:5000/ogc/collections/weather-grid/cube",
+                "rel": "data",
+                "variables": {
+                    "query_type": "cube"
+                },
+                "type": "application/vnd.cov+json"
+            }
+        }
+    },
+    "parameter_names": {
+        "rsds": {
+            "id": "rsds",
+            "type": "Parameter",
+            "name": "Global solar radiation",
+            "observedProperty": {
+                "id": "rsds",
+                "label": {
+                    "en": "Global solar radiation"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "W m-2",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "tas": {
+            "id": "tas",
+            "type": "Parameter",
+            "name": "Air temperature",
+            "observedProperty": {
+                "id": "tas",
+                "label": {
+                    "en": "Air temperature"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "degC",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "hurs": {
+            "id": "hurs",
+            "type": "Parameter",
+            "name": "Relative humidity",
+            "observedProperty": {
+                "id": "hurs",
+                "label": {
+                    "en": "Relative humidity"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "%",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        },
+        "wind_speed": {
+            "id": "wind_speed",
+            "type": "Parameter",
+            "name": "Wind speed",
+            "observedProperty": {
+                "id": "wind_speed",
+                "label": {
+                    "en": "Wind speed"
+                }
+            },
+            "unit": {
+                "symbol": {
+                    "value": "m s-1",
+                    "type": "http://www.opengis.net/def/uom/UCUM/"
+                }
+            }
+        }
+    }
+}
+
+            </attribute> <!-- response -->
+          </attributes>
+        </test-method> <!-- validatePositionQueryUsingParameters -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:11 UTC" name="clearMessages" finished-at="2026-12-07T13:36:11 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="validateTrajectoryQueryUsingParameters(java.lang.Object)[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:12 UTC" name="validateTrajectoryQueryUsingParameters" description="Implements Abstract Test 91 (/conf/trajectory), Abstract Test 93 (/conf/edr/rc-coords-response),  Abstract Test 95 (/conf/edr/rc-parameter-name-response), Abstract Test 97 (/conf/edr/REQ_rc-crs-response), Abstract Test 99 (/conf/collections/rc-f-response)" data-provider="collectionIDs" finished-at="2026-12-07T13:36:12 UTC" duration-ms="200" status="SKIP">
+          <params>
+            <param index="0">
+              <value>
+                [focal-follow-points, transect-sections, plant-resources, weather-stations, weather-forecast, habitat-features, butterfly-observations, sensor-stations, observation-hexgrid, transects, weather-grid, sta-datastreams]
+              </value>
+            </param>
+          </params>
+          <exception class="org.testng.SkipException">
+            <message>
+              None of the collections support this query type. Increase the number of collections to parse.
+            </message>
+          </exception> <!-- org.testng.SkipException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateTrajectoryQueryUsingParameters -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.queries.QueryCollections@2c37f323]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.queries.QueryCollections -->
+      <class name="org.opengis.cite.ogcapiedr10.collections.PositionCollections">
+        <test-method is-config="true" signature="retrieveRequiredInformationFromTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="retrieveRequiredInformationFromTestContext" finished-at="2026-12-07T13:36:12 UTC" duration-ms="8" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveRequiredInformationFromTestContext -->
+        <test-method is-config="true" signature="noOfCollections(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="noOfCollections" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noOfCollections -->
+        <test-method is-config="true" signature="retrieveApiModel(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="retrieveApiModel" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveApiModel -->
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="requirementClasses(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="requirementClasses" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requirementClasses -->
+        <test-method signature="positionCoordsParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="positionCoordsParameterDefinition" description="Implements Abstract Test 36 (/conf/edr/rc-coords-definition)" data-provider="positionCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="37" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /position, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- positionCoordsParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="positionCrsParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="positionCrsParameterDefinition" description="Implements Abstract Test 46 (/conf/edr/REQ_rc-crs-definition)" data-provider="positionCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="33" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /position, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- positionCrsParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="positionDateTimeParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="positionDateTimeParameterDefinition" description="Implements Abstract Test 42 (/conf/core/datetime-definition)" data-provider="positionCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="28" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /position, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- positionDateTimeParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="positionFParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="positionFParameterDefinition" description="Implements Abstract Test 48 (/conf/edr/rc-f-definition)" data-provider="positionCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="30" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /position, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- positionFParameterDefinition -->
+        <test-method signature="positionParameternameParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="positionParameternameParameterDefinition" description="Implements Abstract Test 44 (/conf/collections/REQ_rc-parameter-name-definition)" data-provider="positionCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="27" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /position, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- positionParameternameParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="positionZParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.PositionCollections@1ef0fcb8]" started-at="2026-12-07T13:36:12 UTC" name="positionZParameterDefinition" description="Abstract Test 40 (/conf/edr/rc-z-definition)" data-provider="positionCollectionPaths" finished-at="2026-12-07T13:36:12 UTC" duration-ms="29" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /position, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- positionZParameterDefinition -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.collections.PositionCollections -->
+      <class name="org.opengis.cite.ogcapiedr10.collections.CorridorCollections">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CorridorCollections@1747c8dc]" started-at="2026-12-07T13:36:12 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="noOfCollections(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CorridorCollections@1747c8dc]" started-at="2026-12-07T13:36:12 UTC" name="noOfCollections" finished-at="2026-12-07T13:36:12 UTC" duration-ms="1" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noOfCollections -->
+        <test-method is-config="true" signature="requirementClasses(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CorridorCollections@1747c8dc]" started-at="2026-12-07T13:36:12 UTC" name="requirementClasses" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requirementClasses -->
+        <test-method is-config="true" signature="retrieveApiModel(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CorridorCollections@1747c8dc]" started-at="2026-12-07T13:36:12 UTC" name="retrieveApiModel" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveApiModel -->
+        <test-method is-config="true" signature="retrieveRequiredInformationFromTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CorridorCollections@1747c8dc]" started-at="2026-12-07T13:36:12 UTC" name="retrieveRequiredInformationFromTestContext" finished-at="2026-12-07T13:36:12 UTC" duration-ms="7" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveRequiredInformationFromTestContext -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.collections.CorridorCollections -->
+      <class name="org.opengis.cite.ogcapiedr10.collections.CubeCollections">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="retrieveRequiredInformationFromTestContext(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="retrieveRequiredInformationFromTestContext" finished-at="2026-12-07T13:36:10 UTC" duration-ms="5" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveRequiredInformationFromTestContext -->
+        <test-method is-config="true" signature="noOfCollections(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="noOfCollections" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noOfCollections -->
+        <test-method is-config="true" signature="retrieveApiModel(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="retrieveApiModel" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- retrieveApiModel -->
+        <test-method is-config="true" signature="requirementClasses(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="requirementClasses" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@6c5fe16f
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- requirementClasses -->
+        <test-method signature="cubeBboxParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="cubeBboxParameterDefinition" description="Implements Abstract Test 70 (/conf/edr/rc-coords-definition)" data-provider="cubeCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="24" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /cube, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cubeBboxParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="cubeCrsParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="cubeCrsParameterDefinition" description="Implements Abstract Test 78 (/conf/edr/REQ_rc-crs-definition)" data-provider="cubeCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="25" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /cube, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cubeCrsParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="cubeDateTimeParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="cubeDateTimeParameterDefinition" description="Implements Abstract Test 74 (/conf/core/datetime-definition)" data-provider="cubeCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="25" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /cube, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cubeDateTimeParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="cubeFParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="cubeFParameterDefinition" description="Implements Abstract Test 80 (/conf/edr/rc-f-definition)" data-provider="cubeCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="23" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /cube, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cubeFParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="cubeParameternameParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="cubeParameternameParameterDefinition" description="Implements 76 (/conf/collections/REQ_rc-parameter-name-definition)" data-provider="cubeCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="24" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /cube, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cubeParameternameParameterDefinition -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="clearMessages" finished-at="2026-12-07T13:36:10 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method signature="cubeZParameterDefinition(org.opengis.cite.ogcapiedr10.openapi3.TestPoint)[pri:0, instance:org.opengis.cite.ogcapiedr10.collections.CubeCollections@1bd7d79b]" started-at="2026-12-07T13:36:10 UTC" name="cubeZParameterDefinition" description="Implements VerticalLevel check of Abstract Test 69 (/conf/cube)" data-provider="cubeCollectionPaths" finished-at="2026-12-07T13:36:10 UTC" duration-ms="24" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                Server URL: http://pygeoapi-cite:5000/ogc , Path: /cube, Replacements: {}
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cubeZParameterDefinition -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.collections.CubeCollections -->
+    </test> <!-- Collections -->
+    <test started-at="2026-12-07T13:36:12 UTC" name="JSON" finished-at="2026-12-07T13:36:12 UTC" duration-ms="112">
+      <class name="org.opengis.cite.ogcapiedr10.encodings.json.JSONEncoding">
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.json.JSONEncoding@18902165]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.json.JSONEncoding@18902165]" started-at="2026-12-07T13:36:12 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@945effb
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method signature="validateResponseForJSON()[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.json.JSONEncoding@18902165]" started-at="2026-12-07T13:36:12 UTC" name="validateResponseForJSON" description="Implements Abstract Test 18 (/conf/json/definition), Abstract Test 19 (/conf/json/content)" finished-at="2026-12-07T13:36:12 UTC" duration-ms="111" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateResponseForJSON -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.encodings.json.JSONEncoding -->
+    </test> <!-- JSON -->
+    <test started-at="2026-12-07T13:36:12 UTC" name="GeoJSON" finished-at="2026-12-07T13:36:12 UTC" duration-ms="1">
+      <class name="org.opengis.cite.ogcapiedr10.encodings.geojson.GeoJSONEncoding">
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.geojson.GeoJSONEncoding@192a97b4]" started-at="2026-12-07T13:36:12 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@58df3f13
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method signature="validateResponseForGeoJSON(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.geojson.GeoJSONEncoding@192a97b4]" started-at="2026-12-07T13:36:12 UTC" name="validateResponseForGeoJSON" description="Implements Abstract Test 20 (/conf/geojson/definition), Abstract Test 21 (/conf/geojson/content)" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="SKIP">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@58df3f13
+              </value>
+            </param>
+          </params>
+          <exception class="org.testng.SkipException">
+            <message>
+              Requirements class http://www.opengis.net/spec/ogcapi-edr-1/1.0/conf/geojson not implemented.
+            </message>
+          </exception> <!-- org.testng.SkipException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateResponseForGeoJSON -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.geojson.GeoJSONEncoding@192a97b4]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.encodings.geojson.GeoJSONEncoding -->
+    </test> <!-- GeoJSON -->
+    <test started-at="2026-12-07T13:36:12 UTC" name="EDRGeoJSON" finished-at="2026-12-07T13:36:12 UTC" duration-ms="1">
+      <class name="org.opengis.cite.ogcapiedr10.SuitePreconditions">
+        <test-method is-config="true" signature="verifyTestSubject()[pri:0, instance:org.opengis.cite.ogcapiedr10.SuitePreconditions@135dc9c0]" started-at="2026-12-07T13:36:09 UTC" name="verifyTestSubject" finished-at="2026-12-07T13:36:09 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyTestSubject -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.SuitePreconditions -->
+      <class name="org.opengis.cite.ogcapiedr10.encodings.edrgeojson.EDRGeoJSONEncoding">
+        <test-method signature="validateResponseForEDRGeoJSON(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.edrgeojson.EDRGeoJSONEncoding@3ddbe338]" started-at="2026-12-07T13:36:12 UTC" name="validateResponseForEDRGeoJSON" description="Implements Abstract Test 22 (/conf/edr-geojson/definition), Abstract Test 23 (/conf/edr-geojson/content)" finished-at="2026-12-07T13:36:12 UTC" duration-ms="1" status="SKIP">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@746fd509
+              </value>
+            </param>
+          </params>
+          <exception class="org.testng.SkipException">
+            <message>
+              Requirements class http://www.opengis.net/spec/ogcapi-edr-1/1.0/req/edr-geojson not implemented.
+            </message>
+          </exception> <!-- org.testng.SkipException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateResponseForEDRGeoJSON -->
+        <test-method is-config="true" signature="initCommonFixture(org.testng.ITestContext)[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.edrgeojson.EDRGeoJSONEncoding@3ddbe338]" started-at="2026-12-07T13:36:12 UTC" name="initCommonFixture" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                org.testng.TestRunner@746fd509
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initCommonFixture -->
+        <test-method is-config="true" signature="clearMessages()[pri:0, instance:org.opengis.cite.ogcapiedr10.encodings.edrgeojson.EDRGeoJSONEncoding@3ddbe338]" started-at="2026-12-07T13:36:12 UTC" name="clearMessages" finished-at="2026-12-07T13:36:12 UTC" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearMessages -->
+      </class> <!-- org.opengis.cite.ogcapiedr10.encodings.edrgeojson.EDRGeoJSONEncoding -->
+    </test> <!-- EDRGeoJSON -->
+  </suite> <!-- ogcapi-edr10-1.3 -->
+</testng-results>

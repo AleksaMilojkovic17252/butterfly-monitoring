@@ -1,0 +1,23 @@
+type: object
+required:
+  - temporalProperties
+properties:
+  temporalProperties:
+    oneOf:
+      - $ref: "https://schemas.opengis.net/movingfeatures/1.0/MF-JSON_Prism.schema.json#/definitions/temporalProperties"
+      - type: array
+        items:
+          $ref: "temporalProperty.yaml"
+  links:
+    type: array
+    items:
+      $ref: 'https://schemas.opengis.net/ogcapi/features/part1/1.0/openapi/schemas/link.yaml'
+  timeStamp:
+    type: string
+    format: date-time
+  numberMatched:
+    type: integer
+    minimum: 0
+  numberReturned:
+    type: integer
+    minimum: 0
