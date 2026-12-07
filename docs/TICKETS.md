@@ -131,7 +131,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T091 | [#108](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/108) | Behaviour events on trajectories | P2 | should | T053, T088, T089 | 1.5 d | done |
 | T092 | [#109](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/109) | Moving Features API: service and collections | P2 | must | T087, T088 | 2 d | done |
 | T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | done |
-| T094 | [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) | Trajectory display | P2 | must | T090, T093 | 2 d | todo |
+| T094 | [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) | Trajectory display | P2 | must | T090, T093 | 2 d | done |
 | T095 | [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) | Interoperability and conformance evaluation of SensorThings, EDR and Moving Features | P2 | must | T083, T094 | 2.5 d | todo |
 | T096 | [#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) | PostGIS vs MobilityDB comparison | P2 | must | T087, T088 | 1.5 d | todo |
 | T097 | [#114](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/114) | Standards comparison write-up | P2 | must | T095 | 1 d | todo |
@@ -1924,14 +1924,16 @@ Notes: behaviour tproperty needs T091
 Note (T093, 2026-12-07): built as D-138; paths, parameters and curl lines in `docs/setup/ogc-access.md`. Changed with the developer's agreement: `speed` is `Step`, not linear; `datetime` alone selects and **`subTrajectory=true`** cuts with `atTime` (D-131.7); `accuracy_m` and `method` were added; conformance stays as it was, with no Moving Features class (D-131.2). Criterion 4's "in a test" is a throwaway script, not a committed test (D-021): 243 features, 0 failures against the official schema, with the three gaps of that schema in D-138.9. Also checked on the dev data with DRF's `APIClient`: 401, 403, 404, 400, every track and `speed` against SQL, cutting, `leaf`, paging, and `behaviour` against the events. The developer then tried it and confirmed that it works (2026-12-07).
 
 ### T094 · Trajectory display
-[#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) · E14 · P2 · must · labels: `mobile`, `ogc`, `must` · implements F60 · est. 2 d · **todo**
+[#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) · E14 · P2 · must · labels: `mobile`, `ogc`, `must` · implements F60 · est. 2 d · **done**
 
 Depends on: T090, T093
 
-- [ ] **App:** a focal-follow detail screen with the path polyline coloured by speed, event markers, and a **time slider** moving a marker along the path (interpolated locally from points). The map layer "Focal follows" is added to T059.
-- [ ] **QGIS:** view `geo.focal_follow_points` (point, time, session, method) as a pygeoapi Features collection, animated with the Temporal Controller. Screenshots for the thesis.
-- [ ] **MF client:** load `/ogc-mf/` or `/api/v1/mf/` in an MF-API-capable client, for example STINUUM (used in the FOSS4G 2026 MF workshop; VERIFY setup), or a small Leaflet/MapLibre page in `evaluation/mf-viewer/` that reads `tgsequence`.
-- [ ] Recorded results feed T095.
+- [x] **App:** a focal-follow detail screen with the path polyline coloured by speed, event markers, and a **time slider** moving a marker along the path (interpolated locally from points). The map layer "Focal follows" is added to T059.
+- [x] **QGIS:** view `geo.focal_follow_points` (point, time, session, method) as a pygeoapi Features collection, animated with the Temporal Controller. Screenshots for the thesis.
+- [x] **MF client:** load `/ogc-mf/` or `/api/v1/mf/` in an MF-API-capable client, for example STINUUM (used in the FOSS4G 2026 MF workshop; VERIFY setup), or a small Leaflet/MapLibre page in `evaluation/mf-viewer/` that reads `tgsequence`.
+- [x] Recorded results feed T095.
+
+Note (T094, 2026-12-07): built as D-139; QGIS steps in `docs/setup/ogc-access.md`, viewer in `evaluation/mf-viewer/`. The developer ran the app on the phone and reported that it works (map layer, popup and Open, speed colours, events, slider, play, the trash icon and Done), took screenshots of the QGIS Temporal Controller (`evaluation/interop/qgis/06-focal-follow-*.png`) and ran the viewer on both collections (its README, Results: these and the screenshots are for T095). Also checked: the view and collection from inside the Docker network (154 positions, the `datetime` filter) and 401 without a credential through nginx; a run of `scripts/ogc-smoke.sh` with the new collection is not recorded. STINUUM was only read about (D-139.10). No criterion asks only for tests or CI.
 
 ### T095 · Interoperability and conformance evaluation of SensorThings, EDR and Moving Features
 [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) · E15 · P2 · must · labels: `evaluation`, `ogc`, `must` · implements F61 · est. 2.5 d · **todo**

@@ -71,8 +71,8 @@ first_id=$(jq -r .id <<<"$first")
 day=$(jq -r '.properties.observed_at[:10]' <<<"$first")
 
 echo "== Collections"
-expect "the eight collections, no skeleton" \
-  '[.collections[].id] | (contains(["transects", "transect-sections", "butterfly-observations", "plant-resources", "habitat-features", "observation-hexgrid", "sensor-stations", "sta-datastreams"]) and index("skeleton-pings") == null)' \
+expect "the nine collections, no skeleton" \
+  '[.collections[].id] | (contains(["transects", "transect-sections", "butterfly-observations", "plant-resources", "habitat-features", "observation-hexgrid", "sensor-stations", "sta-datastreams", "focal-follow-points"]) and index("skeleton-pings") == null)' \
   "$base/collections"
 expect "observations have spatial and temporal extents" \
   '.extent.spatial.bbox[0] != null and .extent.temporal.interval[0][0] != null' \

@@ -64,6 +64,27 @@ use **Basic** with the admin's email and password.
 
 Checked in QGIS 4.2.3 (T069): the API Header configuration connects and lists the collections. With a wrong or revoked token, QGIS answers nginx's Basic challenge by asking for a username and password; an admin's email and password then work.
 
+### Focal follows in time (T094)
+
+The collection `focal-follow-points` has one point per recorded position of a focal follow, with its time
+(`recorded_at`), `session_id`, `method`, `accuracy_m`, species and label. The positions are raw: also those too
+inaccurate for the trajectory (D-134.4).
+
+1. Through the same OGC API – Features connection, add `focal-follow-points`. Add the OpenStreetMap layer
+   (Browser → XYZ Tiles) below it.
+2. To show one follow: right-click the layer → **Filter…** → `"session_id" = '<uuid>'` (the attribute table lists
+   the ids). Then **Zoom to Layer**. Optionally style it by `method` (Properties → Symbology → Categorized), or
+   hide inaccurate fixes with `"accuracy_m" IS NULL OR "accuracy_m" <= 50` (twice the protocol's warning value,
+   25 m by default).
+3. Layer Properties → **Temporal** → tick **Dynamic Temporal Control**, configuration **Single field with
+   date/time**, field `recorded_at`. Tick **Accumulate features over time** to leave the path behind.
+4. View → Panels → **Temporal Controller** → **Animated temporal navigation** (the play icon). Press the refresh
+   button to take the full range from the layer, set the step to a few **seconds** (for example 5), then play.
+
+Without a filter the range spans every follow, so most frames are empty.
+
+Screenshots for the thesis go in `evaluation/interop/qgis/`, as `06-focal-follow-*.png`.
+
 ## Python
 
 ```python

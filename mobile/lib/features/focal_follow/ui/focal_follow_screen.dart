@@ -13,6 +13,8 @@ import 'package:mobile/features/focal_follow/data/focal_follow_repository.dart';
 import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
 import 'package:mobile/features/focal_follow/domain/follow_event_types.dart';
 import 'package:mobile/features/focal_follow/domain/follow_stats.dart';
+import 'package:mobile/features/focal_follow/domain/follow_track.dart';
+import 'package:mobile/features/focal_follow/ui/delete_follow_dialog.dart';
 import 'package:mobile/features/focal_follow/ui/widgets/follow_event_sheet.dart';
 import 'package:mobile/features/focal_follow/ui/widgets/follow_map.dart';
 import 'package:mobile/features/focal_follow/ui/widgets/follow_mode_menu.dart';
@@ -20,12 +22,10 @@ import 'package:mobile/features/focal_follow/ui/widgets/follow_status_bar.dart';
 import 'package:mobile/features/focal_follow/ui/widgets/follow_summary.dart';
 import 'package:mobile/features/observations/data/taxon_repository.dart';
 import 'package:mobile/features/observations/domain/taxon_search.dart';
-import 'package:mobile/features/projects/domain/project_closed.dart';
 import 'package:mobile/features/resources/domain/plant_links.dart';
 import 'package:mobile/features/resources/ui/widgets/plant_link_sheet.dart';
 import 'package:mobile/features/transects/data/transect_repository.dart';
 import 'package:mobile/features/visits/data/visit_repository.dart';
-import 'package:mobile/features/visits/domain/visit_status.dart';
 
 /// One focal follow (T090), at `/projects/:id/follows/:sessionId`: the live
 /// view while it runs, the summary once it ended.
@@ -48,10 +48,6 @@ class FocalFollowScreen extends ConsumerStatefulWidget {
 }
 
 class _FocalFollowScreenState extends ConsumerState<FocalFollowScreen> {
-  /// Used when the project protocol is not on the phone: the server's default
-  /// `gps_accuracy_warning_m`.
-  static const _defaultWarningM = 25.0;
-
   /// Kept for [dispose], where `ref` may no longer be used.
   late final FocalFollowRecorder _recorder;
 
@@ -210,27 +206,7 @@ class _FocalFollowScreenState extends ConsumerState<FocalFollowScreen> {
 
   /// Deletes an ended follow with its observation, after asking.
   Future<void> _delete(String sessionId) async {
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete this follow?'),
-        content: const Text(
-          'Its observation, positions and events are deleted with it.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
-    );
-    if (sure != true || !mounted) return;
+    if (!await confirmDeleteFollow(context) || !mounted) return;
     setState(() => _busy = true);
     // Taken now: once the follow is gone this screen no longer shows it.
     final messenger = ScaffoldMessenger.of(context);
@@ -372,7 +348,7 @@ class _FocalFollowScreenState extends ConsumerState<FocalFollowScreen> {
             .watch(projectProtocolProvider(widget.projectId))
             .value
             ?.gpsAccuracyWarningM ??
-        _defaultWarningM;
+        defaultFollowWarningM;
     // The stored positions and the ones still in the recorder's buffer.
     final stored = points.isEmpty ? 0 : points.last.sequenceNumber;
     final all = [
@@ -575,56 +551,36 @@ class _FocalFollowScreenState extends ConsumerState<FocalFollowScreen> {
   Widget _summaryView(FocalFollowSession session) {
     final points = ref.watch(followPointsProvider(session.id)).value ?? [];
     final events = ref.watch(followEventsProvider(session.id)).value ?? [];
-    final warningM =
-        ref
-            .watch(projectProtocolProvider(session.projectId))
-            .value
-            ?.gpsAccuracyWarningM ??
-        _defaultWarningM;
-    // Only the user's own follow can be deleted, and not once its visit is
-    // locked or its project closed.
-    final userId = ref.watch(authControllerProvider).profile?.id;
-    final visitId = session.surveyVisitId;
-    final visit = visitId == null
-        ? null
-        : ref.watch(visitProvider(visitId)).value;
-    final canDelete =
-        session.createdById == userId &&
-        !(visit != null && visitIsLocked(visit.status)) &&
-        !ref.watch(projectClosedProvider(session.projectId));
+    final protocol = ref
+        .watch(projectProtocolProvider(session.projectId))
+        .value;
+    final canDelete = ref.watch(canDeleteFollowProvider(session));
 
     return Scaffold(
       appBar: AppBar(
         title: Text(_title(session.taxonId, session.individualLabel)),
+        actions: [
+          if (canDelete)
+            IconButton(
+              tooltip: 'Delete follow',
+              icon: const Icon(Icons.delete_outline),
+              onPressed: _busy ? null : () => _delete(session.id),
+            ),
+        ],
       ),
       body: FollowSummary(
         session: session,
         points: points,
         events: events,
-        warningM: warningM,
+        warningM: protocol?.gpsAccuracyWarningM ?? defaultFollowWarningM,
+        gapS: protocol?.gpsGapS ?? defaultFollowGapS,
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: Row(
-            children: [
-              if (canDelete) ...[
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _busy ? null : () => _delete(session.id),
-                    icon: const Icon(Icons.delete_outline),
-                    label: const Text('Delete follow'),
-                  ),
-                ),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: FilledButton(
-                  onPressed: _leave,
-                  child: const Text('Done'),
-                ),
-              ),
-            ],
+          child: SizedBox(
+            width: double.infinity,
+            child: FilledButton(onPressed: _leave, child: const Text('Done')),
           ),
         ),
       ),

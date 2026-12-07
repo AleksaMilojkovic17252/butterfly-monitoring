@@ -4,15 +4,17 @@ import 'package:mobile/core/db/app_database.dart';
 import 'package:mobile/core/geo/polygon_math.dart';
 import 'package:mobile/core/validation/observation_values.dart';
 import 'package:mobile/core/validation/plant_values.dart';
-import 'package:mobile/features/resources/domain/captured_geometry.dart';
+import 'package:mobile/features/focal_follow/domain/follow_stats.dart';
 import 'package:mobile/features/map/ui/widgets/map_feature_dialog.dart';
 import 'package:mobile/features/map/ui/widgets/station_popup_dialog.dart';
 import 'package:mobile/features/observations/domain/behaviour_json.dart';
+import 'package:mobile/features/resources/domain/captured_geometry.dart';
 import 'package:mobile/features/stations/domain/live_station_controller.dart';
 import 'package:mobile/features/transects/domain/geo_line.dart';
 import 'package:mobile/features/transects/domain/section_with_habitat.dart';
 import 'package:mobile/features/visits/domain/local_time.dart';
 import 'package:mobile/features/visits/domain/visit_status.dart';
+import 'package:mobile/features/visits/domain/walking_time.dart';
 
 /// The popups of the project map (T059), one function per kind of feature.
 /// Each shows a [MapFeatureDialog], a sensor station its own
@@ -186,6 +188,30 @@ Future<void> showHabitatPopup(
     if (shape != null && shape.mode == GeometryMode.line)
       ('Length', formatLength(shape.lengthM)),
   ], '/projects/${record.projectId}/habitats/${record.id}');
+}
+
+/// A focal follow (T094): species, the observer's label, when it started and
+/// how long it lasted. [taxon] is null when not known on this phone. Opens the
+/// follow's summary.
+Future<void> showFollowPopup(
+  BuildContext context, {
+  required FocalFollowSession session,
+  required Taxon? taxon,
+}) {
+  final label = session.individualLabel.trim();
+  return _showPopup(
+    context,
+    'Focal follow · ${taxon?.scientificName ?? 'Butterfly'}',
+    [
+      if (label.isNotEmpty) ('Label', label),
+      ('Started', formatLocalDateTime(session.startedAt)),
+      (
+        'Duration',
+        formatWalkingTime(followDuration(session, DateTime.now().toUtc())),
+      ),
+    ],
+    '/projects/${session.projectId}/follows/${session.id}',
+  );
 }
 
 /// A sensor station (T080): what it is and its latest values from the server.

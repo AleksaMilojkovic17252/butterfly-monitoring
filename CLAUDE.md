@@ -107,6 +107,11 @@ OGC_AUTH='Token <key>' scripts/ogc-smoke.sh [base-url]
 # export above and a forecast fetched in the last day
 OGC_AUTH='Token <key>' scripts/edr-smoke.sh [base-url]
 
+# Moving Features viewer (T094; evaluation/mf-viewer/README.md): React + Leaflet (TypeScript) on Vite's dev server, which adds
+# OGC_AUTH to /api/v1/mf/. Needs Node; `npm install` once, in evaluation/mf-viewer;
+# `npm run typecheck` there checks the types.
+OGC_AUTH='Token <key>' npm --prefix evaluation/mf-viewer run dev
+
 # OGC CITE conformance run (T070, D-113; evaluation/interop/README.md). Profile `test`: second pygeoapi + TEAM Engine, not started by a plain `up`.
 $DC --profile test up -d pygeoapi-cite ets-features   # then the REST call in evaluation/interop/README.md; stop both afterwards
 ```

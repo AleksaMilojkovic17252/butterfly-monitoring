@@ -7,7 +7,10 @@ import 'package:mobile/features/auth/domain/auth_state.dart';
 import 'package:mobile/features/focal_follow/data/phone_follows.dart';
 import 'package:mobile/features/focal_follow/domain/follow_event_types.dart';
 import 'package:mobile/features/focal_follow/domain/follow_stats.dart';
+import 'package:mobile/features/focal_follow/domain/follow_track.dart';
 import 'package:mobile/features/observations/data/observation_repository.dart';
+import 'package:mobile/features/projects/domain/project_closed.dart';
+import 'package:mobile/features/visits/data/visit_repository.dart';
 import 'package:mobile/features/visits/domain/visit_status.dart';
 import 'package:uuid/uuid.dart';
 
@@ -135,6 +138,28 @@ class FocalFollowRepository {
     final query = _db.select(_db.trajectoryEvents)
       ..where((e) => e.sessionId.equals(sessionId) & e.deletedAt.isNull())
       ..orderBy([(e) => OrderingTerm.asc(e.occurredAt)]);
+    return query.watch();
+  }
+
+  /// The ended follows of a project, every member's (pull brings them all),
+  /// newest first. A running follow is left out. Live.
+  Stream<List<FocalFollowSession>> watchEndedFollows(String projectId) {
+    final query = _db.select(_db.focalFollowSessions)
+      ..where(
+        (s) =>
+            s.projectId.equals(projectId) &
+            s.endedAt.isNotNull() &
+            s.deletedAt.isNull(),
+      )
+      ..orderBy([(s) => OrderingTerm.desc(s.startedAt)]);
+    return query.watch();
+  }
+
+  /// The stored positions of several follows at once, in recorded order. Live.
+  Stream<List<FocalFollowPoint>> watchPointsOf(List<String> sessionIds) {
+    final query = _db.select(_db.focalFollowPoints)
+      ..where((p) => p.sessionId.isIn(sessionIds) & p.deletedAt.isNull())
+      ..orderBy([(p) => OrderingTerm.asc(p.sequenceNumber)]);
     return query.watch();
   }
 
@@ -680,6 +705,55 @@ final followPointsProvider = StreamProvider.autoDispose
     .family<List<FocalFollowPoint>, String>(
       (ref, id) => ref.watch(focalFollowRepositoryProvider).watchPoints(id),
     );
+
+/// [FocalFollowRepository.watchEndedFollows]. Empty unless the signed-in user
+/// is a member of the project, because logout keeps the local rows (T112).
+final _endedFollowsProvider = StreamProvider.autoDispose
+    .family<List<FocalFollowSession>, String>((ref, projectId) {
+      final profile = ref.watch(authControllerProvider).profile;
+      if (profile == null || !profile.isMemberOf(projectId)) {
+        return Stream.value(const []);
+      }
+      return ref
+          .watch(focalFollowRepositoryProvider)
+          .watchEndedFollows(projectId);
+    });
+
+/// The ended follows of a project with their positions, for the map layer
+/// (T094). Two queries: when the follows change, the positions are asked for
+/// again.
+final projectFollowsProvider = StreamProvider.autoDispose
+    .family<List<FollowOnMap>, String>((ref, projectId) {
+      final sessions =
+          ref.watch(_endedFollowsProvider(projectId)).value ?? const [];
+      return ref
+          .watch(focalFollowRepositoryProvider)
+          .watchPointsOf([for (final s in sessions) s.id])
+          .map((points) {
+            final bySession = <String, List<FocalFollowPoint>>{};
+            for (final point in points) {
+              (bySession[point.sessionId] ??= []).add(point);
+            }
+            return [
+              for (final s in sessions)
+                FollowOnMap(s, bySession[s.id] ?? const []),
+            ];
+          });
+    });
+
+/// Whether the signed-in user may delete this follow: only their own, and not
+/// once its visit is locked or its project closed.
+final canDeleteFollowProvider = Provider.autoDispose
+    .family<bool, FocalFollowSession>((ref, session) {
+      final userId = ref.watch(authControllerProvider).profile?.id;
+      final visitId = session.surveyVisitId;
+      final visit = visitId == null
+          ? null
+          : ref.watch(visitProvider(visitId)).value;
+      return session.createdById == userId &&
+          !(visit != null && visitIsLocked(visit.status)) &&
+          !ref.watch(projectClosedProvider(session.projectId));
+    });
 
 /// The events of a follow by time.
 final followEventsProvider = StreamProvider.autoDispose

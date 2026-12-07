@@ -18,8 +18,11 @@ import 'package:mobile/features/map/ui/map_popups.dart';
 import 'package:mobile/features/map/ui/widgets/basemap_layers.dart';
 import 'package:mobile/features/map/ui/widgets/station_marker.dart';
 import 'package:mobile/features/observations/data/observation_repository.dart';
+import 'package:mobile/features/focal_follow/data/focal_follow_repository.dart';
 import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
+import 'package:mobile/features/focal_follow/domain/follow_track.dart';
 import 'package:mobile/features/observations/data/photo_repository.dart';
+import 'package:mobile/features/observations/data/taxon_repository.dart';
 import 'package:mobile/features/observations/ui/free_observation_entry.dart';
 import 'package:mobile/features/proposals/domain/route_recorder.dart';
 import 'package:mobile/features/resources/data/habitat_repository.dart';
@@ -41,7 +44,8 @@ import 'package:mobile/features/visits/domain/tracking_controller.dart';
 /// observations as clusters, the user's plant records (T052: green markers for
 /// points, filled areas for patches), the user's habitat features (T054: brown
 /// markers, lines and areas), the project's sensor stations (T080: teal
-/// squares with their code), the route of the visit chosen in the filters and
+/// squares with their code), the route of the visit chosen in the filters, the
+/// paths of the ended focal follows (T094: pink lines, every member's) and
 /// the basemap (OpenStreetMap and the offline MBTiles file), each as a layer that can be switched off.
 /// On top: the user's own position as a blue dot, and a button that moves the
 /// map there.
@@ -116,6 +120,13 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
   List<SectionWithHabitat>? _sectionsSource;
   List<Polyline<Object>> _transectLines = const [];
   List<Polyline<Object>> _sectionLines = const [];
+
+  // Memo of the focal follow lines (T094). The protocol's two values decide
+  // which positions count and where a line breaks, so they are part of it.
+  List<FollowOnMap>? _followsSource;
+  (double, int)? _followsRules;
+  List<Polyline<Object>> _followLines = const [];
+  List<Marker> _followPins = const [];
 
   // Memo of the route points of the chosen visit as map points.
   List<SurveyTrackPoint>? _routeSource;
@@ -367,6 +378,73 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
     ];
   }
 
+  /// One line per stretch without a gap of each follow, with the session as
+  /// what a tap finds. A follow with no line at all (every stretch is a single
+  /// position, say taps far apart in time) gets a pin instead: the map is the
+  /// only way back to an ended follow.
+  void _updateFollows(List<FollowOnMap> follows, double warningM, int gapS) {
+    if (identical(follows, _followsSource) &&
+        _followsRules == (warningM, gapS)) {
+      return;
+    }
+    _followsSource = follows;
+    _followsRules = (warningM, gapS);
+    final lines = <Polyline<Object>>[];
+    final pins = <Marker>[];
+    for (final follow in follows) {
+      final fixes = followTrackFixes(follow.points, warningM);
+      final own = [
+        for (final piece in splitAtGaps(fixes, gapS))
+          if (piece.length >= 2)
+            Polyline<Object>(
+              points: [for (final fix in piece) fix.position],
+              strokeWidth: 4,
+              color: Colors.pink.shade600,
+              hitValue: follow.session,
+            ),
+      ];
+      lines.addAll(own);
+      if (own.isNotEmpty) continue;
+      // With every position too inaccurate, the first one still marks it.
+      final first = follow.points.firstOrNull;
+      final at =
+          fixes.firstOrNull?.position ??
+          (first == null ? null : LatLng(first.lat, first.lon));
+      if (at == null) continue;
+      pins.add(
+        Marker(
+          point: at,
+          width: 36,
+          height: 36,
+          // Above the point, so it does not hide under the follow's
+          // observation, which was made at the same place.
+          alignment: Alignment.topCenter,
+          child: GestureDetector(
+            onTap: () => _onFollowTap(follow.session),
+            child: Icon(
+              Icons.location_on,
+              size: 36,
+              color: Colors.pink.shade600,
+            ),
+          ),
+        ),
+      );
+    }
+    _followLines = lines;
+    _followPins = pins;
+  }
+
+  /// A tap on a follow's line or pin: its popup. The species is read now: it
+  /// need not be among the species of the observations, if an admin corrected
+  /// the observation's.
+  Future<void> _onFollowTap(FocalFollowSession session) async {
+    final taxa = await ref.read(taxonRepositoryProvider).watchTaxaByIds([
+      session.taxonId,
+    ]).first;
+    if (!mounted) return;
+    showFollowPopup(context, session: session, taxon: taxa.firstOrNull);
+  }
+
   /// The camera that shows every transect, section and record. The lines are
   /// the parsed ones from [_updateLines], so nothing is parsed twice. Sensor
   /// stations are left out: one far from the transects would zoom the whole map
@@ -475,6 +553,8 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
         );
       case HabitatFeature():
         _onHabitatTap(hit);
+      case FocalFollowSession():
+        _onFollowTap(hit);
     }
   }
 
@@ -663,6 +743,18 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
         ref.watch(projectStationsProvider(projectId)).value ??
         const <SensorStationLink>[];
 
+    // Nor for the focal follows. Filters do not apply to them, and they are
+    // left out of the camera fit.
+    final follows =
+        ref.watch(projectFollowsProvider(projectId)).value ??
+        const <FollowOnMap>[];
+    final protocol = ref.watch(projectProtocolProvider(projectId)).value;
+    _updateFollows(
+      follows,
+      protocol?.gpsAccuracyWarningM ?? defaultFollowWarningM,
+      protocol?.gpsGapS ?? defaultFollowGapS,
+    );
+
     // The camera is fitted once, on the first data, to everything unfiltered.
     _updateLines(allTransects, allSections);
     _updatePlants(allPlants);
@@ -804,8 +896,10 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
           child: PolylineLayer<Object>(
             hitNotifier: _hits,
             minimumHitbox: 15,
-            // Bottom to top: transects, sections, habitat lines, the route. A
-            // hedge along a transect stays tappable above the section.
+            // Bottom to top: transects, sections, habitat lines, the route,
+            // the focal follows. A hedge along a transect stays tappable above
+            // the section, and a follow recorded during a visit lies on its
+            // route, so it is above it.
             polylines: [
               if (layers.contains(MapLayer.transects)) ..._transectLines,
               if (layers.contains(MapLayer.sections)) ..._sectionLines,
@@ -819,6 +913,7 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
                   color: Colors.black87,
                   hitValue: visit,
                 ),
+              if (layers.contains(MapLayer.focalFollows)) ..._followLines,
             ],
           ),
         ),
@@ -944,6 +1039,9 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
               ),
             ),
           ),
+        // Follows with no line (T094), above the observations.
+        if (layers.contains(MapLayer.focalFollows) && _followPins.isNotEmpty)
+          MarkerLayer(markers: _followPins),
         // The user's position on top of everything: a pale circle as wide as
         // the GPS accuracy and a blue dot in its middle. `IgnorePointer`: the
         // map's layers sit in a Stack, and a layer that is hit keeps the tap

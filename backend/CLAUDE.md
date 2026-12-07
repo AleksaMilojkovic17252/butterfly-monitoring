@@ -86,7 +86,8 @@ Dependencies are pip + `requirements.txt`, installed in the image: after a chang
 - `apps/mobility/` (T089, D-133) holds the focal follows: `FocalFollowSession` and `TrajectoryEvent` (audited) and
   `FocalFollowPoint` (append-only, `create_batch` only, pulled per project unlike track points). Their pushes, pulls and the
   visit lock are in its `services.py`; the wire name of a point's and an event's `session` is `focal_follow_session`. No REST
-  endpoints, export or `geo` view.
+  endpoints or export. The view `geo.focal_follow_points` (T094, `mobility/0004`; collection `focal-follow-points`) serves
+  the raw positions, without the accuracy filter of the trajectory.
   It also owns the trajectory tables `visit_route_trajectory` and `focal_follow_trajectory` (T088, D-134): server-derived,
   created by `RunSQL` (`0003`) with unmanaged models; `trip` and `trip_gaps` are `tgeompoint`, read with raw SQL. Their SQL
   functions are called through `trajectories.py` (a leaf module, never a `services` import), `on_commit` from the pushes.

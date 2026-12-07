@@ -41,6 +41,8 @@ String followEventName(String code) => switch (code) {
 
 /// The icon of an event's marker; a code with no tile gets a plain dot.
 IconData followEventIcon(String code) {
+  // Only the server makes these (T091), so there is no tile for them.
+  if (code == 'habitat_change') return Icons.terrain;
   for (final type in followEventTypes) {
     if (type.code == code) return type.icon;
   }

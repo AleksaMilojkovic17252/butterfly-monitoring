@@ -187,6 +187,24 @@ resources:
         time_field: created_at
         title_field: name
 
+  focal-follow-points:
+    type: collection
+    title: Focal follow positions
+    description: Positions of followed butterflies as points with their time, for animation; raw, with accuracy and method
+    keywords: [butterflies, focal follow, trajectory, movement]
+    extents:
+      spatial: *spatial_extent
+    providers:
+      - type: feature
+        name: PostgreSQL
+        data: *database
+        id_field: id
+        table: focal_follow_points
+        geom_field: geometry
+        # The time the position was taken. No static temporal extent (D-113).
+        time_field: recorded_at
+        title_field: taxon
+
   # The same stations through pygeoapi as a SensorThings bridge (T080, D-122): read live from FROST, so pygeoapi
   # needs it at start. One feature per Datastream, at the station point (the Thing's Location).
   sta-datastreams:

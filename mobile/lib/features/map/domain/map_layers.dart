@@ -2,8 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The layers of the project map (T059) that the Layers sheet switches.
 /// Plants came with T052, habitats with T054, other members' observations
-/// with T112 and sensor stations with T080. The basemap is two layers, so the offline MBTiles file can be
-/// shown without OpenStreetMap and the other way round.
+/// with T112, sensor stations with T080 and focal follows with T094. The
+/// basemap is two layers, so the offline MBTiles file can be shown without
+/// OpenStreetMap and the other way round.
 enum MapLayer {
   transects('Transects'),
   sections('Sections'),
@@ -13,6 +14,7 @@ enum MapLayer {
   habitats('Habitats'),
   sensorStations('Sensor stations'),
   visitRoute('Visit route'),
+  focalFollows('Focal follows'),
   offlineBasemap('Offline basemap'),
   osm('OpenStreetMap');
 

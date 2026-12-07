@@ -8,11 +8,16 @@ import 'package:mobile/features/focal_follow/domain/follow_event_types.dart';
 /// map (T090): the [path] line, a dot for each tapped position ([taps]) and an
 /// icon for each event of [events] that has a place. Spread the list into a
 /// `FlutterMap`'s `children`.
+///
+/// [derivedEvents] are the ones the server worked out from the path (T091).
+/// They get a smaller grey marker, below the recorded ones. The summary map
+/// passes an empty [path] and draws its own, coloured by speed (T094).
 List<Widget> followLayers(
   ColorScheme scheme, {
   required List<LatLng> path,
   required List<LatLng> taps,
   required List<TrajectoryEvent> events,
+  List<TrajectoryEvent> derivedEvents = const [],
 }) {
   return [
     // flutter_map asserts on a line with fewer than 2 points.
@@ -30,6 +35,25 @@ List<Widget> followLayers(
       ),
     MarkerLayer(
       markers: [
+        for (final event in derivedEvents)
+          if (event.lat != null && event.lon != null)
+            Marker(
+              point: LatLng(event.lat!, event.lon!),
+              width: 22,
+              height: 22,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade200.withValues(alpha: 0.85),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.grey.shade700, width: 1.5),
+                ),
+                child: Icon(
+                  followEventIcon(event.eventType),
+                  size: 13,
+                  color: Colors.grey.shade800,
+                ),
+              ),
+            ),
         for (final tap in taps)
           Marker(
             point: tap,
