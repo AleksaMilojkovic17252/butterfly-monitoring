@@ -133,7 +133,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T093 | [#110](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/110) | Moving Features API: temporal geometry and properties | P2 | must | T092 | 1.5 d | done |
 | T094 | [#111](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/111) | Trajectory display | P2 | must | T090, T093 | 2 d | done |
 | T095 | [#112](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/112) | Interoperability and conformance evaluation of SensorThings, EDR and Moving Features | P2 | must | T083, T094 | 2.5 d | done |
-| T096 | [#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) | PostGIS vs MobilityDB comparison | P2 | must | T087, T088 | 1.5 d | todo |
+| T096 | [#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) | PostGIS vs MobilityDB comparison | P2 | must | T087, T088 | 1.5 d | done |
 | T097 | [#114](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/114) | Standards comparison write-up | P2 | must | T095 | 1 d | todo |
 | T098 | [#115](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/115) | Study area editor: edit and remove single polygons, with in-map help | P1 | must | T016 | 0.5 d | done |
 | T099 | [#116](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/116) | Close a project: no new visits after it is closed | P1 | should | T015, T034, T035 | 1 d | done |
@@ -1955,7 +1955,7 @@ Changed 2026-12-01 (D-125): added the check against FMI's EDR server (+0.5 d).
 Note (T095, 2026-12-07): built as D-140; results in `evaluation/interop/part2-results.md`. STA CITE level 1 6/0/16 (levels 2–3 write, skipped on purpose), EDR CITE 37/3/4 (pygeoapi gaps), FMI `ecmwf` `position` 200 without a key (CC BY 4.0), MF answers valid against OGC's schemas after dropping `"geometry": null` from `mfapi/views.py`. QGIS 4.4.0: SensorThings provider pass (from Locations); EDR plugin 1.1.0 pass with three hand patches and a console workaround for its local-time reading of pygeoapi's times. STINUUM not run (no auth header, D-139.10). `weather-stations` keeps no temporal extent (the developer's decision, D-140.10).
 
 ### T096 · PostGIS vs MobilityDB comparison
-[#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) · E15 · P2 · must · labels: `evaluation`, `database`, `must` · implements F61, F70 · est. 1.5 d · **todo**
+[#113](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/113) · E15 · P2 · must · labels: `evaluation`, `database`, `must` · implements F61, F70 · est. 1.5 d · **done**
 
 Changed 2026-10-27: `should` → `must`, and T091 is no longer a dependency, so T096 stays under cut line B (Keep 25 d / Drop 12.5 d).
 It is the main database result of Part 2. Under cut line B it runs on visit routes only. Query 3 needs habitat polygons (T053): if T053 was cut,
@@ -1968,6 +1968,8 @@ Notes: + focal follows if T091 is done
 - [ ] Metrics: execution time (median of 10 runs, warm cache), SQL lines, correctness check (results equal within tolerance), storage size.
 - [ ] The same method as the Phase 1 index benchmark (T102): scratch database restored from a backup, data at scale 1 and 10, median of 10 warm runs, and the plan node from `EXPLAIN (ANALYZE, BUFFERS)`.
 - [ ] A results table and a short discussion in `evaluation/results/postgis-vs-mobilitydb.md`.
+
+Note (T096, 2026-12-07): done as a write-up, not a new run, by the developer's decision (D-141), in `evaluation/results/postgis-vs-mobilitydb.md`. It combines T087's six queries on simulated visit routes (ADR 0001) with the benchmark of the earlier study `gis-standards-research` (commit `366f48e`: simulated trains, three storage models, 1× and 10×, index variants, generator variants), plus a storage figure measured on the dev database. Criterion 1: covered by T087 on one project (29 visits), not rerun on `visit_route_trajectory` or on focal follows; dropped by agreement. Criterion 2: met (times, SQL lines, agreement, storage). Criterion 3: scale 1/10 and the index method come from the trains study (median of 5, not 10); no `EXPLAIN (ANALYZE, BUFFERS)` plan nodes in either study; dropped by agreement. Criterion 4: met. No criterion asks only for tests or CI.
 
 ### T097 · Standards comparison write-up
 [#114](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/114) · E15 · P2 · must · labels: `research`, `docs`, `must` · implements F89 · est. 1 d · **todo**

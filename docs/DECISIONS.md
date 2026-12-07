@@ -2884,3 +2884,18 @@ Code: `backend/apps/mfapi/views.py` (`_feature`), `evaluation/interop/` (`part2_
 8. **Results so far** (part2-results.md): STA CITE level 1 6/0/16 (passed/failed/skipped); EDR CITE 37/3/4, the failures being pygeoapi's missing `output_formats` (the suite then crashes) and the suite checking a Features collection for EDR links; FMI `position` 200. pygeoapi's `xarray-edr` answers 500 for a `cube` that holds no cell centre (outside its file, or a small box between the forecast's 0.25° centres). QGIS 4.4.0 (developer's run): SensorThings provider pass from Locations; EDR plugin 1.1.0 (patched) pass on all five checks with two workarounds (times 2 h off, finding 10; step set by hand). Not changed: they are pygeoapi 0.24.0 behaviour, recorded for T097.
 9. **Who runs what.** The token is the developer's (the admin-token rule), so the notebook through nginx, `timing.py` and QGIS are the developer's runs; the notebook's STA and EDR cells were pre-checked through a temporary proxy on the Compose network without nginx or auth, and its MF cells only on documents shaped like the views' answers.
 10. **`weather-stations` keeps no temporal extent** (the developer's decision, 2026-12-07): a static range would stop working next year. The cost, seen in QGIS: its EDR plugin greys out the time fields for the collection, so `locations` and `area` ask for everything (the oldest 10000 values per Datastream, FROST's defaultTop). QGIS also showed (part2-results.md finding 10) that the plugin reads pygeoapi's zone-less grid times as local while the Temporal Controller is UTC, 2 h off in July; worked around in the console, not patched.
+
+## D-141 · PostGIS against MobilityDB (T096): a write-up from T087 and the earlier trains benchmark, no new run
+2026-12-07 · accepted · T096; affects T097 and the thesis' database chapter · *builds on D-132*
+Results: [evaluation/results/postgis-vs-mobilitydb.md](../evaluation/results/postgis-vs-mobilitydb.md).
+1. **No new benchmark** (the developer's decision). The earlier study `gis-standards-research` (commit `366f48e`, same image,
+   MobilityDB 1.3.0) already compares MobilityDB, ordered points and LineStringM at 1× and 10×, with index and generator variants.
+   T087 already ran the six queries on this project's visit routes. T096 cites both rather than repeating them.
+2. **What carries over and what does not.** Code size, correctness, storage and the whole-trajectory results agree in both studies.
+   The trains study's "MobilityDB is slowest on snapshot queries" does **not** carry over: a train trip has ~9,000 instants, a visit
+   route ~150 (under 4 KB), and on visit routes MobilityDB also won the position-at-t query. Cite the trains for scale and indexes,
+   T087 for butterfly numbers.
+3. **Gaps, stated in the results file:** no rerun on `visit_route_trajectory` or focal follows, no scale 10 on butterfly data, no
+   `EXPLAIN (ANALYZE, BUFFERS)` plan nodes, median of 5 (trains) against 10 (T087), different PostgreSQL settings between the parts.
+4. **Storage on this project** (dev database, 2026-12-07): `trip` column 0.90 MB for 237 trips (34,957 instants) against 2.00 MB of
+   geometry and `recorded_at` for 54,016 points. The first measured storage figure for the trips (ADR 0001 left it open).
