@@ -187,9 +187,9 @@ class PhotoUploadComplete(APIView):
 
 
 class PhotoDownload(APIView):
-    """An uploaded photo's file, for its owner or an admin, or (a plant record's photo) for any
-    member of the project (T112). Session login is accepted next to the
-    JWT, so the admin pages can show the images (GET only, so CSRF does not matter)."""
+    """An uploaded photo's file, for an admin or any member of the project (plant records T112,
+    observations T118). Session login is accepted next to the JWT, so the admin pages can show
+    the images (GET only, so CSRF does not matter)."""
 
     authentication_classes = [JWTAuthentication, SessionAuthentication]
     thumbnail = False

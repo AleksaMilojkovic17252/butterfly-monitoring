@@ -71,7 +71,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 24;
+  int get schemaVersion => 25;
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'butterfly');
@@ -303,6 +303,15 @@ class AppDatabase extends _$AppDatabase {
         // so pull skipped them and moved its cursor past them. Start every
         // pull from the beginning, as from19To20 did. Rows waiting in the
         // queue are not touched.
+        await m.database.customStatement(
+          "DELETE FROM sync_state WHERE key LIKE 'cursor:%'",
+        );
+      },
+      from24To25: (m, schema) async {
+        // Other members' observation photos are now pulled (T118, no table
+        // change), but a phone's pull cursor is already past the ones uploaded
+        // before this version. Start every pull from the beginning, as
+        // from17To18 did. Rows waiting in the queue are not touched.
         await m.database.customStatement(
           "DELETE FROM sync_state WHERE key LIKE 'cursor:%'",
         );

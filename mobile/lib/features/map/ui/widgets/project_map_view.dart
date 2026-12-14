@@ -23,6 +23,7 @@ import 'package:mobile/features/focal_follow/domain/focal_follow_recorder.dart';
 import 'package:mobile/features/focal_follow/domain/follow_track.dart';
 import 'package:mobile/features/observations/data/photo_repository.dart';
 import 'package:mobile/features/observations/data/taxon_repository.dart';
+import 'package:mobile/features/observations/domain/photo_preview.dart';
 import 'package:mobile/features/observations/ui/free_observation_entry.dart';
 import 'package:mobile/features/proposals/domain/route_recorder.dart';
 import 'package:mobile/features/resources/data/habitat_repository.dart';
@@ -650,26 +651,32 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
         .watchPhotos(record.id)
         .first;
     if (!mounted) return;
-    final photo =
-        photos.where((p) => p.isPrimary).firstOrNull ?? photos.firstOrNull;
     showPlantPopup(
       context,
       record: record,
       plantName: taxa.isEmpty ? null : plantTitle(taxa.first),
-      photo: photo,
+      photo: mainPhotoOf(photos),
     );
   }
 
-  /// A tap on another member's observation marker: a read-only popup.
-  void _onOtherMarkerTap(Marker marker) {
+  /// A tap on another member's observation marker: a read-only popup with its
+  /// photos (T118). The pull brought only their rows; the popup fetches the
+  /// images.
+  Future<void> _onOtherMarkerTap(Marker marker) async {
     final key = marker.key;
     if (key is! ValueKey<String>) return;
     final observation = _otherById[key.value];
     if (observation == null) return;
+    final photos = await ref
+        .read(photoRepositoryProvider)
+        .watchPhotos(observation.id)
+        .first;
+    if (!mounted) return;
     showOtherObservationPopup(
       context,
       observation: observation,
       taxon: _taxaById[observation.taxonId],
+      photos: photos,
     );
   }
 
@@ -687,8 +694,6 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
         .watchPhotos(observation.id)
         .first;
     if (!mounted) return;
-    final photo =
-        photos.where((p) => p.isPrimary).firstOrNull ?? photos.firstOrNull;
 
     final sections =
         ref.read(projectSectionsProvider(widget.projectId)).value ?? const [];
@@ -705,7 +710,7 @@ class _ProjectMapViewState extends ConsumerState<ProjectMapView> {
       observation: observation,
       taxon: _taxaById[observation.taxonId],
       sectionCode: sectionCode,
-      photo: photo,
+      photo: mainPhotoOf(photos),
     );
   }
 

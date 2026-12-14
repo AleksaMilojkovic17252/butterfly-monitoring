@@ -8,6 +8,8 @@ import 'package:mobile/features/focal_follow/domain/follow_stats.dart';
 import 'package:mobile/features/map/ui/widgets/map_feature_dialog.dart';
 import 'package:mobile/features/map/ui/widgets/station_popup_dialog.dart';
 import 'package:mobile/features/observations/domain/behaviour_json.dart';
+import 'package:mobile/features/observations/domain/photo_preview.dart';
+import 'package:mobile/features/observations/ui/widgets/photo_viewer.dart';
 import 'package:mobile/features/resources/domain/captured_geometry.dart';
 import 'package:mobile/features/stations/domain/live_station_controller.dart';
 import 'package:mobile/features/transects/domain/geo_line.dart';
@@ -29,13 +31,16 @@ void _openFrom(BuildContext context, BuildContext dialogContext, String path) {
   context.push(path);
 }
 
-/// Shows the popup. A null [path] gives a popup without an Open button.
+/// Shows the popup. A null [path] gives a popup without an Open button. With
+/// [viewPhotos] a tap on a photo opens it full screen, read-only.
 Future<void> _showPopup(
   BuildContext context,
   String title,
   List<(String, String)> lines,
   String? path, {
   Photo? photo,
+  List<Photo> morePhotos = const [],
+  bool viewPhotos = false,
 }) {
   return showDialog<void>(
     context: context,
@@ -46,6 +51,10 @@ Future<void> _showPopup(
           ? null
           : () => _openFrom(context, dialogContext, path),
       photo: photo,
+      morePhotos: morePhotos,
+      onPhotoTap: viewPhotos
+          ? (tapped) => showPhotoViewer(dialogContext, tapped, canEdit: false)
+          : null,
     ),
   );
 }
@@ -80,16 +89,20 @@ Future<void> showObservationPopup(
   );
 }
 
-/// Another member's observation (T112): species and count, when, and who
-/// recorded it. Read-only: no photo and no Open, because the phone has neither
-/// the photos nor an editable detail for it. The name is "Another researcher"
-/// when the phone does not know it.
+/// Another member's observation (T112): its photos (T118), species and count,
+/// when, and who recorded it. Read-only: no Open, because there is no editable
+/// detail for it, so a tap on a photo opens it full screen from here. The main
+/// one of [photos] is shown large and the others small; the images come from
+/// the server when the popup shows them. The name is "Another researcher" when
+/// the phone does not know it.
 Future<void> showOtherObservationPopup(
   BuildContext context, {
   required ButterflyObservation observation,
   required Taxon? taxon,
+  required List<Photo> photos,
 }) {
   final name = observation.recordedByName;
+  final mainPhoto = mainPhotoOf(photos);
   return _showPopup(
     context,
     '${taxon?.scientificName ?? 'Butterfly'} × ${observation.count}',
@@ -101,6 +114,12 @@ Future<void> showOtherObservationPopup(
       ),
     ],
     null,
+    photo: mainPhoto,
+    morePhotos: [
+      for (final photo in photos)
+        if (photo.id != mainPhoto?.id) photo,
+    ],
+    viewPhotos: true,
   );
 }
 

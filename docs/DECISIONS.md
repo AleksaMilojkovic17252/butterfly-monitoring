@@ -2331,7 +2331,7 @@ nectar link is refused with the observation named; add refused for a non-member,
 read-only; soft delete refused for a linked record and allowed otherwise, Restore works, locked visit refuses both; a non-superuser admin (Admin group) sees Add and saves.
 
 ## D-107 · Shared project records (T112)
-2026-11-06 · accepted · T112, *amends D-086, D-087 and D-100*
+2026-11-06 · accepted · T112, *amends D-086, D-087 and D-100* · *amended by D-142: observation photos are now shared*
 Inside a project, members see each other's plant records (with uploaded photos), habitat features, butterfly observations and finished visits, read-only. Writes stay own-only; an admin can still edit everything.
 1. **Read scope and write scope are two functions.** `plant_resources_for` and `habitat_features_for` return every live record of the user's projects (the link check, `_check_plant_links`, and the exports dataset use them; D-086's
    "a link stays in the observation's project" holds). `own_plant_resources_for` and `own_habitat_features_for` are the old bodies (all rows for an admin, `created_by = user` otherwise) and decide `_plant_or_404`,
@@ -2339,7 +2339,7 @@ Inside a project, members see each other's plant records (with uploaded photos),
    upload steps; `viewable_photos_for` (it plus the photos of every visible plant record) is used only by the content and thumbnail downloads.
 2. **Pull rules.** Plant records, habitat features and observations: every row of the project, tombstones included (D-049), with `select_related` so no query per row. Visits: every visit of the project in any status (changed at the phone test: data collected on a transect belongs to the project, so no visit is private; this replaces T112 decision 6's "finished ones only"). Photos: the user's own, plus photos of other members' plant records
    **only once `upload_status = uploaded`** (a pending one would show as an upload in progress in this phone's Sync status; `complete_upload` saves the photo, so its version moves on and it arrives then).
-   Observation photos and track points are not shared. `visits_for`, `counted_visits` and `observations_for` stay own-only, so REST and write checks are unchanged.
+   Observation photos (shared since D-142) and track points are not shared. `visits_for`, `counted_visits` and `observations_for` stay own-only, so REST and write checks are unchanged.
 3. **Names.** `created_by_name` (plant, habitat) and `recorded_by_name` (observation) are output-only serializer fields and join `SERVER_OWNED_FIELDS`, so they are never a merge difference. They are three Drift
    columns (`createdByName` ×2, `recordedByName`), not one, because the map popup says "Recorded by". Visits carry no name. Text on the phone: "You" for the user's own, else the name, else "Another researcher".
 4. **Drift schema 18.** `from17To18` adds the three columns and deletes the `cursor:%` rows, as `from12To13` did: the cursor is already past other members' older rows and they would never arrive.
@@ -2350,7 +2350,7 @@ Inside a project, members see each other's plant records (with uploaded photos),
 6. **Own lists stay own.** `watchCountedVisits` and `watchListedVisits` filter by `observerId`; `watchProjectVisits` and `watchProjectObservations` already filtered by owner. Drafts, in progress, the
    Unsynced badge, Sync status and the visit detail only ever see the user's own rows.
 7. **Map.** A layer "Other members' observations" (purple, on by default, with a legend dot per point layer in the Layers sheet). The Filters sheet applies to it except the visit filter. The popup is read-only
-   (species × count, Seen, Recorded by; no Open, no photo). **An observation on a visit that is not on the phone is hidden** (rare now that every visit is pulled: a visit soft-deleted on the server). One with no visit is always shown. The species options include species only another member saw; "x of y" and the Visit options stay own.
+   (species × count, Seen, Recorded by; no Open, no photo until D-142). **An observation on a visit that is not on the phone is hidden** (rare now that every visit is pulled: a visit soft-deleted on the server). One with no visit is always shown. The species options include species only another member saw; "x of y" and the Visit options stay own.
 8. **"Linked to N" on delete** counts only observations with `recordedById` = the plant's `createdById`. Another member's link is a server fact this phone may not have pulled, and the creator may delete
    anyway (D-086 keeps links on a soft delete); a link to a missing record already shows "Not on this phone".
 9. **Statistics.** A "My records / Whole project" switch; `statisticsDataProvider` is a family over `({projectId, wholeProject})`. Whole project runs the same pure functions (D-100) on all pulled rows, so
@@ -2899,3 +2899,16 @@ Results: [evaluation/results/postgis-vs-mobilitydb.md](../evaluation/results/pos
    `EXPLAIN (ANALYZE, BUFFERS)` plan nodes, median of 5 (trains) against 10 (T087), different PostgreSQL settings between the parts.
 4. **Storage on this project** (dev database, 2026-12-07): `trip` column 0.90 MB for 237 trips (34,957 instants) against 2.00 MB of
    geometry and `recorded_at` for 54,016 points. The first measured storage figure for the trips (ADR 0001 left it open).
+
+## D-142 · Observation photos are shared in the project (T118)
+2026-12-14 · accepted · T118, *amends D-107 (points 2 and 7)*
+A member who taps another member's butterfly observation on the map sees its photos, read-only. Track points stay unshared.
+1. **Pull:** `pull_photos` sends the caller's own photos in any state, plus every **uploaded** photo of the project, of plant records and observations, tombstones included (D-049). A pending one still stays off other
+   phones (D-107 point 2). Sync brings rows only: the thumbnail is fetched when the popup first shows the photo and kept in `photo_cache/`, the full image when the viewer opens, not kept (T107).
+2. **Read scope only.** `viewable_photos_for` is the live photos of live observations and plant records in `projects_for(user)`. `photos_for` and `observations_for` are not widened: they decide who may upload or add a
+   photo, and push refuses another member's photo by `created_by`.
+3. **Popup:** the main photo (`mainPhotoOf`: primary, else newest) large, any others as small pictures under it; a tap on any of them opens the viewer with `canEdit: false`. Small pictures instead of a swipe: all are
+   visible at once and the dialog keeps no state. The cost is that opening the popup fetches every thumbnail of that observation. The user's own popup is unchanged.
+4. **Drift schema 25** changes no table: `from24To25` deletes the `cursor:%` rows, as `from17To18` did, because the cursor is already past photos uploaded before.
+**Checked by hand** (`tmp/observation-photos/verify.py`, dev database, rolled back): a member gets the row, thumbnail and content; a non-member 404; the three upload steps 404 and a pushed update or delete is rejected for
+another member; a pending photo is not sent; a deleted one arrives as a tombstone.

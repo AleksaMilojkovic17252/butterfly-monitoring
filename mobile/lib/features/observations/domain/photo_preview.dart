@@ -46,6 +46,12 @@ typedef FullImage = ({Uint8List? bytes, String? unavailable});
 /// "Not uploaded yet" can now be fetched.
 typedef PhotoPreviewKey = ({String id, String localPath, String uploadStatus});
 
+/// The photo that stands for a record on the map (T118): the primary one, else
+/// the first of [photos] (`PhotoRepository.watchPhotos` gives the newest
+/// first), or null when there is none.
+Photo? mainPhotoOf(List<Photo> photos) =>
+    photos.where((p) => p.isPrimary).firstOrNull ?? photos.firstOrNull;
+
 extension PhotoPreviewKeyOf on Photo {
   /// The key of the preview providers for this row.
   PhotoPreviewKey get previewKey =>

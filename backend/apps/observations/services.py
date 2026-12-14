@@ -576,22 +576,24 @@ def photos_for(user):
 
 
 def viewable_photos_for(user):
-    """`photos_for(user)` plus the live photos of every plant record the user may see (T112,
-    D-107). Only the content and thumbnail downloads read through this."""
+    """Live photos the user may see (read scope): those of every live observation (T118, D-142)
+    and plant record (T112, D-107) in the projects they are still a member of, whoever took them.
+    Only the content and thumbnail downloads read through this; `photos_for` is the write scope."""
+    observations = ButterflyObservation.objects.alive().filter(project__in=projects_for(user))
     return Photo.objects.alive().filter(
-        Q(pk__in=photos_for(user).values("pk")) | Q(plant_resource__in=plant_resources_for(user))
+        Q(observation__in=observations) | Q(plant_resource__in=plant_resources_for(user))
     )
 
 
 def pull_photos(user, project):
-    """The caller's own photos in the project, deleted rows included (D-049), plus the photos of
-    other members' plant records once uploaded (T112, D-107). A pending one stays off the phone:
-    it would show as an upload in progress. `complete_upload` saves the photo, so its version
-    moves on and it arrives then."""
-    own = Q(observation__project=project) | Q(plant_resource__project=project)
+    """The caller's own photos in the project, plus the other members' once uploaded: of plant
+    records (T112, D-107) and of observations (T118, D-142). Deleted rows included (D-049). A
+    pending one stays off the phone: it would show as an upload in progress. `complete_upload`
+    saves the photo, so its version moves on and it arrives then. Rows only: the phone downloads
+    an image when it shows it."""
     return Photo.objects.filter(
-        Q(own, created_by=user)
-        | Q(plant_resource__project=project, upload_status=UploadStatus.UPLOADED)
+        Q(observation__project=project) | Q(plant_resource__project=project),
+        Q(created_by=user) | Q(upload_status=UploadStatus.UPLOADED),
     )
 
 
@@ -794,8 +796,8 @@ def _save_upload(photo, user):
     photo.refresh_from_db(fields=["server_version"])
 
 
-# Admin photo changes (T113, D-108). The owner of a photo is its parent's `created_by`: the pull
-# sends observation photos only to their `created_by`, so an admin-owned photo would never arrive.
+# Admin photo changes (T113, D-108). The owner of a photo is its parent's `created_by`:
+# only the owner may change a photo from the phone, so the recorder must own an admin's photo too.
 
 
 def admin_store_photo_file(uploaded_file):

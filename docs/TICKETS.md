@@ -26,7 +26,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 - **3 · Sync core:** T025, T026, T029, T030, T027, T028, T031, T032
 - **4 · Field visit and observations:** T033, T034, T035, T036, T037, T042, T039, T044, T045, T055, T040, T041, T043, T038
 - **5 · Photos, environment, export, OGC:** T049, T105, T106, T050, T063, T064, T067, T068, T069, T059
-- **5b · Should/Could fill (moved before stage 6 on 2026-10-30: Must work is ahead of schedule):** T046, T107, T048, T109, T051, T052, T053, T054, T058, T057, T056, T104, T100, T047, T110, T108, T061, T101, T102, T062, T065, T023, T060, T066, T099, T103, T111, T112, T113
+- **5b · Should/Could fill (moved before stage 6 on 2026-10-30: Must work is ahead of schedule):** T046, T107, T048, T109, T051, T052, T053, T054, T058, T057, T056, T104, T100, T047, T110, T108, T061, T101, T102, T062, T065, T023, T060, T066, T099, T103, T111, T112, T113, T118
 - **6 · Simulation and evaluation:** T071, T072, T070, T073, T074
 - **Deferred (not in the build order until the developer picks them up):** T075 (needs a biologist and an outdoor walk) and T114 (can wait; Phase 1 is treated as finished), D-116; T116 (full reorganisation of the active visit screen)
 - **7 · SensorThings (Phase 2):** T076, T077, T078, T079, T081, T080, T115
@@ -155,6 +155,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T115 | [#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) | Live station values and survey-condition alerts on the phone over MQTT | P2 | must | T077, T078, T079, T080 | 3 d | done |
 | T116 | [#133](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/133) | Reorganise the active visit screen so the map is its main part | P2 | should | T115 | — | deferred |
 | T117 | [#134](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/134) | Real weather forecast over EDR and a walk-forecast card on the phone | P2 | should | T083 | 2 d | done |
+| T118 | – | Show other members' observation photos on the map | P1 | could | T107, T112 | 0.5 d | in progress |
 
 ## Acceptance criteria
 
@@ -2493,3 +2494,20 @@ Out of scope: images or map tiles of the forecast (OGC API – Maps or Tiles), I
 Note (T117, 2026-12-01): built as D-130; run, schedule and demo in `docs/setup/weather-forecast.md`. Differences from the text above: one file for the last project fetched, not one per project; the smoke checks are in `scripts/edr-smoke.sh`. VERIFY: parameters `2t`, `10u`, `10v`, `tcc` (0–1), `tp` (m since the run start); 0.1° is offered, **0.25° chosen** by the developer for the download size (51 MB per fetch against about 230 MB); 00/12 UTC runs have 3-hour steps to 144 h and 6-hour ones to 360, 06/18 stop at 144; cfgrib with the eccodes wheels works in the django image without apt packages; pygeoapi reads a replaced file without a restart; rain mapping ≤ 0.1 none, ≤ 0.5 drizzle, ≤ 2.5 light rain, else rain. No criterion asks only for tests or CI. Checked on the stack (D-130). The card differs from its criterion by the developer's choice (2026-12-01): the label is **"Forecast: ECMWF"**, without "real model data", and no attribution is shown. Seen in the nginx log: an authenticated `edr-smoke.sh` run (forecast requests 200, 401 without the credential) and the app asking the endpoint. Not checked on the phone: the build with the review fixes, the offline cache and the never-fetched card (throwaway widget tests only). The systemd timer was syntax-checked, not installed.
 
 Fixed after a code review (2026-12-01): the strip grows with Android's non-linear font scaling; the card's buttons show a spinner and are off while a request runs; rain is rounded up, so more than 0.1 mm per hour never reads as dry; `ECMWF_OPEN_DATA_URL` reaches the container; one fetch at a time (a lock); decoding and netCDF write errors end in the command's own message. Checked with throwaway scripts, offline except one failing request to a made-up host; no new download from ECMWF.
+
+### T118 · Show other members' observation photos on the map
+No GitHub issue · E07 · added 2026-12-14 as a follow-up to T112 · P1 · could · labels: `backend`, `mobile`, `sync`, `could` · est. 0.5 d · **in progress**
+
+Depends on: T107, T112
+
+Why: A tap on another member's butterfly observation opens a popup without its photo, because T112 did not share observation photos (D-107). The developer changed that decision (D-142).
+
+- [x] **Pull:** every uploaded photo of the project, of plant records and observations, plus the caller's own in any state; tombstones included. Rows only, no images.
+- [x] **Downloads:** a project member gets the thumbnail and the full image; anyone else 404. Upload, change and delete stay with the owner.
+- [ ] **Popup:** shows the photo; a tap opens it full screen without Make primary or Delete. More than one photo: all are reachable from the popup. Without a photo it looks as before.
+- [ ] **Offline:** a viewed thumbnail still shows; one never viewed shows the sentence in its place.
+- [ ] **Older photos arrive** after the app update (Drift schema 25 resets the pull cursors), and a deleted photo is gone after the next sync.
+
+Out of scope: track points, an Open button or a detail screen for another member's observation, tests (D-021).
+
+Note (T118, 2026-12-14): built as D-142. The server side was checked with a script on the dev database. The open boxes wait for the developer's review and phone test.

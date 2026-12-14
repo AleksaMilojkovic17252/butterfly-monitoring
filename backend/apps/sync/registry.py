@@ -176,8 +176,9 @@ ENTITIES = [
         ),
         server_owned=frozenset({"derived"}),
     ),
-    # Scoped to created_by = user. The upload fields are the server's own (the three upload steps
-    # set them, not the phone); the bytes never travel through push (T049).
+    # The caller's own photos, plus the other members' once uploaded (T118, D-142). The upload
+    # fields are the server's own (the three upload steps set them, not the phone); the bytes
+    # never travel through push (T049).
     SyncEntity(
         "photo",
         PhotoSyncSerializer,
