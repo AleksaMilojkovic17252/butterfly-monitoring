@@ -28,7 +28,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 - **5 · Photos, environment, export, OGC:** T049, T105, T106, T050, T063, T064, T067, T068, T069, T059
 - **5b · Should/Could fill (moved before stage 6 on 2026-10-30: Must work is ahead of schedule):** T046, T107, T048, T109, T051, T052, T053, T054, T058, T057, T056, T104, T100, T047, T110, T108, T061, T101, T102, T062, T065, T023, T060, T066, T099, T103, T111, T112, T113, T118
 - **6 · Simulation and evaluation:** T071, T072, T070, T073, T074
-- **Deferred (not in the build order until the developer picks them up):** T075 (needs a biologist and an outdoor walk) and T114 (can wait; Phase 1 is treated as finished), D-116; T116 (full reorganisation of the active visit screen)
+- **Deferred (not in the build order until the developer picks them up):** T075 (needs a biologist and an outdoor walk) and T114 (can wait; Phase 1 is treated as finished), D-116; T116 (full reorganisation of the active visit screen); T119 (recorder change and ownership, a rare case found in T118's review)
 - **7 · SensorThings (Phase 2):** T076, T077, T078, T079, T081, T080, T115
 - **8 · EDR (Phase 2):** T082, T083, T084, T085, T117
 - **9 · Moving Features + MobilityDB (Phase 2):** T086, T087, T089, T088, T090, T092, T091, T093, T094
@@ -155,7 +155,8 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T115 | [#132](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/132) | Live station values and survey-condition alerts on the phone over MQTT | P2 | must | T077, T078, T079, T080 | 3 d | done |
 | T116 | [#133](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/133) | Reorganise the active visit screen so the map is its main part | P2 | should | T115 | — | deferred |
 | T117 | [#134](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/134) | Real weather forecast over EDR and a walk-forecast card on the phone | P2 | should | T083 | 2 d | done |
-| T118 | – | Show other members' observation photos on the map | P1 | could | T107, T112 | 0.5 d | in progress |
+| T118 | – | Show other members' observation photos on the map | P1 | could | T107, T112 | 0.5 d | done |
+| T119 | – | Changing an observation's recorder in admin also moves its ownership | P1 | could | T113, T118 | 0.5 d | deferred |
 
 ## Acceptance criteria
 
@@ -2496,7 +2497,7 @@ Note (T117, 2026-12-01): built as D-130; run, schedule and demo in `docs/setup/w
 Fixed after a code review (2026-12-01): the strip grows with Android's non-linear font scaling; the card's buttons show a spinner and are off while a request runs; rain is rounded up, so more than 0.1 mm per hour never reads as dry; `ECMWF_OPEN_DATA_URL` reaches the container; one fetch at a time (a lock); decoding and netCDF write errors end in the command's own message. Checked with throwaway scripts, offline except one failing request to a made-up host; no new download from ECMWF.
 
 ### T118 · Show other members' observation photos on the map
-No GitHub issue · E07 · added 2026-12-14 as a follow-up to T112 · P1 · could · labels: `backend`, `mobile`, `sync`, `could` · est. 0.5 d · **in progress**
+No GitHub issue · E07 · added 2026-12-14 as a follow-up to T112 · P1 · could · labels: `backend`, `mobile`, `sync`, `could` · est. 0.5 d · **done**
 
 Depends on: T107, T112
 
@@ -2510,4 +2511,22 @@ Why: A tap on another member's butterfly observation opens a popup without its p
 
 Out of scope: track points, an Open button or a detail screen for another member's observation, tests (D-021).
 
-Note (T118, 2026-12-14): built as D-142. The server side was checked with a script on the dev database. The open boxes wait for the developer's review and phone test.
+Note (T118, 2026-12-14): built as D-142. The server side was checked with a script on the dev database. Reviewed by the developer and merged into `main` on 2026-12-14. The open boxes are the phone checks, whose result is not recorded here. The code review found one rare case, left for T119.
+
+### T119 · Changing an observation's recorder in admin also moves its ownership
+No GitHub issue · E07 · added 2026-12-14 from the code review of T118 · P1 · could · labels: `backend`, `sync`, `could` · est. 0.5 d · **deferred**
+
+Depends on: T113, T118
+
+Why: An admin can change an observation's `recorded_by` from A to B. The phone decides "mine" by `recorded_by`, but push and the photo scopes check `created_by`, which stays A. B then sees Edit, and since T118 also Make primary and Delete on A's photos, and the server rejects every such change: a deleted photo disappears from B's phone and leaves a rejected item in Sync status. A can no longer edit the record on the phone. Rare: on 2026-12-14 the dev database had no live observation whose recorder and creator differ.
+
+- [ ] **Ownership follows the recorder:** when an admin edit changes `recorded_by`, the observation's `created_by` and that of its photos become the new recorder, in the same transaction and with history rows (the rule D-108 already has for an admin add).
+- [ ] **Phones, shown by hand:** after a sync, B can edit the observation and make primary or delete its photos without a rejection; A sees it read-only on the map, with its photos.
+- [ ] **Records:** a decision entry that refines D-108.
+
+To settle in the plan:
+1. **An observation on A's visit.** Moving `created_by` is not enough: `_check_context` looks the visit up in `visits_for(user)`, so B's change of taxon or section would still be refused ("This visit was not found"). Simplest: for an observation on a visit, allow only the visit's researcher as recorder, as D-108 does on add, so a change of recorder is left for observations without a visit.
+2. **A's unsent work.** A photo of A's still `pending` would get 404 on upload once B owns it, and A's queued changes would be rejected. Either refuse the change while a photo is pending, or accept it and say so in the form's help text.
+3. **Rows that already differ:** check for them; a data migration only if there are any.
+
+Out of scope: changing a visit's researcher, plant records and habitat features, tests (D-021).
