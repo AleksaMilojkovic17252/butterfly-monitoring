@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1200" viewBox="0 0 1180 1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker></defs>
+<rect width="1180" height="1200" fill="white"/>
+<rect x="290" y="18" width="220" height="44" rx="22" fill="#ffffff" stroke="#444444" stroke-width="1.8"/>
+<text x="400" y="45" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">stiže mutacija</text>
+<polygon points="400,85.0 565.0,135 400,185.0 235.0,135" fill="#f4f8fc" stroke="#1f6fb2" stroke-width="1.6"/>
+<text x="400" y="131.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">ispravan oblik, poznat tip,</text>
+<text x="400" y="146.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">sme li aplikacija da ga menja?</text>
+<polygon points="400,205.0 565.0,255 400,305.0 235.0,255" fill="#f4f8fc" stroke="#1f6fb2" stroke-width="1.6"/>
+<text x="400" y="251.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">mutation_id</text>
+<text x="400" y="266.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">već obrađen?</text>
+<rect x="255.0" y="332.0" width="290" height="56" rx="4" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="400" y="356.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">uklanjanje polja koja</text>
+<text x="400" y="371.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">postavlja samo server</text>
+<rect x="255.0" y="412.0" width="290" height="56" rx="4" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="400" y="436.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">čitanje reda uz zaključavanje</text>
+<text x="400" y="451.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">(i obrisani redovi)</text>
+<polygon points="400,495.0 565.0,545 400,595.0 235.0,545" fill="#f4f8fc" stroke="#1f6fb2" stroke-width="1.6"/>
+<text x="400" y="541.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">kreiranje zapisa koji</text>
+<text x="400" y="556.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">server nema?</text>
+<polygon points="400,620.0 565.0,670 400,720.0 235.0,670" fill="#f4f8fc" stroke="#1f6fb2" stroke-width="1.6"/>
+<text x="400" y="666.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">vlasnik ili administrator, nije</text>
+<text x="400" y="681.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">obrisan, projekat otvoren?</text>
+<polygon points="400,740.0 565.0,790 400,840.0 235.0,790" fill="#f4f8fc" stroke="#1f6fb2" stroke-width="1.6"/>
+<text x="400" y="794.0" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">poseta zaključana?</text>
+<polygon points="400,860.0 565.0,910 400,960.0 235.0,910" fill="#f4f8fc" stroke="#1f6fb2" stroke-width="1.6"/>
+<text x="400" y="906.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">base_version =</text>
+<text x="400" y="921.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">server_version?</text>
+<rect x="255.0" y="1012.0" width="290" height="56" rx="4" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="400" y="1036.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">servisna funkcija tipa: pravila,</text>
+<text x="400" y="1051.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">deonica, oznake kvaliteta</text>
+<rect x="325.0" y="1128.0" width="150" height="44" rx="22.0" fill="#eef6ee" stroke="#3f7d3f" stroke-width="1.8"/>
+<text x="400" y="1155" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#3f7d3f">applied</text>
+<rect x="665.0" y="882.0" width="270" height="56" rx="4" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="800" y="906.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">trostrano spajanje: osnova</text>
+<text x="800" y="921.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">(istorija), server, klijent</text>
+<polygon points="800,990.0 965.0,1040 800,1090.0 635.0,1040" fill="#f4f8fc" stroke="#1f6fb2" stroke-width="1.6"/>
+<text x="800" y="1036.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">isto polje promenjeno</text>
+<text x="800" y="1051.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">na obe strane?</text>
+<rect x="665.0" y="1122.0" width="270" height="56" rx="4" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="800" y="1146.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">servisna funkcija, samo polja</text>
+<text x="800" y="1161.5" font-size="12" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#111">koja je telefon promenio</text>
+<rect x="1015.0" y="1008.0" width="150" height="64" rx="32.0" fill="#fdf3e6" stroke="#c0661c" stroke-width="1.8"/>
+<text x="1090" y="1038" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#c0661c">conflict</text>
+<text x="1090" y="1055" font-size="11" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#444">ništa nije primenjeno</text>
+<rect x="1015.0" y="1128.0" width="150" height="44" rx="22.0" fill="#eef6ee" stroke="#3f7d3f" stroke-width="1.8"/>
+<text x="1090" y="1155" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#3f7d3f">merged</text>
+<rect x="15.0" y="223.0" width="190" height="64" rx="32.0" fill="#eef6ee" stroke="#3f7d3f" stroke-width="1.8"/>
+<text x="110" y="253" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#3f7d3f">duplicate</text>
+<text x="110" y="270" font-size="11" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#444">ponovo sačuvan rezultat</text>
+<rect x="715.0" y="360.0" width="230" height="80" rx="40.0" fill="#fbeeee" stroke="#a04040" stroke-width="1.8"/>
+<text x="830" y="391" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#a04040">rejected</text>
+<text x="830" y="408" font-size="11" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#444">i kada pravilo iz</text>
+<text x="830" y="422" font-size="11" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#444">odeljka 4.6 nije ispunjeno</text>
+<path d="M400,62 L400,83.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M400,185.0 L400,203.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="408" y="203.0" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">da</text>
+<path d="M400,305.0 L400,330.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="408" y="323.0" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">ne</text>
+<path d="M400,388.0 L400,410.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M400,468.0 L400,493.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M400,595.0 L400,618.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="408" y="613.0" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">ne</text>
+<path d="M400,720.0 L400,738.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="408" y="738.0" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">da</text>
+<path d="M400,840.0 L400,858.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="408" y="858.0" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">ne</text>
+<path d="M400,960.0 L400,1010.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="408" y="978.0" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">da</text>
+<path d="M400,1068.0 L400,1120.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M235.0,255 L207,255" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="221.0" y="247" font-size="11" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">da</text>
+<path d="M235.0,545 L110,545 L110,1040 L253.0,1040" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="221.0" y="537" font-size="11" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">da</text>
+<path d="M565.0,135 L830,135 L830,358" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="579.0" y="127" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">ne</text>
+<path d="M565.0,670 L780,670 L780,442" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="579.0" y="662" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">ne</text>
+<path d="M565.0,790 L880,790 L880,442" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="579.0" y="782" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">da</text>
+<path d="M565.0,910 L663.0,910" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="579.0" y="902" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">ne</text>
+<path d="M800,938.0 L800,988.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M965.0,1040 L1013.0,1040" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="977.0" y="1032" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">da</text>
+<path d="M800,1090.0 L800,1120.0" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="808" y="1108.0" font-size="11" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#555">ne</text>
+<path d="M935.0,1150 L1013.0,1150" fill="none" stroke="#333333" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+</svg>

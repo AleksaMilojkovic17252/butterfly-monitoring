@@ -212,7 +212,9 @@ every 3 h. The times show the same zone bug as B1: 15:00 UTC appears as 15:00 CE
 21.7–22.05 °E, 43.2–43.55 °N (2 × 2 cells per step). A small box in the town (seen: 21.90–21.94 °E, 43.31–43.33 °N)
 lies between centres and pygeoapi answers **500** (finding 4), even though it is inside the file's area. A box with
 exactly one centre (seen: 21.77–22.02 °E, 43.24–43.38 °N) comes back as a `PointSeries`, so the plugin draws a point;
-a raster needs two centres on each axis (west of 21.75, east of 22.0, south of 43.25, north of 43.5).
+a raster needs two centres on each axis (west of 21.75, east of 22.0, south of 43.25, north of 43.5). With two on
+one axis and one on the other (seen 2026-12-08: 21.61–22.17 °E, 43.12–43.49 °N, a 1 × 2 `Grid`) the plugin fails with
+"list index out of range": it takes the cell size from the first two values of each axis.
 
 ### B4. The same plugin against FMI (optional, 5 minutes, nice for the thesis)
 

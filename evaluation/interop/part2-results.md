@@ -125,7 +125,9 @@ gave the same results; only that run is reported above.
    404. Seen on `weather-grid` and `weather-forecast`; the latter's file covers only the project it was fetched for
    (now Niš), so a box near Novi Sad fails there. Inside the file too (QGIS, 2026-12-07): a 3 × 3 km box in Niš
    (21.90–21.94 °E, 43.31–43.33 °N) lies between the 0.25° forecast's cell centres and answers 500; a box holding
-   one centre answers 200.
+   one centre answers 200. The QGIS EDR plugin then needs two centres on **each** axis: one centre comes back as a
+   `PointSeries` (drawn as a point), and a 1 × 2 `Grid` (2026-12-08, 43.12–43.49 °N, just short of the 43.5 row) fails
+   to load with "list index out of range", because `RasterTemplate` takes the cell size from `y[1] − y[0]`.
 5. **FROST's service root has relative URLs** (`/v1.0/Datastreams`), because `serviceRootUrl` is empty so that
    internal and nginx clients each get their own links (D-118). The STA suite refuses that ("not compliant to
    SensorThings API"), so it tests `frost-cite`, a second FROST with an absolute `serviceRootUrl` on the same

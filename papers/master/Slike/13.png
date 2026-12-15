@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1245" height="350" viewBox="0 0 1245 350" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b98a3e"/></marker><marker id="aS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker><marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f7d3f"/></marker></defs>
+<rect width="1245" height="350" fill="white"/>
+<rect x="30" y="110" width="160" height="56" rx="10" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="110.0" y="143.0" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">draft</text>
+<rect x="235" y="110" width="160" height="56" rx="10" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="315.0" y="143.0" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">in_progress</text>
+<rect x="440" y="110" width="160" height="56" rx="10" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="520.0" y="143.0" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">completed</text>
+<rect x="645" y="110" width="160" height="56" rx="10" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="725.0" y="143.0" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">synced</text>
+<rect x="850" y="110" width="160" height="56" rx="10" fill="#ffffff" stroke="#444444" stroke-width="1.6"/>
+<text x="930.0" y="143.0" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">reviewed</text>
+<rect x="1055" y="110" width="160" height="56" rx="10" fill="#eeeeee" stroke="#555555" stroke-width="1.6"/>
+<text x="1135.0" y="143.0" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">locked</text>
+<rect x="132.5" y="270" width="160" height="56" rx="10" fill="#fbeeee" stroke="#a04040" stroke-width="1.6"/>
+<text x="212.5" y="303.0" font-size="14" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" fill="#111">cancelled</text>
+<path d="M190,138.0 L233,138.0" fill="none" stroke="#b98a3e" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aP)"/>
+<path d="M395,138.0 L438,138.0" fill="none" stroke="#b98a3e" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aP)"/>
+<path d="M600,138.0 L643,138.0" fill="none" stroke="#1f6fb2" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aS)"/>
+<path d="M805,138.0 L848,138.0" fill="none" stroke="#3f7d3f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aA)"/>
+<path d="M1010,138.0 L1053,138.0" fill="none" stroke="#3f7d3f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aA)"/>
+<path d="M475.0,110 L475.0,30 L1155.0,30 L1155.0,108" fill="none" stroke="#3f7d3f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aA)"/>
+<path d="M535.0,110 L535.0,68 L910.0,68 L910.0,108" fill="none" stroke="#3f7d3f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aA)"/>
+<path d="M1115.0,166 L1115.0,200 L950.0,200 L950.0,168" fill="none" stroke="#3f7d3f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aA)"/>
+<path d="M725.0,166 L725.0,232 L1180.0,232 L1180.0,168" fill="none" stroke="#3f7d3f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aA)"/>
+<path d="M110.0,166 L110.0,298.0 L130.5,298.0" fill="none" stroke="#b98a3e" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aP)"/>
+<path d="M315.0,166 L315.0,298.0 L294.5,298.0" fill="none" stroke="#b98a3e" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aP)"/>
+<rect x="420" y="272" width="400" height="56" rx="6" fill="white" stroke="#c4c9d4"/>
+<text x="434" y="293" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#222">Ko pravi prelaz:</text>
+<path d="M430,310 L470,310" fill="none" stroke="#b98a3e" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aP)"/>
+<text x="480" y="314" font-size="12" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#222">aplikacija</text>
+<path d="M550,310 L590,310" fill="none" stroke="#1f6fb2" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aS)"/>
+<text x="600" y="314" font-size="12" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#222">server</text>
+<path d="M660,310 L700,310" fill="none" stroke="#3f7d3f" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aA)"/>
+<text x="710" y="314" font-size="12" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#222">administrator</text>
+</svg>

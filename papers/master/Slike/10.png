@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1650" height="930" viewBox="0 0 1650 930">
+<rect width="1650" height="930" fill="white"/>
+<path d="M375,90 L440,90" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="383.0" y1="83.0" x2="383.0" y2="97.0" stroke="#333" stroke-width="1.3"/><line x1="388.0" y1="83.0" x2="388.0" y2="97.0" stroke="#333" stroke-width="1.3"/>
+<line x1="426.0" y1="90.0" x2="440.0" y2="83.0" stroke="#333" stroke-width="1.3"/><line x1="426.0" y1="90.0" x2="440.0" y2="90.0" stroke="#333" stroke-width="1.3"/><line x1="426.0" y1="90.0" x2="440.0" y2="97.0" stroke="#333" stroke-width="1.3"/><circle cx="420.0" cy="90.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<path d="M690,90 L780,90" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="698.0" y1="83.0" x2="698.0" y2="97.0" stroke="#333" stroke-width="1.3"/><line x1="703.0" y1="83.0" x2="703.0" y2="97.0" stroke="#333" stroke-width="1.3"/>
+<line x1="766.0" y1="90.0" x2="780.0" y2="83.0" stroke="#333" stroke-width="1.3"/><line x1="766.0" y1="90.0" x2="780.0" y2="90.0" stroke="#333" stroke-width="1.3"/><line x1="766.0" y1="90.0" x2="780.0" y2="97.0" stroke="#333" stroke-width="1.3"/><circle cx="760.0" cy="90.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<path d="M150,227 L150,400" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="157.0" y1="235.0" x2="143.0" y2="235.0" stroke="#333" stroke-width="1.3"/><line x1="157.0" y1="240.0" x2="143.0" y2="240.0" stroke="#333" stroke-width="1.3"/>
+<line x1="143.0" y1="392.0" x2="157.0" y2="392.0" stroke="#333" stroke-width="1.3"/><line x1="143.0" y1="387.0" x2="157.0" y2="387.0" stroke="#333" stroke-width="1.3"/>
+<path d="M565,176 L565,300" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="572.0" y1="184.0" x2="558.0" y2="184.0" stroke="#333" stroke-width="1.3"/><line x1="572.0" y1="189.0" x2="558.0" y2="189.0" stroke="#333" stroke-width="1.3"/>
+<line x1="565.0" y1="286.0" x2="572.0" y2="300.0" stroke="#333" stroke-width="1.3"/><line x1="565.0" y1="286.0" x2="565.0" y2="300.0" stroke="#333" stroke-width="1.3"/><line x1="565.0" y1="286.0" x2="558.0" y2="300.0" stroke="#333" stroke-width="1.3"/><circle cx="565.0" cy="280.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<path d="M375,200 L400,200 L400,360 L440,360" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="383.0" y1="193.0" x2="383.0" y2="207.0" stroke="#333" stroke-width="1.3"/><line x1="388.0" y1="193.0" x2="388.0" y2="207.0" stroke="#333" stroke-width="1.3"/>
+<line x1="426.0" y1="360.0" x2="440.0" y2="353.0" stroke="#333" stroke-width="1.3"/><line x1="426.0" y1="360.0" x2="440.0" y2="360.0" stroke="#333" stroke-width="1.3"/><line x1="426.0" y1="360.0" x2="440.0" y2="367.0" stroke="#333" stroke-width="1.3"/><circle cx="420.0" cy="360.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<path d="M575,589 L575,660" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="582.0" y1="597.0" x2="568.0" y2="597.0" stroke="#333" stroke-width="1.3"/><line x1="582.0" y1="602.0" x2="568.0" y2="602.0" stroke="#333" stroke-width="1.3"/>
+<line x1="575.0" y1="646.0" x2="582.0" y2="660.0" stroke="#333" stroke-width="1.3"/><line x1="575.0" y1="646.0" x2="575.0" y2="660.0" stroke="#333" stroke-width="1.3"/><line x1="575.0" y1="646.0" x2="568.0" y2="660.0" stroke="#333" stroke-width="1.3"/><circle cx="575.0" cy="640.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<path d="M740,360 L800,360" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="748.0" y1="353.0" x2="748.0" y2="367.0" stroke="#333" stroke-width="1.3"/><circle cx="759.0" cy="360.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<line x1="786.0" y1="360.0" x2="800.0" y2="353.0" stroke="#333" stroke-width="1.3"/><line x1="786.0" y1="360.0" x2="800.0" y2="360.0" stroke="#333" stroke-width="1.3"/><line x1="786.0" y1="360.0" x2="800.0" y2="367.0" stroke="#333" stroke-width="1.3"/><circle cx="780.0" cy="360.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<path d="M930,193 L930,300" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="937.0" y1="201.0" x2="923.0" y2="201.0" stroke="#333" stroke-width="1.3"/><circle cx="930.0" cy="212.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<line x1="930.0" y1="286.0" x2="937.0" y2="300.0" stroke="#333" stroke-width="1.3"/><line x1="930.0" y1="286.0" x2="930.0" y2="300.0" stroke="#333" stroke-width="1.3"/><line x1="930.0" y1="286.0" x2="923.0" y2="300.0" stroke="#333" stroke-width="1.3"/><circle cx="930.0" cy="280.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<path d="M1190,360 L1270,360" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="1198.0" y1="353.0" x2="1198.0" y2="367.0" stroke="#333" stroke-width="1.3"/><circle cx="1209.0" cy="360.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<line x1="1256.0" y1="360.0" x2="1270.0" y2="353.0" stroke="#333" stroke-width="1.3"/><line x1="1256.0" y1="360.0" x2="1270.0" y2="360.0" stroke="#333" stroke-width="1.3"/><line x1="1256.0" y1="360.0" x2="1270.0" y2="367.0" stroke="#333" stroke-width="1.3"/><circle cx="1250.0" cy="360.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<path d="M355,227 L355,880 L1000,880 L1000,623" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="362.0" y1="235.0" x2="348.0" y2="235.0" stroke="#333" stroke-width="1.3"/><line x1="362.0" y1="240.0" x2="348.0" y2="240.0" stroke="#333" stroke-width="1.3"/>
+<line x1="1000.0" y1="637.0" x2="993.0" y2="623.0" stroke="#333" stroke-width="1.3"/><line x1="1000.0" y1="637.0" x2="1000.0" y2="623.0" stroke="#333" stroke-width="1.3"/><line x1="1000.0" y1="637.0" x2="1007.0" y2="623.0" stroke="#333" stroke-width="1.3"/><circle cx="1000.0" cy="643.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<rect x="30" y="40" width="345" height="187" rx="5" fill="white" stroke="#2f5d8a" stroke-width="1.4"/><path d="M30,66 V45 a5,5 0 0,1 5,-5 H370 a5,5 0 0,1 5,5 V66 Z" fill="#dbe7f3"/><line x1="30" y1="66" x2="375" y2="66" stroke="#2f5d8a" stroke-width="1"/><text x="40" y="58" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111">project</text>
+<text x="38" y="80" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">PK</text>
+<text x="76" y="80" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">id</text>
+<text x="367" y="80" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">uuid</text>
+<text x="76" y="97" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">name</text>
+<text x="367" y="97" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="38" y="114" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="76" y="114" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">owner_id</text>
+<text x="367" y="114" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ app_user</text>
+<text x="76" y="131" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">start_date</text>
+<text x="367" y="131" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">date</text>
+<text x="76" y="148" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">end_date</text>
+<text x="367" y="148" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">date</text>
+<text x="76" y="165" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">area</text>
+<text x="367" y="165" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">MultiPolygon</text>
+<text x="38" y="182" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="76" y="182" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">taxon_list_version_id</text>
+<text x="367" y="182" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ taxon_list_version</text>
+<text x="76" y="199" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">basemap</text>
+<text x="367" y="199" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="76" y="216" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">closed_at</text>
+<text x="367" y="216" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">timestamptz</text>
+<rect x="30" y="400" width="300" height="272" rx="5" fill="white" stroke="#2f5d8a" stroke-width="1.4"/><path d="M30,426 V405 a5,5 0 0,1 5,-5 H325 a5,5 0 0,1 5,5 V426 Z" fill="#dbe7f3"/><line x1="30" y1="426" x2="330" y2="426" stroke="#2f5d8a" stroke-width="1"/><text x="40" y="418" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111">project_protocol</text>
+<text x="38" y="440" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">PK</text>
+<text x="76" y="440" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">id</text>
+<text x="322" y="440" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">uuid</text>
+<text x="38" y="457" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="76" y="457" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">project_id</text>
+<text x="322" y="457" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ project</text>
+<text x="76" y="474" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">protocol_version</text>
+<text x="322" y="474" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="76" y="491" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">season_start</text>
+<text x="322" y="491" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">date</text>
+<text x="76" y="508" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">season_end</text>
+<text x="322" y="508" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">date</text>
+<text x="76" y="525" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">day_start_time</text>
+<text x="322" y="525" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">time</text>
+<text x="76" y="542" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">day_end_time</text>
+<text x="322" y="542" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">time</text>
+<text x="76" y="559" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">time_zone</text>
+<text x="322" y="559" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="76" y="576" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#555">granice vremena (5)</text>
+<text x="322" y="576" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">numeric, bool</text>
+<text x="76" y="593" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#555">GPS podešavanja (4)</text>
+<text x="322" y="593" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">int, numeric</text>
+<text x="76" y="610" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">max_distance_from_transect_m</text>
+<text x="322" y="610" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">numeric</text>
+<text x="76" y="627" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">high_count_threshold</text>
+<text x="322" y="627" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">int</text>
+<text x="76" y="644" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">min_coverage_pct</text>
+<text x="322" y="644" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">int</text>
+<text x="76" y="661" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">target_visits_per_season</text>
+<text x="322" y="661" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">int</text>
+<rect x="440" y="40" width="250" height="136" rx="5" fill="white" stroke="#2f5d8a" stroke-width="1.4"/><path d="M440,66 V45 a5,5 0 0,1 5,-5 H685 a5,5 0 0,1 5,5 V66 Z" fill="#dbe7f3"/><line x1="440" y1="66" x2="690" y2="66" stroke="#2f5d8a" stroke-width="1"/><text x="450" y="58" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111">transect</text>
+<text x="448" y="80" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">PK</text>
+<text x="486" y="80" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">id</text>
+<text x="682" y="80" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">uuid</text>
+<text x="448" y="97" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="486" y="97" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">project_id</text>
+<text x="682" y="97" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ project</text>
+<text x="486" y="114" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">code</text>
+<text x="682" y="114" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="486" y="131" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">name</text>
+<text x="682" y="131" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="486" y="148" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">active</text>
+<text x="682" y="148" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">bool</text>
+<text x="486" y="165" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">geometry</text>
+<text x="682" y="165" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">LineString</text>
+<rect x="780" y="40" width="300" height="153" rx="5" fill="white" stroke="#2f5d8a" stroke-width="1.4"/><path d="M780,66 V45 a5,5 0 0,1 5,-5 H1075 a5,5 0 0,1 5,5 V66 Z" fill="#dbe7f3"/><line x1="780" y1="66" x2="1080" y2="66" stroke="#2f5d8a" stroke-width="1"/><text x="790" y="58" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111">transect_section</text>
+<text x="788" y="80" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">PK</text>
+<text x="826" y="80" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">id</text>
+<text x="1072" y="80" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">uuid</text>
+<text x="788" y="97" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="826" y="97" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">transect_id</text>
+<text x="1072" y="97" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ transect</text>
+<text x="826" y="114" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">section_code</text>
+<text x="1072" y="114" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="826" y="131" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">sequence_number</text>
+<text x="1072" y="131" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">int</text>
+<text x="788" y="148" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="826" y="148" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">habitat_type_id</text>
+<text x="1072" y="148" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ habitat_type</text>
+<text x="788" y="165" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="826" y="165" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">management_type_id</text>
+<text x="1072" y="165" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ management_type</text>
+<text x="826" y="182" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">geometry</text>
+<text x="1072" y="182" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">LineString</text>
+<rect x="440" y="300" width="300" height="289" rx="5" fill="white" stroke="#2f5d8a" stroke-width="1.4"/><path d="M440,326 V305 a5,5 0 0,1 5,-5 H735 a5,5 0 0,1 5,5 V326 Z" fill="#dbe7f3"/><line x1="440" y1="326" x2="740" y2="326" stroke="#2f5d8a" stroke-width="1"/><text x="450" y="318" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111">survey_visit</text>
+<text x="448" y="340" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">PK</text>
+<text x="486" y="340" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">id</text>
+<text x="732" y="340" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">uuid</text>
+<text x="448" y="357" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="486" y="357" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">project_id</text>
+<text x="732" y="357" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ project</text>
+<text x="448" y="374" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="486" y="374" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">transect_id</text>
+<text x="732" y="374" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ transect</text>
+<text x="448" y="391" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="486" y="391" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">observer_id</text>
+<text x="732" y="391" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ app_user</text>
+<text x="486" y="408" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">status</text>
+<text x="732" y="408" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="486" y="425" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">cancel_reason</text>
+<text x="732" y="425" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="486" y="442" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">started_at</text>
+<text x="732" y="442" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">timestamptz</text>
+<text x="486" y="459" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">ended_at</text>
+<text x="732" y="459" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">timestamptz</text>
+<text x="486" y="476" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">pauses</text>
+<text x="732" y="476" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">jsonb</text>
+<text x="486" y="493" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#555">vreme na početku i kraju (6)</text>
+<text x="732" y="493" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">numeric, int</text>
+<text x="486" y="510" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">distance_walked_m</text>
+<text x="732" y="510" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">numeric</text>
+<text x="486" y="527" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">route_coverage_pct</text>
+<text x="732" y="527" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">numeric</text>
+<text x="486" y="544" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">zero_observation_confirmed</text>
+<text x="732" y="544" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">bool</text>
+<text x="486" y="561" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">quality_flags</text>
+<text x="732" y="561" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text[]</text>
+<text x="486" y="578" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">locked_at</text>
+<text x="732" y="578" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">timestamptz</text>
+<rect x="440" y="660" width="270" height="153" rx="5" fill="white" stroke="#2f5d8a" stroke-width="1.4"/><path d="M440,686 V665 a5,5 0 0,1 5,-5 H705 a5,5 0 0,1 5,5 V686 Z" fill="#dbe7f3"/><line x1="440" y1="686" x2="710" y2="686" stroke="#2f5d8a" stroke-width="1"/><text x="450" y="678" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111">survey_track_point</text>
+<text x="448" y="700" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">PK</text>
+<text x="486" y="700" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">id</text>
+<text x="702" y="700" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">uuid</text>
+<text x="448" y="717" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="486" y="717" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">survey_visit_id</text>
+<text x="702" y="717" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ survey_visit</text>
+<text x="486" y="734" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">sequence_number</text>
+<text x="702" y="734" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">int</text>
+<text x="486" y="751" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">recorded_at</text>
+<text x="702" y="751" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">timestamptz</text>
+<text x="486" y="768" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">accuracy_m</text>
+<text x="702" y="768" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">numeric</text>
+<text x="486" y="785" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">provider</text>
+<text x="702" y="785" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="486" y="802" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">geometry</text>
+<text x="702" y="802" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">Point</text>
+<rect x="800" y="300" width="390" height="323" rx="5" fill="white" stroke="#2f5d8a" stroke-width="1.4"/><path d="M800,326 V305 a5,5 0 0,1 5,-5 H1185 a5,5 0 0,1 5,5 V326 Z" fill="#dbe7f3"/><line x1="800" y1="326" x2="1190" y2="326" stroke="#2f5d8a" stroke-width="1"/><text x="810" y="318" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111">butterfly_observation</text>
+<text x="808" y="340" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">PK</text>
+<text x="846" y="340" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">id</text>
+<text x="1182" y="340" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">uuid</text>
+<text x="808" y="357" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="846" y="357" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">project_id</text>
+<text x="1182" y="357" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ project</text>
+<text x="808" y="374" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="846" y="374" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">survey_visit_id</text>
+<text x="1182" y="374" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ survey_visit</text>
+<text x="808" y="391" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="846" y="391" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">transect_section_id</text>
+<text x="1182" y="391" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ transect_section</text>
+<text x="808" y="408" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="846" y="408" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">taxon_id</text>
+<text x="1182" y="408" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ taxon</text>
+<text x="808" y="425" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="846" y="425" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">validated_taxon_id</text>
+<text x="1182" y="425" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ taxon</text>
+<text x="808" y="442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="846" y="442" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">recorded_by_id</text>
+<text x="1182" y="442" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ app_user</text>
+<text x="808" y="459" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="846" y="459" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">host_plant_record_id</text>
+<text x="1182" y="459" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ plant_resource_observation</text>
+<text x="808" y="476" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="846" y="476" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">nectar_plant_record_id</text>
+<text x="1182" y="476" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ plant_resource_observation</text>
+<text x="846" y="493" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">observed_at</text>
+<text x="1182" y="493" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">timestamptz</text>
+<text x="846" y="510" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">count</text>
+<text x="1182" y="510" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">int</text>
+<text x="846" y="527" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">source</text>
+<text x="1182" y="527" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="846" y="544" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">identification_confidence</text>
+<text x="1182" y="544" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="846" y="561" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">behaviour</text>
+<text x="1182" y="561" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text[]</text>
+<text x="846" y="578" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">validation_status</text>
+<text x="1182" y="578" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="846" y="595" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">quality_flags</text>
+<text x="1182" y="595" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text[]</text>
+<text x="846" y="612" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">geometry</text>
+<text x="1182" y="612" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">Point</text>
+<rect x="1270" y="300" width="360" height="170" rx="5" fill="white" stroke="#2f5d8a" stroke-width="1.4"/><path d="M1270,326 V305 a5,5 0 0,1 5,-5 H1625 a5,5 0 0,1 5,5 V326 Z" fill="#dbe7f3"/><line x1="1270" y1="326" x2="1630" y2="326" stroke="#2f5d8a" stroke-width="1"/><text x="1280" y="318" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111">photo</text>
+<text x="1278" y="340" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">PK</text>
+<text x="1316" y="340" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">id</text>
+<text x="1622" y="340" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">uuid</text>
+<text x="1278" y="357" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="1316" y="357" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">observation_id</text>
+<text x="1622" y="357" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ butterfly_observation</text>
+<text x="1278" y="374" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#2f5d8a">FK</text>
+<text x="1316" y="374" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">plant_resource_id</text>
+<text x="1622" y="374" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#7a4a10">→ plant_resource_observation</text>
+<text x="1316" y="391" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">sha256</text>
+<text x="1622" y="391" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="1316" y="408" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">mime_type</text>
+<text x="1622" y="408" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="1316" y="425" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">file_size</text>
+<text x="1622" y="425" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">int</text>
+<text x="1316" y="442" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">storage_key</text>
+<text x="1622" y="442" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<text x="1316" y="459" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" fill="#111">upload_status</text>
+<text x="1622" y="459" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="10.5" text-anchor="end" fill="#666">text</text>
+<rect x="1270" y="40" width="350" height="32" rx="5" fill="#fdf6ec" stroke="#b98a3e" stroke-width="1.4"/><text x="1445.0" y="60" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">app_user</text>
+<rect x="1270" y="84" width="350" height="32" rx="5" fill="#fdf6ec" stroke="#b98a3e" stroke-width="1.4"/><text x="1445.0" y="104" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">taxon</text>
+<rect x="1270" y="128" width="350" height="32" rx="5" fill="#fdf6ec" stroke="#b98a3e" stroke-width="1.4"/><text x="1445.0" y="148" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">taxon_list_version</text>
+<rect x="1270" y="172" width="350" height="32" rx="5" fill="#fdf6ec" stroke="#b98a3e" stroke-width="1.4"/><text x="1445.0" y="192" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">habitat_type</text>
+<rect x="1270" y="216" width="350" height="32" rx="5" fill="#fdf6ec" stroke="#b98a3e" stroke-width="1.4"/><text x="1445.0" y="236" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">management_type</text>
+<rect x="1230" y="640" width="400" height="135" rx="6" fill="white" stroke="#c4c9d4"/>
+<line x1="1245" y1="662" x2="1295" y2="662" stroke="#333" stroke-width="1.3"/><line x1="1287.0" y1="669.0" x2="1287.0" y2="655.0" stroke="#333" stroke-width="1.3"/><line x1="1282.0" y1="669.0" x2="1282.0" y2="655.0" stroke="#333" stroke-width="1.3"/>
+<text x="1307" y="666" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222">tačno jedan</text>
+<line x1="1245" y1="686" x2="1295" y2="686" stroke="#333" stroke-width="1.3"/><line x1="1287.0" y1="693.0" x2="1287.0" y2="679.0" stroke="#333" stroke-width="1.3"/><circle cx="1276.0" cy="686.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="1307" y="690" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222">nula ili jedan</text>
+<line x1="1245" y1="710" x2="1295" y2="710" stroke="#333" stroke-width="1.3"/><line x1="1281.0" y1="710.0" x2="1295.0" y2="703.0" stroke="#333" stroke-width="1.3"/><line x1="1281.0" y1="710.0" x2="1295.0" y2="710.0" stroke="#333" stroke-width="1.3"/><line x1="1281.0" y1="710.0" x2="1295.0" y2="717.0" stroke="#333" stroke-width="1.3"/><circle cx="1275.0" cy="710.0" r="4.5" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="1307" y="714" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222">nula ili više</text>
+<rect x="1253" y="726" width="34" height="16" rx="3" fill="#dbe7f3" stroke="#2f5d8a" stroke-width="1.3"/>
+<text x="1307" y="738" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222">tabela</text>
+<rect x="1253" y="750" width="34" height="16" rx="3" fill="#fdf6ec" stroke="#b98a3e" stroke-width="1.3"/>
+<text x="1307" y="762" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" fill="#222">referentna tabela, povezana preko FK → kolona</text>
+</svg>
