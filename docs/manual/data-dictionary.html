@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data dictionary · Butterfly Monitoring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="site" href="index.html">Butterfly Monitoring</a>
+  <span class="here">Data dictionary</span>
+  <a class="other" href="researcher.html">Researcher manual</a>
+  <a class="other" style="margin-left:0" href="admin.html">Admin manual</a>
+</header>
+<main class="single">
+<h1>Data dictionary</h1>
+<p class="lead">Every column of the export files and reports, and every code in them.</p>
+<p>This page belongs to <a href="admin.html#exports">Exports</a> in the admin manual. The project ZIP also contains <code>metadata.json</code>, which has the same column descriptions for exactly your export.</p>
+<h2 id="d-rules">Rules for all files</h2>
+<ul>
+  <li><strong>Missing values</strong> are <code>NA</code> in CSV. Text that nobody filled in, such as notes, is empty. Read both as missing.</li>
+  <li><strong>Times</strong> are in UTC. In Serbia, add 1 hour in winter and 2 in summer.</li>
+  <li><strong>Places</strong> are WGS 84 (EPSG:4326): <code>lon</code> and <code>lat</code>, or <code>geometry_wkt</code> for lines and areas.</li>
+  <li><strong>Yes and no</strong> are <code>true</code> and <code>false</code>.</li>
+  <li><strong>IDs</strong> are long codes that never change. They join the files: <code>butterfly_observations.survey_visit_id</code> is <code>survey_visits.id</code>, <code>survey_visits.transect_id</code> is <code>transects.id</code>, and so on.</li>
+  <li><strong>Deleted records</strong> are not in the files.</li>
+</ul>
+<div class="box warn"><span class="tag">Careful</span>The files contain exact places, and names in <code>observer_names</code> and perhaps in <code>notes</code>. Read <a href="admin.html#privacy">Privacy and sensitive species</a> before you share them.</div>
+<p><strong>Files:</strong></p><ul><li><a href="#d-survey_visits"><code>survey_visits</code></a></li><li><a href="#d-butterfly_observations"><code>butterfly_observations</code></a></li><li><a href="#d-plant_resources"><code>plant_resources</code></a></li><li><a href="#d-habitat_features"><code>habitat_features</code></a></li><li><a href="#d-transects"><code>transects</code></a></li><li><a href="#d-transect_sections"><code>transect_sections</code></a></li><li><a href="#d-environmental_snapshots"><code>environmental_snapshots</code></a></li><li><a href="#d-validation_history"><code>validation_history</code></a></li><li><a href="#d-track_points"><code>track_points</code></a></li></ul>
+<p><strong>Also here:</strong> <a href="#d-codes">codes</a> and <a href="#d-reports">reports</a>.</p>
+<h2 id="d-survey_visits">survey_visits</h2>
+<p>One row per visit, including cancelled ones.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the record (UUID, set by the phone)</td></tr>
+<tr><td><code>project_id</code></td><td>Project the visit belongs to</td></tr>
+<tr><td><code>transect_id</code></td><td>Transect that was walked</td></tr>
+<tr><td><code>transect_code</code></td><td>Code of the transect that was walked</td></tr>
+<tr><td><code>observer_id</code></td><td>Lead observer who recorded the visit</td></tr>
+<tr><td><code>protocol_version</code></td><td>Protocol version the visit followed</td></tr>
+<tr><td><code>survey_method</code></td><td>Survey method, e.g. pollard_walk</td></tr>
+<tr><td><code>taxon_list_version</code></td><td>Butterfly list release the project uses, e.g. 2026.1</td></tr>
+<tr><td><code>status</code></td><td>Visit status: draft, in_progress, completed, synced, reviewed, locked or cancelled</td></tr>
+<tr><td><code>outcome</code></td><td>What the visit came to: completed_with_records, true_zero, cancelled:&lt;reason&gt;; empty while the visit is a draft or in progress</td></tr>
+<tr><td><code>cancel_reason</code></td><td>Why a cancelled visit was cancelled; empty for other statuses</td></tr>
+<tr><td><code>started_at</code></td><td>When the walk started (UTC)</td></tr>
+<tr><td><code>ended_at</code></td><td>When the walk ended (UTC)</td></tr>
+<tr><td><code>duration_seconds</code></td><td>Walking time in seconds, pauses excluded</td></tr>
+<tr><td><code>paused_seconds</code></td><td>Total time paused during the walk, seconds</td></tr>
+<tr><td><code>distance_walked_m</code></td><td>Distance walked in metres, from the GPS track</td></tr>
+<tr><td><code>route_coverage_pct</code></td><td>Share of the transect covered by the GPS track, in percent (computed by the server)</td></tr>
+<tr><td><code>observer_count</code></td><td>Number of observers on the walk</td></tr>
+<tr><td><code>observer_names</code></td><td>Names of the observers, free text</td></tr>
+<tr><td><code>temperature_start_c</code></td><td>Air temperature at the start, °C</td></tr>
+<tr><td><code>temperature_end_c</code></td><td>Air temperature at the end, °C</td></tr>
+<tr><td><code>wind_beaufort_start</code></td><td>Wind force at the start, Beaufort 0-12</td></tr>
+<tr><td><code>wind_beaufort_end</code></td><td>Wind force at the end, Beaufort 0-12</td></tr>
+<tr><td><code>cloud_cover_start_pct</code></td><td>Cloud cover at the start, %</td></tr>
+<tr><td><code>cloud_cover_end_pct</code></td><td>Cloud cover at the end, %</td></tr>
+<tr><td><code>precipitation</code></td><td>Precipitation during the walk: none, drizzle, light_rain or rain</td></tr>
+<tr><td><code>weather_suitable</code></td><td>Whether the weather met the protocol limits; empty if not judged</td></tr>
+<tr><td><code>weather_missing_reason</code></td><td>Why the weather was not recorded, if it was not</td></tr>
+<tr><td><code>zero_observation_confirmed</code></td><td>Observer confirmed a finished visit with no butterflies (a true zero)</td></tr>
+<tr><td><code>track_point_count</code></td><td>GPS track points the phone recorded for the visit</td></tr>
+<tr><td><code>battery_saver_used</code></td><td>The phone used battery-saver GPS during the walk</td></tr>
+<tr><td><code>quality_flags</code></td><td>Quality flags raised by the server's checks, e.g. gps_gap</td></tr>
+<tr><td><code>locked_at</code></td><td>When an admin locked the visit (UTC)</td></tr>
+<tr><td><code>notes</code></td><td>Free-text notes on the visit</td></tr>
+<tr><td><code>created_at</code></td><td>When the record was created (UTC)</td></tr>
+<tr><td><code>updated_at</code></td><td>When the record last changed (UTC)</td></tr>
+</table></div>
+<h2 id="d-butterfly_observations">butterfly_observations</h2>
+<p>One row per butterfly record. For analysis use the <strong>effective</strong> species, and <code>source</code> = <code>transect</code> for standard counts.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the record (UUID, set by the phone)</td></tr>
+<tr><td><code>project_id</code></td><td>Project the observation belongs to</td></tr>
+<tr><td><code>survey_visit_id</code></td><td>Visit the observation was made on; empty for incidental records</td></tr>
+<tr><td><code>transect_id</code></td><td>Transect of the visit or section; missing for an incidental record off a transect</td></tr>
+<tr><td><code>section_code</code></td><td>Code of the transect section the observation falls in, when known</td></tr>
+<tr><td><code>observed_at</code></td><td>When the butterfly was seen (UTC)</td></tr>
+<tr><td><code>taxon_id</code></td><td>Taxon as identified by the observer</td></tr>
+<tr><td><code>taxon_scientific_name</code></td><td>Taxon as the observer identified it</td></tr>
+<tr><td><code>effective_taxon_id</code></td><td>Taxon to analyse: the validator's taxon if one was set, else the observer's</td></tr>
+<tr><td><code>effective_taxon_scientific_name</code></td><td>Scientific name of the effective taxon</td></tr>
+<tr><td><code>taxon_list_version</code></td><td>Butterfly list release the project uses, e.g. 2026.1</td></tr>
+<tr><td><code>protocol_version</code></td><td>Protocol version of the visit, or of the project for a record without a visit</td></tr>
+<tr><td><code>count</code></td><td>Number of individuals seen</td></tr>
+<tr><td><code>location_accuracy_m</code></td><td>Horizontal accuracy of the position, metres</td></tr>
+<tr><td><code>confidence</code></td><td>Observer's confidence in the identification, e.g. confirmed_in_field, probable</td></tr>
+<tr><td><code>sex</code></td><td>Sex: male, female, mixed, unknown or not_applicable</td></tr>
+<tr><td><code>life_stage</code></td><td>Life stage: egg, larva, pupa, adult or unknown</td></tr>
+<tr><td><code>behaviour</code></td><td>Behaviours seen, joined with ';' in CSV, e.g. flying;nectaring</td></tr>
+<tr><td><code>microhabitat</code></td><td>Short free-text description of the microhabitat</td></tr>
+<tr><td><code>flight_direction_deg</code></td><td>Flight direction, degrees clockwise from north (0-359)</td></tr>
+<tr><td><code>source</code></td><td>How the record was made: transect, incidental, larval_search, ...</td></tr>
+<tr><td><code>validation_status</code></td><td>Expert validation: not_required, pending, confirmed, unconfirmed or undeterminable</td></tr>
+<tr><td><code>validated_at</code></td><td>When it was validated (UTC)</td></tr>
+<tr><td><code>validation_comment</code></td><td>Validator's comment</td></tr>
+<tr><td><code>recorded_by_id</code></td><td>User who recorded the observation</td></tr>
+<tr><td><code>host_plant_record_id</code></td><td>Plant record of the plant the larva or egg was found on</td></tr>
+<tr><td><code>nectar_plant_record_id</code></td><td>Plant record of the plant the butterfly was nectaring on</td></tr>
+<tr><td><code>quality_flags</code></td><td>Quality flags raised by the server's checks, joined with ';' in CSV</td></tr>
+<tr><td><code>notes</code></td><td>Free-text notes on the observation</td></tr>
+<tr><td><code>created_at</code></td><td>When the record was created (UTC)</td></tr>
+<tr><td><code>updated_at</code></td><td>When the record last changed (UTC)</td></tr>
+<tr><td><code>lon</code></td><td>Longitude, decimal degrees, WGS 84 (EPSG:4326)</td></tr>
+<tr><td><code>lat</code></td><td>Latitude, decimal degrees, WGS 84 (EPSG:4326)</td></tr>
+</table></div>
+<h2 id="d-plant_resources">plant_resources</h2>
+<p>One row per plant record.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the record (UUID, set by the phone)</td></tr>
+<tr><td><code>project_id</code></td><td>Project the plant record belongs to</td></tr>
+<tr><td><code>survey_visit_id</code></td><td>Visit the plant was recorded on; empty for a record made off a visit</td></tr>
+<tr><td><code>observed_at</code></td><td>When the plant was recorded (UTC)</td></tr>
+<tr><td><code>plant_taxon_id</code></td><td>Plant as identified; empty for an unidentified plant (then notes are required)</td></tr>
+<tr><td><code>plant_scientific_name</code></td><td>Scientific name of the plant; missing for an unidentified plant</td></tr>
+<tr><td><code>resource_type</code></td><td>Role for butterflies: larval_host, nectar_source, oviposition_plant, resting_plant or unknown_association</td></tr>
+<tr><td><code>abundance_class</code></td><td>Individuals or flowering stems in the patch: 1, 2-10, 11-100, 101-1000 or &gt;1000</td></tr>
+<tr><td><code>patch_area_m2</code></td><td>Area of the patch polygon, square metres; worked out by the server when empty</td></tr>
+<tr><td><code>phenology_stage</code></td><td>Stage of the plant: vegetative, budding, flowering, fruiting or senescent</td></tr>
+<tr><td><code>flowering_intensity</code></td><td>How much of the plant is in flower: none, low, medium or high</td></tr>
+<tr><td><code>eggs_present</code></td><td>Butterfly eggs seen on the plant; empty when not checked</td></tr>
+<tr><td><code>larvae_present</code></td><td>Larvae seen on the plant; empty when not checked</td></tr>
+<tr><td><code>feeding_damage_present</code></td><td>Feeding damage seen on the plant; empty when not checked</td></tr>
+<tr><td><code>protocol_version</code></td><td>Protocol version of the visit, or of the project for a record without a visit</td></tr>
+<tr><td><code>notes</code></td><td>Free-text notes; required when the plant is not identified</td></tr>
+<tr><td><code>geometry_type</code></td><td>POINT or POLYGON: the kind of geometry in geometry_wkt</td></tr>
+<tr><td><code>created_at</code></td><td>When the record was created (UTC)</td></tr>
+<tr><td><code>updated_at</code></td><td>When the record last changed (UTC)</td></tr>
+<tr><td><code>geometry_wkt</code></td><td>Point or polygon as WKT, WGS 84 (EPSG:4326), coordinates in lon lat order</td></tr>
+</table></div>
+<h2 id="d-habitat_features">habitat_features</h2>
+<p>One row per habitat feature.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the record (UUID, set by the phone)</td></tr>
+<tr><td><code>project_id</code></td><td>Project the habitat feature belongs to</td></tr>
+<tr><td><code>survey_visit_id</code></td><td>Visit the feature was recorded on; empty for a record made off a visit</td></tr>
+<tr><td><code>observed_at</code></td><td>When the feature was recorded (UTC)</td></tr>
+<tr><td><code>habitat_type_code</code></td><td>Code of the habitat type list value</td></tr>
+<tr><td><code>habitat_type_name_en</code></td><td>English name of the habitat type list value</td></tr>
+<tr><td><code>management_type_code</code></td><td>Code of the management type list value; missing when not recorded</td></tr>
+<tr><td><code>vegetation_height_cm</code></td><td>Vegetation height in centimetres; empty when not measured</td></tr>
+<tr><td><code>shrub_cover_pct</code></td><td>Shrub cover, percent (0-100); empty when not estimated</td></tr>
+<tr><td><code>tree_cover_pct</code></td><td>Tree cover, percent (0-100); empty when not estimated</td></tr>
+<tr><td><code>bare_ground_pct</code></td><td>Bare ground, percent (0-100); empty when not estimated</td></tr>
+<tr><td><code>flower_abundance_class</code></td><td>Abundance of flowers: none, low, medium or high</td></tr>
+<tr><td><code>grazing_intensity</code></td><td>Grazing intensity: none, low, medium or high</td></tr>
+<tr><td><code>mowing_status</code></td><td>Mowing: unmown, recently_mown, mown_this_season or unknown</td></tr>
+<tr><td><code>disturbance_type</code></td><td>Disturbance: none, trampling, vehicle_tracks, fire, erosion, dumping or other</td></tr>
+<tr><td><code>protocol_version</code></td><td>Protocol version of the visit, or of the project for a record without a visit</td></tr>
+<tr><td><code>notes</code></td><td>Free-text notes</td></tr>
+<tr><td><code>geometry_type</code></td><td>POINT, LINESTRING or POLYGON: the kind of geometry in geometry_wkt</td></tr>
+<tr><td><code>created_at</code></td><td>When the record was created (UTC)</td></tr>
+<tr><td><code>updated_at</code></td><td>When the record last changed (UTC)</td></tr>
+<tr><td><code>geometry_wkt</code></td><td>Point, line or polygon as WKT, WGS 84 (EPSG:4326), coordinates in lon lat order</td></tr>
+</table></div>
+<h2 id="d-transects">transects</h2>
+<p>One row per transect.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the record (UUID, set by the phone)</td></tr>
+<tr><td><code>project_id</code></td><td>Project the transect belongs to</td></tr>
+<tr><td><code>code</code></td><td>Short transect code, unique in the project</td></tr>
+<tr><td><code>name</code></td><td>Transect name</td></tr>
+<tr><td><code>description</code></td><td>Free-text description of the route</td></tr>
+<tr><td><code>target_length_m</code></td><td>Planned length, metres</td></tr>
+<tr><td><code>length_m</code></td><td>Length of the line on the WGS 84 ellipsoid, metres</td></tr>
+<tr><td><code>habitat_summary</code></td><td>Short summary of the habitats</td></tr>
+<tr><td><code>active</code></td><td>Whether the transect is still walked</td></tr>
+<tr><td><code>created_at</code></td><td>When the record was created (UTC)</td></tr>
+<tr><td><code>updated_at</code></td><td>When the record last changed (UTC)</td></tr>
+<tr><td><code>geometry_wkt</code></td><td>Line as WKT, WGS 84 (EPSG:4326), coordinates in lon lat order</td></tr>
+</table></div>
+<h2 id="d-transect_sections">transect_sections</h2>
+<p>One row per section.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the record (UUID, set by the phone)</td></tr>
+<tr><td><code>project_id</code></td><td>Project the transect belongs to</td></tr>
+<tr><td><code>transect_id</code></td><td>Transect the section belongs to</td></tr>
+<tr><td><code>transect_code</code></td><td>Code of the transect the section belongs to</td></tr>
+<tr><td><code>section_code</code></td><td>Section code, unique within the transect</td></tr>
+<tr><td><code>sequence_number</code></td><td>Order of the section along the transect, from 1</td></tr>
+<tr><td><code>habitat_type_code</code></td><td>Code of the habitat type list value</td></tr>
+<tr><td><code>management_type_code</code></td><td>Code of the management type list value</td></tr>
+<tr><td><code>length_m</code></td><td>Length of the line on the WGS 84 ellipsoid, metres</td></tr>
+<tr><td><code>notes</code></td><td>Free-text notes on the section</td></tr>
+<tr><td><code>created_at</code></td><td>When the record was created (UTC)</td></tr>
+<tr><td><code>updated_at</code></td><td>When the record last changed (UTC)</td></tr>
+<tr><td><code>geometry_wkt</code></td><td>Line as WKT, WGS 84 (EPSG:4326), coordinates in lon lat order</td></tr>
+</table></div>
+<h2 id="d-environmental_snapshots">environmental_snapshots</h2>
+<p>Weather of the visits, one row per source and moment. Leave out <code>is_simulated</code> = <code>true</code> in a real study.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the snapshot (UUID)</td></tr>
+<tr><td><code>project_id</code></td><td>Project of the visit or observation the snapshot belongs to</td></tr>
+<tr><td><code>survey_visit_id</code></td><td>Visit the values describe</td></tr>
+<tr><td><code>observation_id</code></td><td>Observation the values describe, for at-observation snapshots</td></tr>
+<tr><td><code>source_type</code></td><td>Where the values came from: manual, sensorthings, edr or other_api</td></tr>
+<tr><td><code>moment</code></td><td>Moment described: start, end, visit_mean or at_observation</td></tr>
+<tr><td><code>source_uri</code></td><td>URI the values were read from, if remote</td></tr>
+<tr><td><code>station_link_id</code></td><td>Sensor station the values came from; empty for manual and edr rows</td></tr>
+<tr><td><code>retrieved_at</code></td><td>When the server stored the snapshot (UTC)</td></tr>
+<tr><td><code>phenomenon_time_start</code></td><td>Time the values refer to, or the start of the interval (UTC)</td></tr>
+<tr><td><code>phenomenon_time_end</code></td><td>End of the interval when aggregated (UTC)</td></tr>
+<tr><td><code>temperature_c</code></td><td>Air temperature, °C</td></tr>
+<tr><td><code>relative_humidity_pct</code></td><td>Relative humidity, %</td></tr>
+<tr><td><code>wind_speed_m_s</code></td><td>Wind speed, m/s</td></tr>
+<tr><td><code>wind_direction_deg</code></td><td>Wind direction, degrees clockwise from north</td></tr>
+<tr><td><code>cloud_cover_pct</code></td><td>Cloud cover, %</td></tr>
+<tr><td><code>precipitation_mm</code></td><td>Precipitation, mm</td></tr>
+<tr><td><code>solar_radiation_w_m2</code></td><td>Solar radiation, W/m²</td></tr>
+<tr><td><code>is_simulated</code></td><td>The values come from the simulator, not a real sensor</td></tr>
+<tr><td><code>raw_payload_json</code></td><td>Source values kept as received, JSON; for manual rows the Beaufort force and the precipitation category, for sensorthings rows the station choice and the FROST responses (at_observation rows: the neighbouring values), for edr rows the query URL, the transect midpoint, the grid cell and the CoverageJSON response (start and end rows: also the hourly neighbours)</td></tr>
+</table></div>
+<h2 id="d-validation_history">validation_history</h2>
+<p>One row per validation decision, oldest first.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the validation event (UUID)</td></tr>
+<tr><td><code>project_id</code></td><td>Project of the observation the decision is about</td></tr>
+<tr><td><code>observation_id</code></td><td>The butterfly observation the decision is about</td></tr>
+<tr><td><code>decision</code></td><td>What the validator decided: confirmed, changed_taxon, unconfirmed, undeterminable or reset</td></tr>
+<tr><td><code>previous_status</code></td><td>The observation's validation status before the decision</td></tr>
+<tr><td><code>new_status</code></td><td>The observation's validation status after the decision</td></tr>
+<tr><td><code>previous_taxon_id</code></td><td>The validator's taxon before the decision; missing if none was set</td></tr>
+<tr><td><code>previous_taxon_scientific_name</code></td><td>Scientific name of the validator's taxon before the decision; missing if none was set</td></tr>
+<tr><td><code>new_taxon_id</code></td><td>The taxon the validator set; only for a changed_taxon decision</td></tr>
+<tr><td><code>new_taxon_scientific_name</code></td><td>Scientific name of the taxon the validator set; only for a changed_taxon decision</td></tr>
+<tr><td><code>comment</code></td><td>The validator's comment on the decision</td></tr>
+<tr><td><code>decided_by_id</code></td><td>The user who made the decision</td></tr>
+<tr><td><code>decided_at</code></td><td>When the decision was made (UTC)</td></tr>
+</table></div>
+<h2 id="d-track_points">track_points</h2>
+<p>One row per GPS position of a visit. Only in the ZIP when you ask for it with <code>track_points=1</code>.</p>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Stable identifier of the record (UUID, set by the phone)</td></tr>
+<tr><td><code>survey_visit_id</code></td><td>Visit the fix belongs to</td></tr>
+<tr><td><code>project_id</code></td><td>Project of the visit</td></tr>
+<tr><td><code>sequence_number</code></td><td>Order of the fix within the visit, from 1</td></tr>
+<tr><td><code>recorded_at</code></td><td>When the phone took the fix (UTC)</td></tr>
+<tr><td><code>accuracy_m</code></td><td>Horizontal accuracy of the fix, metres</td></tr>
+<tr><td><code>altitude_m</code></td><td>Altitude of the fix, metres</td></tr>
+<tr><td><code>speed_m_s</code></td><td>Ground speed at the fix, m/s</td></tr>
+<tr><td><code>heading_deg</code></td><td>Direction of travel, degrees clockwise from north (0-360)</td></tr>
+<tr><td><code>provider</code></td><td>Location source: gps, fused, network or simulated</td></tr>
+<tr><td><code>lon</code></td><td>Longitude, decimal degrees, WGS 84 (EPSG:4326)</td></tr>
+<tr><td><code>lat</code></td><td>Latitude, decimal degrees, WGS 84 (EPSG:4326)</td></tr>
+</table></div>
+<h2 id="d-codes">Codes</h2>
+<p>The words that appear as values.</p>
+<h3 id="c-status">Visit status</h3>
+<p><code>survey_visits.status</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>draft</code></td><td>Saved, not started</td></tr>
+<tr><td><code>in_progress</code></td><td>Being walked, or never finished</td></tr>
+<tr><td><code>completed</code></td><td>Finished on the phone</td></tr>
+<tr><td><code>synced</code></td><td>Finished and on the server</td></tr>
+<tr><td><code>reviewed</code></td><td>Checked by an admin</td></tr>
+<tr><td><code>locked</code></td><td>Final</td></tr>
+<tr><td><code>cancelled</code></td><td>Stopped or not walked</td></tr>
+</table></div>
+<h3 id="c-cancel">Cancel reason</h3>
+<p><code>survey_visits.cancel_reason</code>, and after <code>cancelled:</code> in <code>outcome</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>not_conducted</code></td><td>Planned but never walked</td></tr>
+<tr><td><code>aborted_weather</code></td><td>Stopped because of the weather</td></tr>
+<tr><td><code>aborted_other</code></td><td>Stopped for another reason</td></tr>
+<tr><td><code>invalid_protocol</code></td><td>Walked, but not by the method</td></tr>
+</table></div>
+<h3 id="c-outcome">Outcome</h3>
+<p><code>survey_visits.outcome</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>completed_with_records</code></td><td>Finished, with butterflies</td></tr>
+<tr><td><code>true_zero</code></td><td>Finished, and the observer confirmed that there were none</td></tr>
+<tr><td><code>cancelled:…</code></td><td>Cancelled, with the reason</td></tr>
+<tr><td><code>empty</code></td><td>Draft or still in progress</td></tr>
+</table></div>
+<h3 id="c-flags">Quality flags</h3>
+<p><code>quality_flags</code> of visits and butterfly records. Several are joined with <code>;</code>. A flag says <em>look at this</em>, not <em>this is wrong</em>.</p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>outside_project_area</code></td><td>Record: outside the study area</td></tr>
+<tr><td><code>far_from_transect</code></td><td>Record: farther from the transect than the protocol allows</td></tr>
+<tr><td><code>high_count</code></td><td>Record: the count is above the protocol's threshold</td></tr>
+<tr><td><code>gps_gap</code></td><td>Visit: the route has a gap that is not a pause</td></tr>
+<tr><td><code>low_coverage</code></td><td>Visit: the route covers less of the transect than required</td></tr>
+</table></div>
+<h3 id="c-validation">Validation status</h3>
+<p><code>butterfly_observations.validation_status</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>not_required</code></td><td>The observer was sure, and nobody had to check it</td></tr>
+<tr><td><code>pending</code></td><td>Waiting for a validator</td></tr>
+<tr><td><code>confirmed</code></td><td>A validator agreed, perhaps with another species</td></tr>
+<tr><td><code>unconfirmed</code></td><td>A validator could not agree</td></tr>
+<tr><td><code>undeterminable</code></td><td>It cannot be decided</td></tr>
+</table></div>
+<h3 id="c-decision">Validation decision</h3>
+<p><code>validation_history.decision</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>confirmed</code></td><td>Agreed</td></tr>
+<tr><td><code>changed_taxon</code></td><td>Changed the species</td></tr>
+<tr><td><code>unconfirmed</code></td><td>Could not agree</td></tr>
+<tr><td><code>undeterminable</code></td><td>Cannot be decided</td></tr>
+<tr><td><code>reset</code></td><td>Sent back to the queue</td></tr>
+</table></div>
+<h3 id="c-confidence">Confidence</h3>
+<p><code>butterfly_observations.confidence</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>confirmed_in_field</code></td><td>Sure</td></tr>
+<tr><td><code>probable</code></td><td>Quite sure</td></tr>
+<tr><td><code>photo_required</code></td><td>Needs a photo to decide</td></tr>
+<tr><td><code>genus_only</code></td><td>Only the genus is known</td></tr>
+<tr><td><code>species_group</code></td><td>Only the group of similar species is known</td></tr>
+<tr><td><code>unknown</code></td><td>Not known</td></tr>
+<tr><td><code>expert_review_required</code></td><td>An expert has to look</td></tr>
+</table></div>
+<h3 id="c-source">Source of a record</h3>
+<p><code>butterfly_observations.source</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>transect</code></td><td>Made on a standard walk. Use these for counts per km</td></tr>
+<tr><td><code>incidental</code></td><td>A free observation, with no walk behind it</td></tr>
+<tr><td><code>focal_follow</code></td><td>The butterfly of a focal follow</td></tr>
+<tr><td><code>larval_search</code></td><td>Search for caterpillars</td></tr>
+<tr><td><code>host_plant_search</code></td><td>Search of host plants</td></tr>
+</table></div>
+<h3 id="c-behaviour">Behaviour</h3>
+<p><code>butterfly_observations.behaviour</code>. Several are joined with <code>;</code>.</p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>flying</code></td><td>Flying</td></tr>
+<tr><td><code>resting</code></td><td>Resting</td></tr>
+<tr><td><code>basking</code></td><td>Warming itself in the sun</td></tr>
+<tr><td><code>nectaring</code></td><td>Feeding on a flower</td></tr>
+<tr><td><code>courtship</code></td><td>Courtship</td></tr>
+<tr><td><code>mating</code></td><td>Mating</td></tr>
+<tr><td><code>territorial</code></td><td>Defending its place</td></tr>
+<tr><td><code>oviposition</code></td><td>Laying eggs</td></tr>
+<tr><td><code>mud_puddling</code></td><td>Drinking from wet soil</td></tr>
+<tr><td><code>feeding_on_fruit</code></td><td>Feeding on fruit</td></tr>
+<tr><td><code>feeding_on_sap</code></td><td>Feeding on tree sap</td></tr>
+<tr><td><code>larval_feeding</code></td><td>Caterpillar feeding</td></tr>
+<tr><td><code>other</code></td><td>Something else</td></tr>
+<tr><td><code>unknown</code></td><td>Not known</td></tr>
+</table></div>
+<h3 id="c-sex">Sex and life stage</h3>
+<p><code>sex</code> and <code>life_stage</code> of a butterfly record</p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>male, female, mixed</code></td><td>Sex. Mixed means both in one record</td></tr>
+<tr><td><code>not_applicable</code></td><td>No sex, for example an egg</td></tr>
+<tr><td><code>egg, larva, pupa, adult</code></td><td>Life stage</td></tr>
+<tr><td><code>unknown</code></td><td>Not known</td></tr>
+</table></div>
+<h3 id="c-plants">Plants</h3>
+<p><code>plant_resources</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>larval_host</code></td><td><code>resource_type</code>: food plant of the caterpillar</td></tr>
+<tr><td><code>nectar_source</code></td><td><code>resource_type</code>: flower that butterflies feed on</td></tr>
+<tr><td><code>oviposition_plant</code></td><td><code>resource_type</code>: plant with eggs</td></tr>
+<tr><td><code>resting_plant</code></td><td><code>resource_type</code>: used for resting</td></tr>
+<tr><td><code>unknown_association</code></td><td><code>resource_type</code>: role not known</td></tr>
+<tr><td><code>1, 2-10, 11-100, 101-1000, &gt;1000</code></td><td><code>abundance_class</code>: plants or flowering stems in the patch</td></tr>
+<tr><td><code>vegetative, budding, flowering, fruiting, senescent</code></td><td><code>phenology_stage</code>. Senescent means dying off</td></tr>
+<tr><td><code>none, low, medium, high</code></td><td><code>flowering_intensity</code></td></tr>
+</table></div>
+<h3 id="c-habitat">Habitat types</h3>
+<p><code>habitat_type_code</code> of sections and habitat features. Admins can change this list, so yours may differ.</p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>dry-grassland</code></td><td>Dry grassland</td></tr>
+<tr><td><code>forest-edge</code></td><td>Forest edge</td></tr>
+<tr><td><code>mesic-grassland</code></td><td>Mesic grassland</td></tr>
+<tr><td><code>ruderal</code></td><td>Ruderal vegetation</td></tr>
+<tr><td><code>shrubland</code></td><td>Shrubland</td></tr>
+<tr><td><code>wet-meadow</code></td><td>Wet meadow</td></tr>
+</table></div>
+<h3 id="c-management">Management types</h3>
+<p><code>management_type_code</code>. Admins can change this list too.</p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>abandoned</code></td><td>Abandoned</td></tr>
+<tr><td><code>burned</code></td><td>Burned</td></tr>
+<tr><td><code>grazed</code></td><td>Grazed</td></tr>
+<tr><td><code>mown</code></td><td>Mown</td></tr>
+<tr><td><code>mown-once</code></td><td>Mown once a year</td></tr>
+<tr><td><code>none</code></td><td>None</td></tr>
+</table></div>
+<h3 id="c-mowing">Mowing and disturbance</h3>
+<p><code>habitat_features</code></p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>unmown, recently_mown, mown_this_season, unknown</code></td><td><code>mowing_status</code></td></tr>
+<tr><td><code>none, trampling, vehicle_tracks, fire, erosion, dumping, other</code></td><td><code>disturbance_type</code></td></tr>
+<tr><td><code>none, low, medium, high</code></td><td><code>grazing_intensity</code> and <code>flower_abundance_class</code></td></tr>
+</table></div>
+<h3 id="c-weather">Weather</h3>
+<p>Visits and snapshots</p>
+<div class="tablewrap"><table>
+<tr><th>Value</th><th>Meaning</th></tr>
+<tr><td><code>none, drizzle, light_rain, rain</code></td><td><code>precipitation</code></td></tr>
+<tr><td><code>manual, sensorthings, edr, other_api</code></td><td><code>source_type</code>: entered by the observer, from a station, from the weather grid, from another service</td></tr>
+<tr><td><code>start, end, visit_mean, at_observation</code></td><td><code>moment</code> the values describe</td></tr>
+</table></div>
+<h2 id="d-reports">Reports</h2>
+<p>The columns of the <a href="admin.html#reports">reports</a> when you export them. What each report is for is explained there.</p>
+<h3 id="r-transect-indicators">Transect indicators</h3>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>row_id</code></td><td>Transect id and year, joined with a colon</td></tr>
+<tr><td><code>project_id</code></td><td>Project the transect belongs to</td></tr>
+<tr><td><code>transect_id</code></td><td>Transect the figures are for</td></tr>
+<tr><td><code>transect_code</code></td><td>Short transect code</td></tr>
+<tr><td><code>year</code></td><td>Calendar year of the visits, in the project's time zone</td></tr>
+<tr><td><code>visits_completed</code></td><td>Finished visits (completed or later)</td></tr>
+<tr><td><code>true_zero_visits</code></td><td>Finished visits confirmed to have seen no butterflies</td></tr>
+<tr><td><code>valid_visits</code></td><td>Finished visits that meet the valid-visit rule (weather, coverage)</td></tr>
+<tr><td><code>total_hours</code></td><td>Total walking time, hours</td></tr>
+<tr><td><code>total_km</code></td><td>Total distance walked, kilometres</td></tr>
+<tr><td><code>species_count</code></td><td>Distinct species on transect records</td></tr>
+<tr><td><code>individuals</code></td><td>Individuals counted on transect records</td></tr>
+<tr><td><code>observations</code></td><td>Transect observation records</td></tr>
+<tr><td><code>confirmed_obs</code></td><td>Transect records confirmed by a validator</td></tr>
+<tr><td><code>to_review_obs</code></td><td>Transect records still pending validation</td></tr>
+<tr><td><code>target_visits</code></td><td>Target visits per season (project protocol)</td></tr>
+<tr><td><code>individuals_per_km</code></td><td>Individuals per kilometre walked; empty when no distance was walked</td></tr>
+<tr><td><code>individuals_per_hour</code></td><td>Individuals per hour walked; empty when no time was recorded</td></tr>
+</table></div>
+<h3 id="r-species-phenology">Species phenology</h3>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>row_id</code></td><td>Project, taxon and ISO year-week, joined with colons</td></tr>
+<tr><td><code>project_id</code></td><td>Project of the records</td></tr>
+<tr><td><code>taxon_id</code></td><td>Species (the validated one when there is one)</td></tr>
+<tr><td><code>year</code></td><td>ISO year of the week, in the project's time zone</td></tr>
+<tr><td><code>iso_week</code></td><td>ISO week number (1-53)</td></tr>
+<tr><td><code>individuals</code></td><td>Individuals counted in the week</td></tr>
+<tr><td><code>observations</code></td><td>Observation records in the week</td></tr>
+<tr><td><code>first_date</code></td><td>First day with a record in the week (local date)</td></tr>
+<tr><td><code>last_date</code></td><td>Last day with a record in the week (local date)</td></tr>
+</table></div>
+<h3 id="r-behaviour-counts">Behaviour counts</h3>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>row_id</code></td><td>Project, year and behaviour, joined</td></tr>
+<tr><td><code>project_id</code></td><td>Project of the records</td></tr>
+<tr><td><code>year</code></td><td>Calendar year, in the project's time zone</td></tr>
+<tr><td><code>behaviour</code></td><td>Behaviour value; 'reproductive' counts courtship, mating, oviposition and egg, larva or pupa records</td></tr>
+<tr><td><code>records</code></td><td>Observation records with this behaviour</td></tr>
+</table></div>
+<h3 id="r-transect-profile">Transect profile</h3>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>row_id</code></td><td>Transect id, year and bin start, joined with colons</td></tr>
+<tr><td><code>project_id</code></td><td>Project the transect belongs to</td></tr>
+<tr><td><code>transect_id</code></td><td>Transect the figures are for</td></tr>
+<tr><td><code>transect_code</code></td><td>Short transect code</td></tr>
+<tr><td><code>year</code></td><td>Calendar year of the visits, in the project's time zone; a year with no finished visit has no rows (not surveyed), unlike a surveyed bin with no records (zeros)</td></tr>
+<tr><td><code>bin_m</code></td><td>Bin width, metres along the transect</td></tr>
+<tr><td><code>bin_start_m</code></td><td>Metres along the transect where the bin starts</td></tr>
+<tr><td><code>bin_end_m</code></td><td>Metres along the transect where the bin ends (the last bin stops at the end)</td></tr>
+<tr><td><code>observations</code></td><td>Transect observation records in the bin</td></tr>
+<tr><td><code>individuals</code></td><td>Individuals counted in the bin</td></tr>
+<tr><td><code>species</code></td><td>Distinct species recorded in the bin</td></tr>
+</table></div>
+<h3 id="r-habitat-richness">Habitat richness</h3>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>row_id</code></td><td>Project, habitat type code and year, joined with colons</td></tr>
+<tr><td><code>project_id</code></td><td>Project of the records</td></tr>
+<tr><td><code>habitat_type_id</code></td><td>Habitat type; empty for unknown</td></tr>
+<tr><td><code>habitat_code</code></td><td>Habitat type code; 'unknown' when a record has no habitat</td></tr>
+<tr><td><code>year</code></td><td>Calendar year, in the project's time zone</td></tr>
+<tr><td><code>sections</code></td><td>Live transect sections of this habitat type on transects with a valid visit that year</td></tr>
+<tr><td><code>section_km</code></td><td>Total length of those sections, kilometres (UTM)</td></tr>
+<tr><td><code>valid_visits</code></td><td>Valid visits whose transect has a section of this habitat type</td></tr>
+<tr><td><code>effort_km</code></td><td>Walking effort in this habitat type: the section lengths summed over the valid visits, kilometres</td></tr>
+<tr><td><code>species</code></td><td>Distinct species over transect and incidental records</td></tr>
+<tr><td><code>transect_species</code></td><td>Distinct species on transect records only</td></tr>
+<tr><td><code>transect_records</code></td><td>Transect records of valid visits</td></tr>
+<tr><td><code>transect_individuals</code></td><td>Individuals on transect records</td></tr>
+<tr><td><code>incidental_records</code></td><td>Records of other sources, in a polygon of this habitat type</td></tr>
+<tr><td><code>incidental_individuals</code></td><td>Individuals on those records</td></tr>
+<tr><td><code>individuals</code></td><td>Individuals on transect and incidental records</td></tr>
+<tr><td><code>individuals_per_km</code></td><td>Transect individuals per kilometre of effort; empty when there is no effort (incidental records have no effort)</td></tr>
+</table></div>
+<h3 id="r-specialists-and-host-plants">Specialists and host plants</h3>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>row_id</code></td><td>Section id and year, joined with a colon</td></tr>
+<tr><td><code>project_id</code></td><td>Project the transect belongs to</td></tr>
+<tr><td><code>transect_id</code></td><td>Transect of the section</td></tr>
+<tr><td><code>section_id</code></td><td>Transect section the figures are for</td></tr>
+<tr><td><code>transect_code</code></td><td>Short transect code</td></tr>
+<tr><td><code>section_code</code></td><td>Section code, unique in the transect</td></tr>
+<tr><td><code>year</code></td><td>Calendar year of the valid visits, in the project's time zone</td></tr>
+<tr><td><code>radius_m</code></td><td>Distance within which a host-plant patch counts, metres</td></tr>
+<tr><td><code>valid_visits</code></td><td>Valid visits of the transect that year</td></tr>
+<tr><td><code>specialist_species_individuals</code></td><td>Individuals of specialist species on transect records of this section</td></tr>
+<tr><td><code>specialist_species</code></td><td>Distinct specialist species on those records</td></tr>
+<tr><td><code>specialist_species_per_visit</code></td><td>Specialist individuals per valid visit</td></tr>
+<tr><td><code>host_patches</code></td><td>Larval host-plant patches (of any specialist's host plant) within the radius, same year</td></tr>
+<tr><td><code>host_abundance_mid</code></td><td>Sum of the abundance-class midpoints of those patches (&gt;1000 counts as 1000; no class counts 0)</td></tr>
+</table></div>
+<h3 id="r-reproductive-microhabitat">Reproductive microhabitat</h3>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>row_id</code></td><td>Project and habitat type code, joined</td></tr>
+<tr><td><code>project_id</code></td><td>Project of the polygons</td></tr>
+<tr><td><code>habitat_type_id</code></td><td>Habitat type of the polygons</td></tr>
+<tr><td><code>habitat_code</code></td><td>Habitat type code</td></tr>
+<tr><td><code>polygons</code></td><td>Live polygon features of this habitat type</td></tr>
+<tr><td><code>area_m2</code></td><td>Area of the union of those polygons, square metres (UTM)</td></tr>
+<tr><td><code>repro_records</code></td><td>Reproductive records inside polygons of this type</td></tr>
+<tr><td><code>project_repro_records</code></td><td>Reproductive records inside polygons of any type in the project</td></tr>
+<tr><td><code>record_share</code></td><td>Share of the project's reproductive records (in polygons) that are in this type (r)</td></tr>
+<tr><td><code>area_share</code></td><td>Share of the project's polygon area that is this type (p)</td></tr>
+<tr><td><code>jacobs_d</code></td><td>Jacobs' selection index (r - p) / (r + p - 2rp): +1 selected, -1 avoided; empty without reproductive records in polygons</td></tr>
+</table></div>
+<h3 id="r-observation-hexagons">Observation hexagons</h3>
+<div class="tablewrap"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Project id and hexagon cell, joined</td></tr>
+<tr><td><code>project_id</code></td><td>Project of the records</td></tr>
+<tr><td><code>project_name</code></td><td>Project name</td></tr>
+<tr><td><code>hex_size_m</code></td><td>Hexagon edge length, metres</td></tr>
+<tr><td><code>observations</code></td><td>Observation records in the hexagon</td></tr>
+<tr><td><code>individuals</code></td><td>Individuals counted in the hexagon</td></tr>
+<tr><td><code>species</code></td><td>Distinct species recorded in the hexagon</td></tr>
+<tr><td><code>nectaring_records</code></td><td>Records with the nectaring behaviour</td></tr>
+<tr><td><code>reproductive_records</code></td><td>Reproductive records (T061 definition)</td></tr>
+<tr><td><code>geometry</code></td><td>The hexagon, WGS 84</td></tr>
+</table></div>
+</main>
+</body>
+</html>

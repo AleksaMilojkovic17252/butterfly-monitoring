@@ -33,6 +33,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 - **8 · EDR (Phase 2):** T082, T083, T084, T085, T117
 - **9 · Moving Features + MobilityDB (Phase 2):** T086, T087, T089, T088, T090, T092, T091, T093, T094
 - **10 · Evaluation (Phase 2):** T095, T096, T097
+- **11 · Fixes found after Phase 2:** T120
 
 ## Index
 
@@ -157,6 +158,7 @@ Work tickets in this order (roadmap issue #2, D.2). `/next-ticket` picks the fir
 | T117 | [#134](https://github.com/AleksaMilojkovic17252/butterfly-monitoring/issues/134) | Real weather forecast over EDR and a walk-forecast card on the phone | P2 | should | T083 | 2 d | done |
 | T118 | – | Show other members' observation photos on the map | P1 | could | T107, T112 | 0.5 d | done |
 | T119 | – | Changing an observation's recorder in admin also moves its ownership | P1 | could | T113, T118 | 0.5 d | deferred |
+| T120 | – | Transect profile report is too slow to open | P1 | should | T103 | 0.5 d | todo |
 
 ## Acceptance criteria
 
@@ -2530,3 +2532,28 @@ To settle in the plan:
 3. **Rows that already differ:** check for them; a data migration only if there are any.
 
 Out of scope: changing a visit's researcher, plant records and habitat features, tests (D-021).
+
+### T120 · Transect profile report is too slow to open
+No GitHub issue · E09 · added 2026-12-27, found while refreshing the user manual · P1 · should · labels: `backend`, `should` · est. 0.5 d · **todo**
+
+Depends on: T103
+
+Why: **Reports → Transect profile** in the web admin does not open. nginx answers *504 Gateway Time-out* after 60 s, also when the list is filtered to one small project. On 2026-12-27 `select count(*) from report_transect_profile` did not finish in 20 s on the dev database (about 4,200 observations, 243 finished visits), with or without `project_id`. The other new reports open normally.
+
+Cause (measured on 2026-12-27, read-only): the `recs` step of the view (`reports/0002_transect_profile.py`). The planner expects one row from `visits` joined to `dims`, picks a nested loop, and so runs the whole `geo.butterfly_observations` view, with its linear referencing, once per visit. This is the trap the `MATERIALIZED` comment in that migration describes; that keyword only stops `recs` from being repeated, not the loop inside it. Reading the observations view on its own takes 0.05 s.
+
+| `recs` step, all projects | Time |
+|---|---|
+| As it is now | over 12 s (stopped) |
+| `enable_nestloop = off` | 0.13 s |
+| Observations read first, in their own `MATERIALIZED` CTE, then joined | 0.13 s, the same 3,562 rows |
+
+Suggested fix: the last row of the table, in a new migration that drops and recreates the view (do not edit `0002`).
+
+- [ ] **Speed:** the report opens in under 2 s on the dev database, unfiltered and filtered to one project. The whole view is timed, not only `recs`, and the times are written in the decision entry.
+- [ ] **Same figures:** the view has the same columns and gives the same rows as the old SQL. Compare on one project, with the old SQL run with `enable_nestloop = off`; zero bins included.
+- [ ] **Other views:** `report_habitat_richness`, `report_specialist_host_plants` and `report_reproductive_microhabitat` (`reports/0003`, `0004`) are timed the same way; one with the same problem is fixed here too.
+- [ ] **Manual:** the "For now" box about the slow report is removed from `docs/manual/admin.html` (`#report-spatial`).
+- [ ] **Records:** a decision entry that refines D-105.
+
+Out of scope: new indexes, a materialized view with a refresh job, changes to the columns, tests (D-021).

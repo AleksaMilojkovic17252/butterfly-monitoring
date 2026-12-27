@@ -58,6 +58,7 @@
     <ol>
       <li><a href="#transect-list">The list</a></li>
       <li><a href="#transect-detail">The detail page</a></li>
+      <li><a href="#forecast">Walk forecast: when to go</a></li>
     </ol>
   </li>
   <li><a href="#proposals">Proposing a route</a>
@@ -72,7 +73,9 @@
     <ol>
       <li><a href="#start-open">Open the start form</a></li>
       <li><a href="#start-form">Fill in the start form</a></li>
+      <li><a href="#autofill">Auto-fill the weather</a></li>
       <li><a href="#active">During the walk</a></li>
+      <li><a href="#station-strip">Station values during the walk</a></li>
       <li><a href="#butterfly">Record a butterfly</a></li>
       <li><a href="#details">Add details</a></li>
       <li><a href="#photos">Add photos</a></li>
@@ -90,6 +93,15 @@
       <li><a href="#free-after">After saving</a></li>
     </ol>
   </li>
+  <li><a href="#follow">Following one butterfly (focal follow)</a>
+    <ol>
+      <li><a href="#follow-start">Start a follow</a></li>
+      <li><a href="#follow-modes">Tap or GPS</a></li>
+      <li><a href="#follow-events">Log what it does</a></li>
+      <li><a href="#follow-end">End the follow</a></li>
+      <li><a href="#follow-summary">Look at a follow</a></li>
+    </ol>
+  </li>
   <li><a href="#review">After the walk: review and correct</a>
     <ol>
       <li><a href="#review-visit">Look at a visit</a></li>
@@ -100,6 +112,7 @@
   </li>
   <li><a href="#plants">Plants and habitat</a>
     <ol>
+      <li><a href="#shared">Your records and other members' records</a></li>
       <li><a href="#plant-record">Add a plant record</a></li>
       <li><a href="#location">Set a location: point, patch or line</a></li>
       <li><a href="#habitat-record">Add a habitat feature</a></li>
@@ -110,6 +123,7 @@
     <ol>
       <li><a href="#map-symbols">What you see</a></li>
       <li><a href="#map-popups">Tap something for details</a></li>
+      <li><a href="#stations">Sensor stations</a></li>
       <li><a href="#map-layers">Layers and filters</a></li>
       <li><a href="#map-offline">Maps without a connection</a></li>
     </ol>
@@ -128,6 +142,15 @@
       <li><a href="#sync-conflicts">Conflicts: you and an admin changed the same thing</a></li>
       <li><a href="#sync-wifi">Save mobile data</a></li>
     </ol>
+  </li>
+  <li><a href="#practice">Practice exercise</a>
+    <ol>
+      <li><a href="#practice-walk">The walk</a></li>
+      <li><a href="#practice-check">Check yourself</a></li>
+      <li><a href="#practice-more">More to try</a></li>
+    </ol>
+  </li>
+  <li><a href="#privacy">Your privacy, and rare species</a>
   </li>
   <li><a href="#settings">Settings</a>
   </li>
@@ -169,7 +192,7 @@
 <p>The system supports standardised butterfly counts called <strong>Pollard walks</strong>. You walk a fixed route, count the butterflies in a fixed box around you, and note the weather and your route. Doing it the same way every time is what makes counts from different days and places comparable.</p>
 <p>There are two kinds of user:</p>
 <ul>
-  <li><strong>Researchers</strong> use the phone app. They walk visits and record what they see. They see only their own records.</li>
+  <li><strong>Researchers</strong> use the phone app. They walk visits and record what they see. Members of a project can also look at each other's butterflies, plants and habitat features, but only change their own. See <a href="#shared">Your records and other members' records</a>.</li>
   <li><strong>Admins</strong> use a website. They create projects and transects, add people to projects, check uncertain records, and export the data. Admins can also use the app.</li>
 </ul>
 <figure class="diagram"><img src="img/workflow.svg" alt="The admin prepares the project. The researcher downloads it, walks visits and syncs. The admin validates, reviews and exports." width="860" height="300"></figure>
@@ -190,12 +213,15 @@
 <tr><td><strong>Plant record</strong></td><td>A host or nectar plant, recorded as a point or a drawn patch.</td></tr>
 <tr><td><strong>Habitat feature</strong></td><td>A note about the habitat at a place: type, management, vegetation, disturbance.</td></tr>
 <tr><td><strong>Protocol</strong></td><td>The project's rules for a valid walk: season, time of day, weather limits, GPS settings. An admin sets them.</td></tr>
+<tr><td><strong>Focal follow</strong></td><td>Following one single butterfly for a while, and recording its path and what it does.</td></tr>
+<tr><td><strong>Sensor station</strong></td><td>A place in the project that measures temperature, humidity, wind and sun. Today the stations are <strong>simulated</strong>: their values are computed, not measured.</td></tr>
 <tr><td><strong>Sync</strong></td><td>Sending your changes to the server and receiving new data from it.</td></tr>
 <tr><td><strong>Validation</strong></td><td>An admin checking an uncertain record, for example from its photo.</td></tr>
 <tr><td><strong>True zero</strong></td><td>You walked the whole visit properly and saw no butterflies. This is real data, so the app asks you to confirm it.</td></tr>
 </table></div>
 
 <h2 id="getting-started">Getting started</h2>
+<div class="box tip"><span class="tag">Tip</span>In a hurry? The <a href="quick-start.html">quick start</a> has everything for your first visit on one page. Before you count for real, do the <a href="#practice">practice exercise</a>.</div>
 
 <h3 id="need">What you need</h3>
 <ul>
@@ -256,19 +282,21 @@
 <div class="tablewrap"><table>
 <tr><th>Permission</th><th>Why</th><th>Choose</th></tr>
 <tr><td><strong>Location</strong></td><td>Records your route and the position of each record.</td><td>Allow <em>while using the app</em>, with precise location on.</td></tr>
-<tr><td><strong>Notifications</strong></td><td>Shows the <em>Visit in progress</em> notification, which keeps recording running while the screen is off.</td><td>Allow.</td></tr>
+<tr><td><strong>Notifications</strong></td><td>Shows the <em>Visit in progress</em> notification, which keeps recording running while the screen is off. Also tells you during a visit when a <a href="#station-strip">station's conditions</a> change.</td><td>Allow.</td></tr>
 <tr><td><strong>Run without battery restrictions</strong></td><td>Some phones stop GPS when the screen goes off. The app asks once: <em>Keep recording with the screen off</em>.</td><td>Tap <span class="btn">Allow</span>, then confirm in Android's dialog.</td></tr>
 <tr><td><strong>Camera and photos</strong></td><td>To photograph butterflies and plants, or to choose existing pictures.</td><td>Allow when asked.</td></tr>
 </table></div>
 <div class="box warn"><span class="tag">Careful</span>Some phones are very strict about saving battery. If routes have gaps while your screen was off, check that this app is set to <em>Unrestricted</em> in Android's battery settings for the app.</div>
 
 <h3 id="checklist">Before each field day</h3>
+<div class="box tip"><span class="tag">Tip</span>Print the <a href="field-card.html">field card</a>. It has this list, the weather limits and the steps of a walk on one page.</div>
 <p>Do this at home while you still have a connection.</p>
 <ul>
   <li>Open the app and let it sync. <span class="btn">Unsynced data</span> should have no badge.</li>
   <li>Check that your project card says <strong>Ready</strong>. If it says <strong>Outdated</strong>, tap <span class="btn">Update</span>. This also fetches a new offline map.</li>
   <li>If your project has no offline map, open the map once for your study area while online. Map backgrounds you have viewed stay on the phone for a while. See <a href="#map-offline">Maps without a connection</a>.</li>
   <li>Charge the phone. GPS uses a lot of battery, so a power bank helps on long days.</li>
+  <li>Open your transect and look at the <a href="#forecast">walk forecast</a>. It stays on the phone, so you can read it again in the field.</li>
   <li>Check the weather limits of your project. See <a href="#protocol">The field method</a>.</li>
 </ul>
 
@@ -286,15 +314,16 @@
 <tr><th>Tile</th><th>What it does</th></tr>
 <tr><td><span class="btn">Start visit</span></td><td>The quickest way into a walk. See <a href="#start-open">Open the start form</a>.</td></tr>
 <tr><td><span class="btn">Transects</span></td><td>Browse the transects: map, sections, protocol and your past visits. Propose a new route. See <a href="#transects">Transects</a> and <a href="#proposals">Proposing a route</a>.</td></tr>
-<tr><td><span class="btn">Plants &amp; habitat</span></td><td>Your plant records and habitat features. See <a href="#plants">Plants and habitat</a>.</td></tr>
+<tr><td><span class="btn">Free observation</span></td><td>Record a butterfly you see outside a standard walk. See <a href="#free">Butterflies outside a walk</a>.</td></tr>
+<tr><td><span class="btn">Focal follow</span></td><td>Follow one butterfly and record its path. See <a href="#follow">Following one butterfly</a>.</td></tr>
+<tr><td><span class="btn">Plants &amp; habitat</span></td><td>The project's plant records and habitat features, yours and other members'. See <a href="#plants">Plants and habitat</a>.</td></tr>
 <tr><td><span class="btn">Map</span></td><td>Everything on one map, with layers and filters. See <a href="#map">The map</a>.</td></tr>
 <tr><td><span class="btn">Unsynced data</span></td><td>What is waiting to sync, errors and conflicts. See <a href="#sync">Sync</a>.</td></tr>
-<tr><td><span class="btn">Free observation</span></td><td>Record a butterfly you see outside a standard walk. See <a href="#free">Butterflies outside a walk</a>.</td></tr>
-<tr><td><span class="btn">Statistics</span></td><td>Your own figures per transect and year, and a weekly chart per species. See <a href="#statistics">Statistics</a>.</td></tr>
+<tr><td><span class="btn">Statistics</span></td><td>Figures per transect and year, and a weekly chart per species, for your own records or the whole project. See <a href="#statistics">Statistics</a>.</td></tr>
 </table></div>
 
 <h3 id="tour-closed">A closed project</h3>
-<p>When a project is finished, an admin closes it. After the next sync its card and home screen say <strong>Closed</strong> in red. You can still look at everything, but you cannot add or change anything: <span class="btn">Start visit</span>, <span class="btn">Free observation</span>, proposing a route, and the add, edit, delete and photo buttons are greyed out or gone. If you tap one that is still there, the app says <em>This project is closed</em>.</p>
+<p>When a project is finished, an admin closes it. After the next sync its card and home screen say <strong>Closed</strong> in red. You can still look at everything, but you cannot add or change anything: <span class="btn">Start visit</span>, <span class="btn">Free observation</span>, <span class="btn">Focal follow</span>, proposing a route, and the add, edit, delete and photo buttons are greyed out or gone. If you tap one that is still there, the app says <em>This project is closed</em>.</p>
 <ul>
   <li><strong>What you recorded before the close still syncs</strong>, even if your phone was offline at the time. Just let it sync.</li>
   <li><strong>A visit that was in progress</strong> cannot be finished any more. Its screen says <em>This project is closed, so this visit cannot be finished</em> and offers only <span class="btn">Cancel visit</span>. Cancelling deletes from your phone what it had not sent yet. If the walk matters, ask your admin to reopen the project before you cancel.</li>
@@ -368,6 +397,27 @@
 <p>Tap a row in <strong>My visits</strong> to open it. The button at the bottom says <span class="btn">Start visit</span>, or <span class="btn">Continue draft</span> if you saved a draft for this transect. If an admin has made the transect inactive, the button is greyed out and the page says <em>This transect is inactive and cannot be walked</em>.</p>
 <div class="box note"><span class="tag">Good to know</span>You cannot change a transect on the phone. If a route crosses private land or has become impassable, <a href="#proposals">propose a replacement</a> with the route icon at the top right of this page. If you were in the middle of a visit, cancel it with the reason <em>Invalid (protocol not followed)</em> and explain in the note.</div>
 
+<h3 id="forecast">Walk forecast: when to go</h3>
+<p>The transect's page has a <strong>Walk forecast</strong> card. It shows the weather for the next two days, hour by hour, and which hours fit your project's weather limits.</p>
+<div class="shots">
+<figure><a href="img/researcher/forecast.webp"><img src="img/researcher/forecast.webp" alt="One box per daylight hour. A green box with a tick is suitable, a red one with a cross is not. This is a winter day, so every hour is too cold." width="540" height="1040"></a><figcaption>One box per daylight hour. A green box with a tick is suitable, a red one with a cross is not. This is a winter day, so every hour is too cold.</figcaption></figure>
+<figure><a href="img/researcher/forecast-hour.webp"><img src="img/researcher/forecast-hour.webp" alt="Tap an hour to see all its values and which limit is broken." width="540" height="1040"></a><figcaption>Tap an hour to see all its values and which limit is broken.</figcaption></figure>
+</div>
+<ul>
+  <li><strong>Swipe sideways</strong> to see later hours. Only daylight hours are shown, in the study site's time.</li>
+  <li><strong>To load it:</strong> the first time, tap <span class="btn">Get forecast</span> if you see it. The round arrow (<em>Refresh forecast</em>) fetches it again.</li>
+  <li><strong>Without a connection</strong> you still see the last forecast. <em>Fetched at</em> says how old it is.</li>
+</ul>
+<div class="box warn"><span class="tag">Careful</span>A green hour means that <strong>only the weather</strong> fits. The forecast does not check the season or the daily time window. It is also a rough forecast for a large area, about 28 km across, so look at the sky before you start. It never fills in the weather of your visit.</div>
+<div class="tablewrap"><table>
+<tr><th>The card says</th><th>What it means</th></tr>
+<tr><td><em>No forecast for this project</em></td><td>The server has no forecast for your study area. Ask your admin.</td></tr>
+<tr><td><em>The forecast has no values for the next 48 hours</em></td><td>The server's forecast is too old. Ask your admin to fetch a new one.</td></tr>
+<tr><td><em>No daylight hours left in this forecast.</em></td><td>Refresh it when you have a connection.</td></tr>
+<tr><td><em>The forecast needs a connection</em></td><td>You are offline and this phone has no forecast yet.</td></tr>
+</table></div>
+<div class="box note"><span class="tag">Good to know</span>This is <strong>real</strong> weather data from ECMWF, the European weather centre. It is not related to the simulated sensor stations.</div>
+
 <h2 id="proposals">Proposing a route</h2>
 <p>Sometimes a transect cannot be walked any more, for example because a path is overgrown, fenced off or unsafe, or you know a better route for a new one. You can then <strong>propose a route</strong>. An admin looks at it and, if it is accepted, turns it into a transect with sections. A proposal is only a suggestion: it is not a visit, nothing is counted, and it does not change any transect on its own.</p>
 <p>There are two ways to make one, and two places to start:</p>
@@ -394,7 +444,7 @@
   <li>The bin at the top right discards the recording after asking.</li>
   <li>At the end, tap <span class="btn">Finish</span>.</li>
 </ul>
-<div class="box note"><span class="tag">Good to know</span>The phone records one route at a time. While a visit is in progress you cannot record a route, and the menu says <em>finish the visit in progress first</em>. Drawing a route on the map works at any time.</div>
+<div class="box note"><span class="tag">Good to know</span>The phone records one route at a time. While a visit or a <a href="#follow">focal follow</a> is in progress you cannot record a route, and the menu says what to finish first. Drawing a route on the map works at any time.</div>
 
 <h3 id="proposal-draw">Draw a route on the map</h3>
 <p>If you cannot walk it, for example because the path is blocked, tap <span class="btn">Draw a route on map</span> or <span class="btn">Draw a replacement on map</span>. Tap points along the route in walking order. The project's transects are dashed to help you. <span class="btn">Undo</span> removes the last point and <span class="btn">Clear</span> removes all. Tap the tick at the top right when you are done. This needs no GPS and no connection.</p>
@@ -454,7 +504,7 @@
 
 <h3 id="start-form">Fill in the start form</h3>
 <div class="shots">
-<figure><a href="img/researcher/start-form.webp"><img src="img/researcher/start-form.webp" alt="The top of the form: observers and the first weather fields." width="540" height="1040"></a><figcaption>The top of the form: observers and the first weather fields.</figcaption></figure>
+<figure><a href="img/researcher/start-form.webp"><img src="img/researcher/start-form.webp" alt="The top of the form: observers and the first weather fields." width="540" height="1040"></a><figcaption>The top of the form: observers and the first weather fields. The blue card is a reminder that this visit is outside the season.</figcaption></figure>
 <figure><a href="img/researcher/wind-picker.webp"><img src="img/researcher/wind-picker.webp" alt="Wind opens a list of Beaufort forces. Each one says what it looks like outdoors, so you do not need a wind meter." width="540" height="1040"></a><figcaption>Wind opens a list of Beaufort forces. Each one says what it looks like outdoors, so you do not need a wind meter.</figcaption></figure>
 <figure><a href="img/researcher/start-filled.webp"><img src="img/researcher/start-filled.webp" alt="The form filled in." width="540" height="1040"></a><figcaption>The form filled in.</figcaption></figure>
 <figure><a href="img/researcher/start-suitable.webp"><img src="img/researcher/start-suitable.webp" alt="A green card means the weather is within the project&#x27;s limits." width="540" height="1040"></a><figcaption>A green card means the weather is within the project's limits.</figcaption></figure>
@@ -478,7 +528,7 @@
 <ul>
   <li><span class="btn">Start</span> begins the visit.</li>
   <li><span class="btn">Save draft</span> stores what you typed without starting. Nothing is required. Next time, the form opens with <em>Carrying on with your draft</em>.</li>
-  <li><span class="btn">Not conducted…</span> at the top right records that a planned visit did not happen. See <a href="#not-conducted">Record a visit that did not happen</a>.</li>
+  <li>The menu <strong>⋮</strong> at the top right has <span class="btn">Not conducted…</span>, which records that a planned visit did not happen. See <a href="#not-conducted">Record a visit that did not happen</a>.</li>
 </ul>
 <div class="shots">
 <figure><a href="img/researcher/start-missing.webp"><img src="img/researcher/start-missing.webp" alt="Tapping Start with something missing tells you what to fill in." width="540" height="1040"></a><figcaption>Tapping Start with something missing tells you what to fill in.</figcaption></figure>
@@ -488,16 +538,30 @@
 <p>Only one visit can be in progress at a time. If another one is running, the app tells you <em>A visit is already in progress</em>. Finish or cancel that one first.</p>
 <p>The first time you tap <span class="btn">Start</span>, the app asks for location and notification permission, and once for the battery exception. See <a href="#permissions">Permissions</a>.</p>
 
+<h3 id="autofill">Auto-fill the weather</h3>
+<p>With a connection, the button <span class="btn">Auto-fill weather</span> stands above the weather fields, on the start form and again on the Finish screen. It asks the server for the values of the station near your transect and fills them in for you.</p>
+<div class="shots">
+<figure><a href="img/researcher/autofill.webp"><img src="img/researcher/autofill.webp" alt="After Auto-fill weather. The label at the top says where the values come from, and each filled field is marked auto." width="540" height="1040"></a><figcaption>After Auto-fill weather. The label at the top says where the values come from, and each filled field is marked auto.</figcaption></figure>
+</div>
+<ul>
+  <li><strong>It fills</strong> temperature, wind and cloud cover. Cloud cover is only an <em>estimate</em> from the sunlight, so compare it with the sky. When the sun is low it stays as it was.</li>
+  <li><strong>It never fills precipitation.</strong> Choose that yourself.</li>
+  <li><strong>You have the last word.</strong> Change any value you do not agree with. The mark <em>auto</em> then disappears from that field, and the server remembers that you corrected it.</li>
+  <li><strong>Without a connection</strong> the button is not there. Fill in the weather by hand, as always.</li>
+</ul>
+<div class="box warn"><span class="tag">Careful</span>The stations are <strong>simulated for now</strong>, which is why the label says <em>Simulated data</em>. For a real survey, always enter what you measure or see. Use auto-fill only for practice and demonstrations.</div>
+<p>If nothing is filled in, a message says why: <em>No station near this transect</em>, <em>No values in the last 30 minutes</em>, <em>Weather server not answering</em> or <em>No weather to fill in.</em> Enter the weather by hand and carry on.</p>
+
 <h3 id="active">During the walk</h3>
 <div class="shots">
-<figure><a href="img/researcher/active-start.webp"><img src="img/researcher/active-start.webp" alt="Just after Start. The first section is highlighted and the timer is running." width="540" height="1040"></a><figcaption>Just after Start. The first section is highlighted and the timer is running.</figcaption></figure>
+<figure><a href="img/researcher/active-start.webp"><img src="img/researcher/active-start.webp" alt="Just after Start. The first section is highlighted and the timer is running." width="540" height="1040"></a><figcaption>Just after Start. The first section is highlighted and the timer is running. Below the figures are the values of the nearby station.</figcaption></figure>
 <figure><a href="img/researcher/active-walking.webp"><img src="img/researcher/active-walking.webp" alt="Near the end of the walk. Your route is the black line, and your position is the dot." width="540" height="1040"></a><figcaption>Near the end of the walk. Your route is the black line, and your position is the dot.</figcaption></figure>
 </div>
 <ul>
   <li><strong>Time:</strong> walking time, without pauses.</li>
   <li><strong>Distance:</strong> the length of your GPS route so far.</li>
   <li><strong>Section:</strong> the section you are in. It changes by itself as you walk. A dash means you are too far from the transect.</li>
-  <li><strong>Observations:</strong> how many records you have saved in this visit.</li>
+  <li><strong>Observations:</strong> how many records you have saved in this visit, including the butterflies of focal follows.</li>
   <li><strong>The map:</strong> each section in its own colour, the current one thicker. The circle around your position shows how accurate the GPS is. The dot turns grey when the position may be old, for example during a pause.</li>
 </ul>
 
@@ -535,6 +599,24 @@
 <tr><td><em>Some route points could not be saved</em></td><td>The phone could not write to its storage.</td><td>Free some storage on the phone. If it continues, tell your admin.</td></tr>
 <tr><td><em>The route of this visit is not recorded here.</em></td><td>The visit was started on another phone, so this phone is not recording it.</td><td>Continue on the phone that started it.</td></tr>
 </table></div>
+
+<h3 id="station-strip">Station values during the walk</h3>
+<p>If your project has a sensor station near the transect, a strip above the map shows its latest temperature, humidity, wind and sunlight, with the time they were measured. New values arrive by themselves, about every 10 minutes, while you have a connection. You do not have to do anything with them.</p>
+<p>The app compares the temperature and wind with your project's limits. When the conditions change during the visit, a banner tells you:</p>
+<div class="tablewrap"><table>
+<tr><th>The banner says</th><th>What it means</th></tr>
+<tr><td><em>Station S01: suitable</em></td><td>Temperature and wind are within the protocol.</td></tr>
+<tr><td><em>Station S01: unsuitable</em></td><td>It is too cold or too windy. The banner gives the reason.</td></tr>
+<tr><td><em>Station S01: check cloud cover</em></td><td>It depends on the clouds, and the station cannot see them. Look up and decide.</td></tr>
+</table></div>
+<p>Close the banner with the cross. If the phone is locked or you are in another app, the same message comes as an Android notification.</p>
+<ul>
+  <li><strong>It is only advice.</strong> It never stops your visit and never changes the weather you entered. You decide whether to go on.</li>
+  <li><strong>It says nothing about rain,</strong> because the stations do not measure it.</li>
+  <li><strong>It reacts slowly on purpose.</strong> A change must show in two values in a row, so one gust of wind raises no alarm.</li>
+  <li><strong>Without a connection</strong> there are no new values and no warnings.</li>
+</ul>
+<div class="box today"><span class="tag">For now</span>The stations are simulated, so the values and the warnings show how the system works, not the real weather around you.</div>
 
 <h3 id="butterfly">Record a butterfly</h3>
 <p>Tap the big <span class="btn">Add butterfly</span> button. A quick record takes three taps: the species, perhaps the count, and <span class="btn">Save</span>.</p>
@@ -575,8 +657,8 @@
 <tr><td><span class="btn">Sex</span></td><td>Male, Female, Mixed (for a group with both), Unknown, Not applicable</td><td>Unknown</td></tr>
 <tr><td><span class="btn">Life stage</span></td><td>Egg, Larva, Pupa, Adult, Unknown</td><td>Adult</td></tr>
 <tr><td><span class="btn">Behaviour</span></td><td>Any of: Flying, Resting, Basking, Nectaring, Courtship, Mating, Territorial, Oviposition, Mud puddling, Feeding on fruit, Feeding on sap, Larval feeding, Other, Unknown</td><td>None</td></tr>
-<tr><td><span class="btn">Host plant</span></td><td>Link to one of your plant records</td><td>Not linked</td></tr>
-<tr><td><span class="btn">Nectar plant</span></td><td>Link to one of your plant records</td><td>Not linked</td></tr>
+<tr><td><span class="btn">Host plant</span></td><td>Link to a plant record of the project</td><td>Not linked</td></tr>
+<tr><td><span class="btn">Nectar plant</span></td><td>Link to a plant record of the project</td><td>Not linked</td></tr>
 <tr><td><span class="btn">Identification confidence</span></td><td>See the table below</td><td>Confirmed in field</td></tr>
 <tr><td><span class="btn">Microhabitat</span></td><td>Free text, up to 100 characters</td><td>Empty</td></tr>
 <tr><td><span class="btn">Flight direction</span></td><td>A compass direction on a dial</td><td>Not set</td></tr>
@@ -605,7 +687,7 @@
 </div>
 
 <h4 id="links">Link a host or nectar plant</h4>
-<p>Tap <span class="btn">Host plant</span> or <span class="btn">Nectar plant</span>. A list shows the plant records that fit, with those from this visit first. Tap one, or tap <span class="btn">New plant record</span> to create it now.</p>
+<p>Tap <span class="btn">Host plant</span> or <span class="btn">Nectar plant</span>. A list shows the plant records that fit, with those from this visit first. Plants recorded by other members are offered too. Tap one, or tap <span class="btn">New plant record</span> to create it now.</p>
 <p>If you chose the behaviour <em>Oviposition</em> or the life stage <em>Larva</em>, the app suggests linking the host plant. It is only a suggestion, and it disappears once a host plant is linked.</p>
 <div class="shots">
 <figure><a href="img/researcher/plant-link-sheet.webp"><img src="img/researcher/plant-link-sheet.webp" alt="The plants you can link. Only records whose relation fits are offered." width="540" height="1040"></a><figcaption>The plants you can link. Only records whose relation fits are offered.</figcaption></figure>
@@ -627,7 +709,7 @@
 <p><strong>Species that need a photo.</strong> An admin can mark a species as needing a photo. When you choose it, the sheet says <em>This species needs a photo. The record will wait for validation.</em> Add one with <span class="btn">Add photo</span> if you can. You can still save without a photo, because the butterfly may have flown off. You can add it later, and the Finish screen reminds you.</p>
 
 <h3 id="visit-plants">Plants and habitat during a walk</h3>
-<p>The visit screen also has <span class="btn">Add plant</span> and <span class="btn">Add habitat</span>. Records made here belong to this visit. The forms are explained in <a href="#plants">Plants and habitat</a>.</p>
+<p>The visit screen also has <span class="btn">Add plant</span> and <span class="btn">Add habitat</span>. Records made here belong to this visit. The forms are explained in <a href="#plants">Plants and habitat</a>. The third button, <span class="btn">Follow</span>, starts a <a href="#follow">focal follow</a>.</p>
 <div class="box tip"><span class="tag">Tip</span>Plants are not part of the standard count. If stopping would disturb your walk, pause first, or record plants after you finish, from the <span class="btn">Plants &amp; habitat</span> tile.</div>
 
 <h3 id="finish">Finish the visit</h3>
@@ -641,9 +723,9 @@
 <ol class="steps">
   <li><strong>Check the summary.</strong> Does it match what you remember?</li>
   <li><strong>Read the warnings.</strong> See the table below.</li>
-  <li><strong>Enter the weather at the end:</strong> <span class="btn">Temperature</span>, <span class="btn">Wind</span> and <span class="btn">Cloud cover</span>. If you really could not, say why in <span class="btn">If you could not record the weather, say why</span>.</li>
+  <li><strong>Enter the weather at the end:</strong> <span class="btn">Temperature</span>, <span class="btn">Wind</span> and <span class="btn">Cloud cover</span>, or use <a href="#autofill">Auto-fill weather</a>. If you really could not, say why in <span class="btn">If you could not record the weather, say why</span>.</li>
   <li><strong>If you saw no butterflies,</strong> tick the true-zero box. See below.</li>
-  <li>Tap <span class="btn">Finish and save</span>. Recording stops, and the app tries to sync.</li>
+  <li>Tap <span class="btn">Finish and save</span>. Recording stops, and the app tries to sync. A focal follow that is still running on this visit is ended too.</li>
 </ol>
 <div class="tablewrap"><table>
 <tr><th>Warning</th><th>What it means</th><th>What to do</th></tr>
@@ -659,6 +741,7 @@
 
 <h4 id="true-zero">Confirm a true zero</h4>
 <p>If the visit has no butterfly records, a box appears: <em>No butterfly was seen during the complete standardised visit.</em> Tick it only if you walked the visit properly. You cannot finish a visit with no butterflies without it. If you did not walk it properly, use <span class="btn">Cancel visit</span> instead.</p>
+<div class="box note"><span class="tag">Good to know</span>A butterfly you only recorded with a <a href="#follow">focal follow</a> does not count as a butterfly of the walk. If you saw it inside the recording box, also record it with <span class="btn">Add butterfly</span>. Otherwise the app still asks for the true-zero tick.</div>
 <div class="shots">
 <figure><a href="img/researcher/finish-zero.webp"><img src="img/researcher/finish-zero.webp" alt="The true-zero confirmation appears only for a visit with no butterflies." width="540" height="1040"></a><figcaption>The true-zero confirmation appears only for a visit with no butterflies.</figcaption></figure>
 </div>
@@ -681,10 +764,11 @@
 <p>If a planned visit did not take place at all, you can record that. Missed visits are useful information too.</p>
 <ol class="steps">
   <li>Open the start form for the transect.</li>
-  <li>Tap <span class="btn">Not conducted…</span> at the top right.</li>
-  <li>Add a note if useful and tap <span class="btn">Record as not conducted</span>.</li>
+  <li>Tap the menu <strong>⋮</strong> at the top right and choose <span class="btn">Not conducted…</span>.</li>
+  <li>Add a note if useful and tap <span class="btn">Not conducted</span>.</li>
 </ol>
 <div class="shots">
+<figure><a href="img/researcher/start-menu.webp"><img src="img/researcher/start-menu.webp" alt="The menu on the start form." width="540" height="1040"></a><figcaption>The menu on the start form.</figcaption></figure>
 <figure><a href="img/researcher/not-conducted.webp"><img src="img/researcher/not-conducted.webp" alt="Recording a visit that was planned but not walked. No weather or GPS is needed." width="540" height="1040"></a><figcaption>Recording a visit that was planned but not walked. No weather or GPS is needed.</figcaption></figure>
 </div>
 
@@ -747,6 +831,74 @@
 </div>
 <div class="box tip"><span class="tag">Tip</span>While you <a href="#proposal-record">record a route proposal</a>, the butterfly button on the recording screen opens this same screen, and the recording carries on.</div>
 
+<h2 id="follow">Following one butterfly (focal follow)</h2>
+<p>A normal visit counts many butterflies. A <strong>focal follow</strong> is the opposite: you pick <strong>one</strong> butterfly, stay with it, and record where it goes and what it does. This shows how a species uses the place: how far it flies, where it feeds and rests, and what it avoids.</p>
+<div class="box tip"><span class="tag">Tip</span>Keep a few metres away and do not let your shadow fall on the butterfly. If it flies because of you, the path shows your behaviour and not its own.</div>
+
+<h3 id="follow-start">Start a follow</h3>
+<ol class="steps">
+  <li>Tap the <span class="btn">Focal follow</span> tile on the project home screen. During a visit, tap <span class="btn">Follow</span> under the map instead. The follow then belongs to that visit.</li>
+  <li>Choose the species, as for a normal record.</li>
+  <li>If you like, give the butterfly a <span class="btn">Label</span>, for example <em>M1</em>, so you can tell follows apart later.</li>
+  <li>Choose <span class="btn">Tap</span> or <span class="btn">GPS</span>. See the next section. If you are not sure, keep <span class="btn">Tap</span>.</li>
+  <li>Tap <span class="btn">Start</span>.</li>
+  <li><strong>Give the first position.</strong> With Tap, tap the map where the butterfly is. With GPS, wait until the phone has found your position.</li>
+</ol>
+<div class="shots">
+<figure><a href="img/researcher/follow-start.webp"><img src="img/researcher/follow-start.webp" alt="The species, a label and the way positions are taken." width="540" height="1040"></a><figcaption>The species, a label and the way positions are taken.</figcaption></figure>
+<figure><a href="img/researcher/follow-first.webp"><img src="img/researcher/follow-first.webp" alt="The first tap on the map starts the follow. The green dot is you, and the dashed line is the transect." width="540" height="1040"></a><figcaption>The first tap on the map starts the follow. The green dot is you, and the dashed line is the transect.</figcaption></figure>
+</div>
+<div class="box note"><span class="tag">Good to know</span>Nothing is saved until the first position. If the butterfly is gone before that, just go back. From the first position on, the follow also counts as one butterfly record, with a count of 1.</div>
+<p>During a visit the timer keeps running. A follow takes you off the standard walk, so it is best to do it before or after a visit. If you <span class="btn">Pause</span> the visit, only <span class="btn">Tap</span> works, and you must start the follow before you pause.</p>
+
+<h3 id="follow-modes">Tap or GPS</h3>
+<div class="tablewrap"><table>
+<tr><th></th><th>Tap</th><th>GPS</th></tr>
+<tr><td><strong>What is recorded</strong></td><td>Where you say the <strong>butterfly</strong> is</td><td>Where <strong>you</strong> are</td></tr>
+<tr><td><strong>What you do</strong></td><td>Tap the map each time it moves to a new place</td><td>Walk along behind it</td></tr>
+<tr><td><strong>Best for</strong></td><td>Short flights and small movements, which is most of the time</td><td>A butterfly that flies far and that you follow closely</td></tr>
+</table></div>
+<p>You can change between the two during a follow, with the small menu at the top left of the map. With GPS, the app may warn <em>Phone GPS is too coarse for small movements; prefer tap estimates</em>. A phone's GPS is often 5 m off or more, so a butterfly that moves 2 m seems to stand still or jump about.</p>
+
+<h3 id="follow-events">Log what it does</h3>
+<div class="shots">
+<figure><a href="img/researcher/follow-live.webp"><img src="img/researcher/follow-live.webp" alt="A follow in progress. The top line shows the time, the length of the path and the number of points." width="540" height="1040"></a><figcaption>A follow in progress. The top line shows the time, the length of the path and the number of points.</figcaption></figure>
+<figure><a href="img/researcher/follow-events.webp"><img src="img/researcher/follow-events.webp" alt="Log event opens the list of things a butterfly does." width="540" height="1040"></a><figcaption>Log event opens the list of things a butterfly does.</figcaption></figure>
+</div>
+<p>Tap the big <span class="btn">Log event</span> button at the moment something happens, then choose what. The time and place are those of the moment you tapped <span class="btn">Log event</span>, so take your time to choose.</p>
+<div class="tablewrap"><table>
+<tr><th>Event</th><th>Use it when</th></tr>
+<tr><td><span class="btn">Land</span></td><td>It lands somewhere.</td></tr>
+<tr><td><span class="btn">Feed</span></td><td>It feeds, for example on a flower.</td></tr>
+<tr><td><span class="btn">Rest</span></td><td>It starts to rest. When it flies again, tap <span class="btn">Resting · End</span> on the map.</td></tr>
+<tr><td><span class="btn">Territorial</span></td><td>It chases another insect or patrols its place.</td></tr>
+<tr><td><span class="btn">Oviposit</span></td><td>It lays an egg. The app then offers to link the plant.</td></tr>
+<tr><td><span class="btn">Road crossing</span></td><td>It crosses a road or a path.</td></tr>
+<tr><td><span class="btn">Lost sight (ends the follow)</span></td><td>You cannot see it any more.</td></tr>
+</table></div>
+<ul>
+  <li><span class="btn">Undo</span> removes the last tap or event. The first position cannot be undone.</li>
+  <li><strong>You can lock the phone or leave the screen.</strong> The follow goes on. Tap <span class="btn">Focal follow</span> again to return. It also survives the app being closed.</li>
+</ul>
+
+<h3 id="follow-end">End the follow</h3>
+<p>Tap <span class="btn">Stop</span> when you have seen enough. If the butterfly disappeared, use <span class="btn">Log event</span>, then <span class="btn">Lost sight (ends the follow)</span>, so everyone knows the path was cut short. Finishing or cancelling the visit also ends its follow.</p>
+<p>The path is sent to the server after the follow has ended, at the next sync.</p>
+
+<h3 id="follow-summary">Look at a follow</h3>
+<p>When a follow ends, you see its summary. Tap <span class="btn">Done</span> to leave it.</p>
+<div class="shots">
+<figure><a href="img/researcher/follow-summary.webp"><img src="img/researcher/follow-summary.webp" alt="The summary. The colours show how fast the butterfly flew. The button at the bottom left plays the path." width="540" height="1040"></a><figcaption>The summary. The colours show how fast the butterfly flew. The button at the bottom left plays the path.</figcaption></figure>
+</div>
+<ul>
+  <li><strong>At the top:</strong> how long it took, the length of the path and the number of events.</li>
+  <li><strong>The play button</strong> moves a dot along the path, ten times faster than in reality. You can also drag the slider.</li>
+  <li><strong>White symbols</strong> are the events you logged. After a later sync, <strong>small grey symbols</strong> may appear. The server adds them where the butterfly stayed in one place for 30 seconds or more, or flew into another mapped habitat.</li>
+  <li><strong>The bin</strong> at the top right deletes the follow, with its butterfly record, path and events.</li>
+</ul>
+<p>To open a follow later, open the <span class="btn">Map</span>, tap its line, then <span class="btn">Open</span>. You also see the finished follows of other project members.</p>
+<div class="box note"><span class="tag">Good to know</span>The phone has one GPS recording at a time. While a follow is running you cannot start a visit (<em>Stop the focal follow before starting a visit.</em>), and while a route proposal is being recorded you cannot start a follow.</div>
+
 <h2 id="review">After the walk: review and correct</h2>
 <h3 id="review-visit">Look at a visit</h3>
 <p>Open <span class="btn">Transects</span>, tap the transect, and tap the visit under <strong>My visits</strong>. A draft reopens the start form, and a visit in progress reopens the visit screen. Any other visit opens this read-only page:</p>
@@ -759,7 +911,7 @@
 <p>To see what each status means, see <a href="#statuses">Visit statuses</a>.</p>
 
 <h3 id="edit-observation">Correct a record</h3>
-<p>Tap a butterfly in the visit to open it. To change something, tap the pencil at the top right.</p>
+<p>Tap a butterfly in the visit to open it. To change something, tap the pencil at the top right. You can only correct your own records.</p>
 <div class="shots">
 <figure><a href="img/researcher/observation-1.webp"><img src="img/researcher/observation-1.webp" alt="A record: species, count, time, position, section, source and confidence." width="540" height="1040"></a><figcaption>A record: species, count, time, position, section, source and confidence.</figcaption></figure>
 <figure><a href="img/researcher/observation-2.webp"><img src="img/researcher/observation-2.webp" alt="Further down: the details, the photos, and buttons to add more photos." width="540" height="1040"></a><figcaption>Further down: the details, the photos, and buttons to add more photos.</figcaption></figure>
@@ -797,12 +949,32 @@
   <li>From the <strong>tile</strong>, the record stands alone, with no visit.</li>
 </ul>
 <div class="shots">
-<figure><a href="img/researcher/plants-habitat.webp"><img src="img/researcher/plants-habitat.webp" alt="Your plant records and habitat features together, newest first." width="540" height="1040"></a><figcaption>Your plant records and habitat features together, newest first.</figcaption></figure>
+<figure><a href="img/researcher/plants-habitat.webp"><img src="img/researcher/plants-habitat.webp" alt="Your plant records and habitat features together, newest first." width="540" height="1040"></a><figcaption>Plant records and habitat features together, newest first. Each row says who recorded it.</figcaption></figure>
 <figure><a href="img/researcher/plants-list.webp"><img src="img/researcher/plants-list.webp" alt="The Plants filter. Each row shows the relation, the date and, for a patch, its area." width="540" height="1040"></a><figcaption>The Plants filter. Each row shows the relation, the date and, for a patch, its area.</figcaption></figure>
 <figure><a href="img/researcher/habitat-list.webp"><img src="img/researcher/habitat-list.webp" alt="The Habitat filter." width="540" height="1040"></a><figcaption>The Habitat filter.</figcaption></figure>
 </div>
-<p>The chips <span class="btn">All</span>, <span class="btn">Plants</span> and <span class="btn">Habitat</span> filter the list. Tap a row to view and change it. You see only your own records.</p>
-<div class="box later"><span class="tag">Coming later</span>Members of a project will <strong>see each other's plants and habitat features</strong>, read-only, so everyone benefits from what the project already knows.</div>
+<p>The chips <span class="btn">All</span>, <span class="btn">Plants</span> and <span class="btn">Habitat</span> filter the list. Tap a row to open it.</p>
+
+<h3 id="shared">Your records and other members' records</h3>
+<p>Members of a project see what the others have recorded. That way nobody maps the same plant patch twice, and you can link your butterfly to a plant that a colleague found. Each record says <em>Recorded by You</em> or gives the person's name.</p>
+<div class="shots">
+<figure><a href="img/researcher/plant-other.webp"><img src="img/researcher/plant-other.webp" alt="A plant recorded by another member. You can read it, but the fields are grey and there is no Save." width="540" height="1040"></a><figcaption>A plant recorded by another member. You can read it, but the fields are grey and there is no Save.</figcaption></figure>
+<figure><a href="img/researcher/map-popup-other.webp"><img src="img/researcher/map-popup-other.webp" alt="Another member&#x27;s butterfly on the map, with its photo." width="540" height="1040"></a><figcaption>Another member's butterfly on the map, with its photo.</figcaption></figure>
+</div>
+<div class="tablewrap"><table>
+<tr><th>What</th><th>Can you see other members' records?</th><th>Where</th></tr>
+<tr><td>Plants and habitat features</td><td>Yes, with the plant photos</td><td><span class="btn">Plants &amp; habitat</span> and the map</td></tr>
+<tr><td>Butterflies</td><td>Yes, with their photos</td><td>The map, as purple dots</td></tr>
+<tr><td>Focal follows</td><td>Yes, once they have ended</td><td>The map</td></tr>
+<tr><td>Figures of the whole project</td><td>Yes</td><td><a href="#statistics">Statistics</a>, <span class="btn">Whole project</span></td></tr>
+<tr><td>GPS routes of visits</td><td>No</td><td>Only you and the admins</td></tr>
+</table></div>
+<ul>
+  <li><strong>Only you and the admins can change your records.</strong> The same goes for everyone else's. If you see a mistake in a colleague's record, tell them or an admin.</li>
+  <li><strong>My visits</strong> on a transect's page lists only your own visits.</li>
+  <li><strong>Photos of others</strong> are fetched when you look at them, so they need a connection the first time.</li>
+</ul>
+<div class="box note"><span class="tag">Good to know</span>This also means that every member of the project sees <strong>where</strong> you found a rare species, and your name. If a place must stay secret, talk to your admin before you record it. See <a href="#privacy">Your privacy, and rare species</a>.</div>
 
 <h3 id="plant-record">Add a plant record</h3>
 <div class="shots">
@@ -871,7 +1043,7 @@
 <p>Habitat features have no photos.</p>
 
 <h3 id="edit-plants">Change or delete a plant or habitat record</h3>
-<p>Tap the row to open the form, change what you need and tap <span class="btn">Save</span>.</p>
+<p>This works for your own records. Tap the row to open the form, change what you need and tap <span class="btn">Save</span>.</p>
 <div class="shots">
 <figure><a href="img/researcher/plant-edit.webp"><img src="img/researcher/plant-edit.webp" alt="An existing plant record. The bin at the top right deletes it." width="540" height="1040"></a><figcaption>An existing plant record. The bin at the top right deletes it.</figcaption></figure>
 <figure><a href="img/researcher/habitat-edit.webp"><img src="img/researcher/habitat-edit.webp" alt="An existing habitat feature." width="540" height="1040"></a><figcaption>An existing habitat feature.</figcaption></figure>
@@ -885,7 +1057,7 @@
 <h2 id="map">The map</h2>
 <p>Open the <span class="btn">Map</span> tile to see everything in the project on one map. Press and hold on the ground to record a butterfly there. See <a href="#free">Butterflies outside a walk</a>.</p>
 <div class="shots">
-<figure><a href="img/researcher/map.webp"><img src="img/researcher/map.webp" alt="The project map. Numbers are clusters of records, and tapping one zooms in." width="540" height="1040"></a><figcaption>The project map. Numbers are clusters of records, and tapping one zooms in.</figcaption></figure>
+<figure><a href="img/researcher/map.webp"><img src="img/researcher/map.webp" alt="The project map. Numbers are clusters of records, and tapping one zooms in." width="540" height="1040"></a><figcaption>The project map. Numbers are clusters of records, and tapping one zooms in. The purple dot is another member's butterfly, and S01 is a sensor station.</figcaption></figure>
 <figure><a href="img/researcher/map-layers.webp"><img src="img/researcher/map-layers.webp" alt="Layers: turn each kind of data on or off." width="540" height="1040"></a><figcaption>Layers: turn each kind of data on or off.</figcaption></figure>
 <figure><a href="img/researcher/map-filters.webp"><img src="img/researcher/map-filters.webp" alt="Filters narrow down which butterfly records are shown." width="540" height="1040"></a><figcaption>Filters narrow down which butterfly records are shown.</figcaption></figure>
 <figure><a href="img/researcher/map-route.webp"><img src="img/researcher/map-route.webp" alt="One visit selected with its route shown." width="540" height="1040"></a><figcaption>One visit selected with its route shown.</figcaption></figure>
@@ -895,21 +1067,37 @@
 <tr><th>On the map</th><th>Meaning</th></tr>
 <tr><td>Coloured lines</td><td>The transects, with each section in its own colour</td></tr>
 <tr><td>Dark green circle with a number</td><td>A cluster of records. Tap it to zoom in</td></tr>
-<tr><td>Orange dot</td><td>One butterfly record</td></tr>
+<tr><td>Orange dot</td><td>One of your butterfly records</td></tr>
+<tr><td>Purple dot</td><td>A butterfly recorded by another member</td></tr>
 <tr><td>Green marker or green area</td><td>A plant record, as a point or patch</td></tr>
 <tr><td>Brown marker, line or area</td><td>A habitat feature</td></tr>
+<tr><td>Teal square with a code</td><td>A <a href="#stations">sensor station</a>. Grey and crossed out when it is not in use</td></tr>
+<tr><td>Line with small dots</td><td>A <a href="#follow">focal follow</a>. Tap it to open it</td></tr>
 <tr><td>Dark line</td><td>The route of the selected visit</td></tr>
 </table></div>
 <h3 id="map-popups">Tap something for details</h3>
-<p>Tap a line or marker to see a short summary. <span class="btn">Open</span> goes to the full record.</p>
+<p>Tap a line or marker to see a short summary. <span class="btn">Open</span> goes to the full record. Another member's butterfly has no <span class="btn">Open</span>: the popup shows everything, and tapping a photo shows it full screen.</p>
 <div class="shots">
 <figure><a href="img/researcher/map-popup-observation.webp"><img src="img/researcher/map-popup-observation.webp" alt="A butterfly record." width="540" height="1040"></a><figcaption>A butterfly record.</figcaption></figure>
 <figure><a href="img/researcher/map-popup-section.webp"><img src="img/researcher/map-popup-section.webp" alt="A section of a transect, with its habitat." width="540" height="1040"></a><figcaption>A section of a transect, with its habitat.</figcaption></figure>
 </div>
+<h3 id="stations">Sensor stations</h3>
+<p>Tap a station to see its latest temperature, humidity, wind and sunlight.</p>
+<div class="shots">
+<figure><a href="img/researcher/map-popup-station.webp"><img src="img/researcher/map-popup-station.webp" alt="A station. Live means that new values appear by themselves while this window is open." width="540" height="1040"></a><figcaption>A station. Live means that new values appear by themselves while this window is open.</figcaption></figure>
+</div>
+<ul>
+  <li><strong>Simulated station</strong> means the values are computed by a program. There is no real instrument there yet.</li>
+  <li>The line under the values says when they were measured. If it turns amber and says <em>No new values for …</em>, the station has stopped sending.</li>
+  <li><em>Latest values need a connection</em> means you are offline. The station itself still shows on the map.</li>
+  <li><em>Nothing measured yet</em> or <em>Inactive station</em>: there is nothing to show.</li>
+</ul>
+<p>During a visit you see the nearby station without opening the map. See <a href="#station-strip">Station values during the walk</a>.</p>
+
 <h3 id="map-layers">Layers and filters</h3>
 <ul>
-  <li>The <strong>layers icon</strong> turns on or off: Transects, Sections, Observations, Plants, Habitats, Visit route and the Basemap.</li>
-  <li>The <strong>funnel icon</strong> filters butterfly records by Visit, Species, Dates, Life stage, Behaviour and Habitat type. The sheet shows how many records match, such as <em>3 of 83</em>. <span class="btn">Clear all</span> resets them. A number on the funnel shows how many filters are active.</li>
+  <li>The <strong>layers icon</strong> turns each kind of data on or off: Transects, Sections, Observations, Other members' observations, Plants, Habitats, Sensor stations, Visit route and Focal follows. The last two switches are the backgrounds: <span class="btn">Offline basemap</span> and <span class="btn">OpenStreetMap</span>. Everything is on again the next time you open the map.</li>
+  <li>The <strong>funnel icon</strong> filters butterfly records by Visit, Species, Dates, Life stage, Behaviour and Habitat type. The filters also apply to other members' butterflies, except the Visit filter, which is only about your own visits. The sheet shows how many records match, such as <em>3 of 83</em>. <span class="btn">Clear all</span> resets them. A number on the funnel shows how many filters are active.</li>
   <li><strong>To see a route:</strong> choose a visit under Filters, then turn on <span class="btn">Visit route</span> in Layers. If it says <em>Route not on this phone</em>, the visit was recorded on another phone.</li>
 </ul>
 <div class="shots">
@@ -921,29 +1109,34 @@
   <li><strong>The project's offline map</strong>, if your admin has added one. It is downloaded with <span class="btn">Download</span> or <span class="btn">Update</span> on the project card and works without any connection, on every map in the app. Zoomed in further than the file allows, it gets blurry rather than disappearing. Automatic sync never downloads it, so tap <span class="btn">Update</span> when the card says <strong>Outdated</strong>.</li>
   <li><strong>OpenStreetMap over the internet</strong>, everywhere else. The phone keeps the parts you have already viewed for a while, so look at your study area at home before you leave.</li>
 </ul>
+<p><strong>To turn the offline map on or off:</strong> on the project map, use <span class="btn">Offline basemap</span> in Layers. On a transect, a visit or a focal follow, tap the layers icon at the top right of the map (<em>Offline tiles</em>). The icon is only there when the offline map is on your phone. The offline map is on again each time the app starts.</p>
+<div class="box tip"><span class="tag">Tip</span>Test it at home. Turn on airplane mode, open the map and zoom in on your transect. If you see the map, it will work in the field.</div>
+<p><strong>No offline map in your project?</strong> Ask your admin for one. It is made from free map data in the program QGIS. If you know QGIS, you can make the file yourself and send it to your admin, who adds it to the project. The steps are in the admin manual: <a href="admin.html#basemap-make">Make an offline map in QGIS</a>.</p>
 <p>Without either, your lines still draw on a plain background. Logging out keeps the offline map. <span class="btn">Remove data</span> in Settings deletes it.</p>
 
 <h2 id="statistics">Statistics</h2>
-<p>The <span class="btn">Statistics</span> tile shows figures worked out from <strong>your own records</strong> on this phone. It works offline. Project-wide figures, with everyone's records, are in the admin's reports.</p>
+<p>The <span class="btn">Statistics</span> tile shows figures worked out from the records on this phone. It works offline.</p>
+<p>At the top, choose <span class="btn">My records</span> for your own, or <span class="btn">Whole project</span> for those of all members together. It starts with your own each time you open the screen.</p>
 
 <h3 id="stats-transect">Figures per transect</h3>
-<p>Choose the <span class="btn">Year</span> and the <span class="btn">Transect</span>. Only years and transects with a finished visit of yours are listed.</p>
+<p>Choose the <span class="btn">Year</span> and the <span class="btn">Transect</span>. Only years and transects with a finished visit are listed.</p>
 <div class="shots">
+<figure><a href="img/researcher/statistics-project.webp"><img src="img/researcher/statistics-project.webp" alt="Whole project: the visits and butterflies of every member." width="540" height="1040"></a><figcaption>Whole project: the visits and butterflies of every member.</figcaption></figure>
 <figure><a href="img/researcher/statistics-1.webp"><img src="img/researcher/statistics-1.webp" alt="The figures for FG1 in 2026." width="540" height="1040"></a><figcaption>The figures for FG1 in 2026.</figcaption></figure>
 <figure><a href="img/researcher/statistics-2.webp"><img src="img/researcher/statistics-2.webp" alt="Top species: the ten with the most individuals." width="540" height="1040"></a><figcaption>Top species: the ten with the most individuals.</figcaption></figure>
 </div>
 <div class="tablewrap"><table>
 <tr><th>Line</th><th>Meaning</th></tr>
-<tr><td><strong>Visits</strong></td><td>Your finished visits: completed, synced, reviewed or locked. Drafts and cancelled visits are left out.</td></tr>
+<tr><td><strong>Visits</strong></td><td>Finished visits: completed, synced, reviewed or locked. Drafts and cancelled visits are left out.</td></tr>
 <tr><td><strong>True-zero visits</strong></td><td>Those finished with no butterflies.</td></tr>
 <tr><td><strong>Species</strong>, <strong>Individuals</strong></td><td>From the butterflies recorded during those visits.</td></tr>
 <tr><td><strong>Hours walked</strong>, <strong>Km walked</strong></td><td>Walking time without pauses, and the length of the GPS routes.</td></tr>
 <tr><td><strong>Individuals per km</strong>, <strong>per hour</strong></td><td>Individuals divided by the two lines above. A dash when there is no distance or time to divide by.</td></tr>
 </table></div>
-<p><strong>Top species</strong> lists the ten species with the most individuals, with the number of records. Free observations are not part of these figures, because they have no walk behind them.</p>
+<p><strong>Top species</strong> lists the ten species with the most individuals, with the number of records. Free observations and focal follows are not part of these figures, because they are not part of a standard count.</p>
 
 <h3 id="stats-phenology">When a species flies</h3>
-<p>Under <strong>Phenology</strong>, choose a <span class="btn">Species</span> and a <span class="btn">Year (ISO)</span>. The chart shows how many individuals you recorded in each week. The weeks are ISO weeks (Monday to Sunday) and the chart spans the project's season. Free observations count here.</p>
+<p>Under <strong>Phenology</strong>, choose a <span class="btn">Species</span> and a <span class="btn">Year (ISO)</span>. The chart shows how many individuals were recorded in each week. The weeks are ISO weeks (Monday to Sunday) and the chart spans the project's season. Free observations count here.</p>
 <div class="shots">
 <figure><a href="img/researcher/statistics-3.webp"><img src="img/researcher/statistics-3.webp" alt="Meadow Browns per week in 2026." width="540" height="1040"></a><figcaption>Meadow Browns per week in 2026.</figcaption></figure>
 </div>
@@ -1003,6 +1196,63 @@
 <p>In <a href="#settings">Settings</a>, turn on <span class="btn">Upload photos on Wi-Fi only</span>. Records still sync over mobile data, but photos wait for Wi-Fi.</p>
 <div class="box warn"><span class="tag">Careful</span>Photos that are not uploaded exist only on your phone. They are lost if you clear the app's data.</div>
 
+<h2 id="practice">Practice exercise</h2>
+<p>Do this once before your first real count. You need no butterflies and no good weather, because you invent the sightings. Do it with a colleague if you can.</p>
+<div class="box warn"><span class="tag">Careful</span>Use a <strong>practice project</strong>, never a real one. Ask your admin to add you to it. Invented butterflies in a real project spoil its data.</div>
+<h3 id="practice-walk">The walk</h3>
+<ol class="steps">
+  <li><strong>At home:</strong> download the practice project and wait for <strong>Ready</strong>. Then turn on <strong>airplane mode</strong> and leave it on until step 9. GPS works without a connection.</li>
+  <li><strong>At the start of the transect:</strong> tap <span class="btn">Start visit</span>. Enter the weather by looking around you. If the app warns about the season or the weather, read the warning and start anyway.</li>
+  <li><strong>In the first section,</strong> imagine 3 Meadow Browns (<em>Maniola jurtina</em>) flying up together. Record them.</li>
+  <li><strong>About 30 m further on,</strong> imagine one more Meadow Brown. Record it.</li>
+  <li><strong>Imagine a Meadow Brown 8 m to your left.</strong> What do you do?</li>
+  <li><strong>In the next section,</strong> imagine a blue butterfly on a flower. You think it is a Common Blue (<em>Polyommatus icarus</em>), but you are not sure. Tap <span class="btn">Pause</span>, take a photo of any flower, then <span class="btn">Resume</span>. Record the butterfly with the photo, the behaviour <em>Nectaring</em>, and a confidence that says you are not sure.</li>
+  <li><strong>Add the flower</strong> with <span class="btn">Add plant</span>.</li>
+  <li><strong>At the end of the transect,</strong> tap <span class="btn">Finish</span>. Compare the summary with the table below. Enter the weather and save.</li>
+  <li><strong>Turn airplane mode off,</strong> and open <span class="btn">Unsynced data</span>. Watch it become empty.</li>
+</ol>
+<h3 id="practice-check">Check yourself</h3>
+<div class="tablewrap"><table>
+<tr><th>Question</th><th>Right answer</th></tr>
+<tr><td>How many observations does the summary show?</td><td><strong>3.</strong> The three together are one record with a count of 3, the one further on is a new record, and the blue is the third.</td></tr>
+<tr><td>How many individuals?</td><td><strong>5</strong> (3 + 1 + 1)</td></tr>
+<tr><td>And the one 8 m to the left?</td><td><strong>Not recorded.</strong> It is outside the <a href="#method-box">recording box</a>. If you have more than 5, you probably counted it.</td></tr>
+<tr><td>Is the walking time shorter than the time on your watch?</td><td>Yes, if you used <span class="btn">Pause</span>. Paused time is not walking time.</td></tr>
+<tr><td>How much of the transect did the route cover?</td><td>If there is no warning about it, enough. If there is one, you started late, stopped early, or the GPS was poor.</td></tr>
+<tr><td>Did it work without a connection?</td><td>Yes, all of it. Only sending had to wait.</td></tr>
+</table></div>
+<p>Now show the visit to your admin. They see the same records and your route in the web admin.</p>
+<h3 id="practice-more">More to try</h3>
+<ul>
+  <li><strong>Correct a mistake:</strong> open the visit and change the count of the second record from 1 to 2. See <a href="#edit-observation">Correct a record</a>.</li>
+  <li><strong>Add a forgotten butterfly</strong> to the finished visit. See <a href="#late-observation">how</a>.</li>
+  <li><strong>Walk it again and record nothing.</strong> The app asks for the <a href="#finish">true-zero confirmation</a>.</li>
+  <li><strong>Start a visit and cancel it.</strong> Look at the <a href="#cancel">reasons</a>.</li>
+  <li><strong>Record a <a href="#free">free observation</a></strong> somewhere outside the transect.</li>
+  <li><strong>Follow your colleague</strong> as if they were a butterfly, with a <a href="#follow">focal follow</a> and <span class="btn">Tap</span>. Log when they rest and when they cross a path. Then swap.</li>
+</ul>
+
+<h2 id="privacy">Your privacy, and rare species</h2>
+<div class="tablewrap"><table>
+<tr><th>What the app records</th><th>Who can see it</th></tr>
+<tr><td>Your GPS route, <strong>only</strong> while a visit, a focal follow with GPS or a route proposal is being recorded</td><td>You and the admins. The path of a focal follow is also seen by the project's members</td></tr>
+<tr><td>Your butterflies, plants and habitat features, with place, time, photos and your name</td><td>All members of the project, and the admins</td></tr>
+<tr><td>Names of other observers, and notes on a visit</td><td>You and the admins</td></tr>
+</table></div>
+<ul>
+  <li><strong>Outside a recording,</strong> the app uses your position only while it is open, to show you on the map or place a record. It does not store where you go.</li>
+  <li><strong>Write no private things in notes.</strong> Do not write phone numbers, or what landowners said. Notes can end up in reports.</li>
+  <li><strong>Tell your companions</strong> before you enter their names.</li>
+  <li><strong>Avoid people, cars and houses in photos.</strong> The app removes the hidden GPS position from a photo, but a background can still show the place.</li>
+</ul>
+<div class="box warn"><span class="tag">Careful</span><strong>Protect rare species.</strong> Everyone in the project can see the exact place of your record. Collectors look for such places, and many visitors can also damage them. If you find a rare or protected species:
+<ul>
+  <li>do not post the place, or a photo that shows it, on social media</li>
+  <li>do not pass on screenshots of the map</li>
+  <li>if the project's members should not all know it, ask your admin <strong>before</strong> you record it. They can use a separate project.</li>
+</ul></div>
+<p><strong>If you leave the project,</strong> sync first, then use <span class="btn">Remove data</span> for the project in <a href="#settings">Settings</a>. Your records stay on the server, because the project needs them. If you want to know what is stored about you, or have something corrected, ask your admin.</p>
+
 <h2 id="settings">Settings</h2>
 <p>Tap the gear on the project list or the project home screen.</p>
 <div class="shots">
@@ -1020,6 +1270,7 @@
 <tr><td><span class="btn">Remove data</span></td><td>Deletes everything the app stores on this phone, including what has not synced and the offline maps, and logs you out. See the warning below.</td></tr>
 <tr><td><strong>URL</strong></td><td>The server address, with <span class="btn">Test Connection</span> and <span class="btn">Save</span>. Change it only if your admin tells you to.</td></tr>
 </table></div>
+<div class="box today"><span class="tag">For now</span>The app you get today is a test version, so Settings also has the cards <strong>Location source</strong> and <strong>Evaluation mode</strong>. They are for the developer. Leave <strong>Location source</strong> on <em>Device GPS</em>, or your route will not be real, and leave <strong>Evaluation mode</strong> off.</div>
 <div class="box warn"><span class="tag">Careful</span><strong>Remove data cannot be undone.</strong> Anything not yet synced is gone for good, including routes. Your routes are also not downloaded again afterwards, so past visits will show no route on this phone. Use it only when you hand the phone to someone else, and sync first.</div>
 <div class="box note"><span class="tag">Good to know</span>Uninstalling the app also deletes everything on the phone. Sync first. To move to a new phone, sync the old one, then install the app on the new one, log in and download your project. Your records come back from the server, without the routes on the map.</div>
 
@@ -1079,6 +1330,11 @@
 <tr><td><em>The transect or the project's protocol is not on this phone. Sync first.</em></td><td>Download or update the project.</td></tr>
 <tr><td><em>This project is closed</em></td><td>An admin has closed the project, so nothing can be added or changed. See <a href="#tour-closed">A closed project</a>.</td></tr>
 <tr><td><em>Finish the visit in progress first.</em> or <em>A route recording is already in progress.</em></td><td>The phone records one GPS route at a time: a visit or a route proposal. Finish the other one first, or draw the route on the map instead.</td></tr>
+<tr><td><em>Stop the focal follow before starting a visit.</em></td><td>A focal follow is still running. Open <span class="btn">Focal follow</span> and tap <span class="btn">Stop</span>.</td></tr>
+<tr><td><em>The visit is paused. Resume it, or use Tap.</em></td><td>You started a focal follow with GPS on a paused visit. A paused visit records no GPS.</td></tr>
+<tr><td><em>Phone GPS is too coarse for small movements; prefer tap estimates</em></td><td>A warning only. Change the follow to <span class="btn">Tap</span>.</td></tr>
+<tr><td><em>This follow is being recorded on another phone.</em></td><td>Continue or stop it on the phone that started it.</td></tr>
+<tr><td><em>No station near this transect</em>, <em>No values in the last 30 minutes</em> or <em>Weather server not answering</em></td><td>Auto-fill found nothing. Enter the weather by hand.</td></tr>
 <tr><td><em>Too few GPS fixes to make a line. Keep walking.</em></td><td>A route proposal needs at least two good GPS points. Walk on, or check that location is on.</td></tr>
 </table></div>
 <h3 id="messages-sync">In the Errors section of Unsynced data</h3>
@@ -1133,16 +1389,21 @@
 <h4>I have a new phone.</h4>
 <p>Sync the old phone first and check that nothing is waiting. Install the app on the new phone, log in and download your project. Your visits and records come back, but routes do not appear on the new phone's map. They are safe on the server.</p>
 <h4>Can other people see my records?</h4>
-<p>Other researchers cannot. Admins can see everything in the projects, to check and export it.</p>
+<p>Yes. Members of the same project see each other's butterflies, plants, habitat features and focal follows, with your name, but they cannot change them. They do not see your GPS routes. Admins see everything, to check and export it. People outside the project see nothing. See <a href="#shared">Your records and other members' records</a>.</p>
+<h4>I cannot change a plant record: the fields are grey.</h4>
+<p>Another member recorded it, or its visit is locked, or the project is closed. The top of the form says who recorded it.</p>
+<h4>The forecast says the hour is fine, but the app warns me at Start.</h4>
+<p>The forecast only judges the weather, and it is a rough one. The app also checks the season, the time of day and the weather you enter. What you see around you counts.</p>
+<h4>The station shows other weather than I see.</h4>
+<p>The stations are simulated for now. Enter what you see or measure.</p>
+<h4>The Follow button is grey.</h4>
+<p>The visit is paused, or something else is recording. Resume the visit, or finish the other recording first.</p>
 
 <h2 id="coming-later">Coming later</h2>
 <p>These features are planned. Plans can change as the project develops.</p>
 <div class="tablewrap"><table>
 <tr><th>Feature</th><th>What it will do</th></tr>
 <tr><td>Download page and public server</td><td>Install the app from a website and log in, with no server setup at all.</td></tr>
-<tr><td>Shared plants and habitat</td><td>See what other project members recorded, read-only, and link your butterflies to it.</td></tr>
-<tr><td>Automatic weather and sensors</td><td>In the project's second phase: fill in the weather automatically, and show nearby monitoring stations on the map.</td></tr>
-<tr><td>Focal-follow sessions</td><td>In the project's second phase: follow one butterfly and record its path and behaviour.</td></tr>
 </table></div>
 <p class="credits">Example data only. Map data © OpenStreetMap contributors. Photo credits are on the <a href="index.html#credits">start page</a>.</p>
 </main>

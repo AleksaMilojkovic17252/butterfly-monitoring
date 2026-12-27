@@ -57,6 +57,7 @@
       <li><a href="#protocol">The protocol</a></li>
       <li><a href="#members">Add and remove members</a></li>
       <li><a href="#basemap">Offline basemap</a></li>
+      <li><a href="#basemap-make">Make an offline map in QGIS</a></li>
       <li><a href="#close">Close and reopen a project</a></li>
     </ol>
   </li>
@@ -68,6 +69,16 @@
       <li><a href="#generate-sections">Generate sections</a></li>
       <li><a href="#sections">Edit sections</a></li>
       <li><a href="#proposals">Route proposals from the field</a></li>
+    </ol>
+  </li>
+  <li><a href="#stations">Sensor stations and weather</a>
+    <ol>
+      <li><a href="#weather-sources">Which weather is real?</a></li>
+      <li><a href="#station-add">Add a sensor station</a></li>
+      <li><a href="#station-register">Register it in FROST</a></li>
+      <li><a href="#station-copy">Copy a station to another project</a></li>
+      <li><a href="#forecast">The walk forecast</a></li>
+      <li><a href="#simulator">Values for simulated stations</a></li>
     </ol>
   </li>
   <li><a href="#catalogues">Catalogues</a>
@@ -94,6 +105,7 @@
     <ol>
       <li><a href="#observations">Butterfly observations</a></li>
       <li><a href="#plant-records">Plant records and habitat features</a></li>
+      <li><a href="#follows">Focal follows</a></li>
       <li><a href="#photos">Photos</a></li>
     </ol>
   </li>
@@ -116,6 +128,14 @@
       <li><a href="#report-indicators">Transect indicators</a></li>
       <li><a href="#report-phenology">Species phenology</a></li>
       <li><a href="#report-behaviour">Behaviour counts</a></li>
+      <li><a href="#report-spatial">Habitat, host plant and map reports</a></li>
+    </ol>
+  </li>
+  <li><a href="#privacy">Privacy and sensitive species</a>
+    <ol>
+      <li><a href="#privacy-what">What the system knows about people</a></li>
+      <li><a href="#privacy-species">Hiding the place of a rare species</a></li>
+      <li><a href="#privacy-share">Before you share data</a></li>
     </ol>
   </li>
   <li><a href="#exports">Exports</a>
@@ -128,6 +148,7 @@
       <li><a href="#export-options">Options</a></li>
       <li><a href="#export-swagger">Without curl: the API page</a></li>
       <li><a href="#export-read">Reading the files</a></li>
+      <li><a href="#export-example">Example: when does a species fly?</a></li>
     </ol>
   </li>
   <li><a href="#ogc">OGC API: QGIS, R and Python</a>
@@ -137,6 +158,8 @@
       <li><a href="#ogc-qgis">Connect QGIS</a></li>
       <li><a href="#ogc-filter">Filter the data</a></li>
       <li><a href="#ogc-python">Python and R</a></li>
+      <li><a href="#ogc-animate">Animate a focal follow in QGIS</a></li>
+      <li><a href="#ogc-weather">Weather, sensors and movement</a></li>
       <li><a href="#ogc-limits">Limits</a></li>
     </ol>
   </li>
@@ -151,6 +174,9 @@
     </ol>
   </li>
   <li><a href="#onboard">Getting a new researcher started</a>
+    <ol>
+      <li><a href="#practice-project">Set up a practice project</a></li>
+    </ol>
   </li>
   <li><a href="#faq">Problems and answers</a>
   </li>
@@ -182,8 +208,8 @@
 <tr><th></th><th>Researcher</th><th>Admin</th></tr>
 <tr><td><strong>Uses</strong></td><td>The Android app only</td><td>The web admin, and the app if they wish</td></tr>
 <tr><td><strong>Projects</strong></td><td>Only those they were added to</td><td>All projects</td></tr>
-<tr><td><strong>Records in the app</strong></td><td>Their own</td><td>Their own. The app treats an admin like a researcher who can see every project</td></tr>
-<tr><td><strong>Records on the server</strong></td><td>No access</td><td>Everything</td></tr>
+<tr><td><strong>Records in the app</strong></td><td>Change their own. See the butterflies, plants, habitat features and focal follows of other members of their projects</td><td>The same. The app treats an admin like a researcher who can see every project</td></tr>
+<tr><td><strong>Web admin</strong></td><td>No access</td><td>Everything</td></tr>
 <tr><td><strong>Exports and OGC API</strong></td><td>No access</td><td>Full access</td></tr>
 </table></div>
 <p>As an admin you are responsible for:</p>
@@ -195,6 +221,7 @@
   <li><strong>Data:</strong> reports, exports and access for QGIS, R and Python, and closing a project when it ends</li>
 </ul>
 <figure class="diagram"><img src="img/workflow.svg" alt="The admin prepares the project. The researcher downloads it, walks visits and syncs. The admin validates, reviews and exports." width="860" height="300"></figure>
+<div class="box note"><span class="tag">Good to know</span><strong>Members of a project see each other's records,</strong> with the recorder's name and the exact place. GPS routes are not shared. If the place of a rare species must stay secret, add only people who may know it to that project.</div>
 <div class="box note"><span class="tag">Good to know</span><strong>Data comes from phones, and phones may be offline for days.</strong> A record can reach the server long after it was made. That is why almost nothing is ever really deleted, why every change is recorded, and why locking a visit is a deliberate step.</div>
 
 <h2 id="season">A season, step by step</h2>
@@ -205,7 +232,8 @@
   <li><a href="#project-create">Create the project</a> and draw or import its study area.</li>
   <li><a href="#protocol">Set the protocol</a>: season dates, time window, weather limits, GPS settings.</li>
   <li><a href="#transects">Add transects</a>, import or draw their lines, generate sections, and set habitat and management per section.</li>
-  <li>If you have one, <a href="#basemap">upload an offline basemap</a> for the study area.</li>
+  <li><a href="#basemap-make">Make an offline map</a> of the study area and <a href="#basemap">upload it</a>, if the site has poor signal.</li>
+  <li>If you use them, add <a href="#stations">sensor stations</a> and set up the <a href="#forecast">walk forecast</a>.</li>
   <li><a href="#users">Create accounts</a> and <a href="#members">add researchers to the project</a>.</li>
   <li><a href="#onboard">Get each researcher started</a>, and ask them to download the project.</li>
   <li>Walk one test visit yourself. <a href="#server-backup">Make a backup</a>.</li>
@@ -235,20 +263,22 @@
 <figure class="small"><a href="img/admin/login.webp"><img src="img/admin/login.webp" alt="The login page of the web admin." width="780" height="630"></a><figcaption>The login page of the web admin.</figcaption></figure>
 
 <h3 id="tour-home">The home page</h3>
-<figure class="wide"><a href="img/admin/index-full.webp"><img src="img/admin/index-full.webp" alt="The home page lists everything you can manage, grouped by topic. Add creates a new item, and Change or View opens the list." width="1300" height="1635"></a><figcaption>The home page lists everything you can manage, grouped by topic. Add creates a new item, and Change or View opens the list.</figcaption></figure>
+<figure class="wide"><a href="img/admin/index-full.webp"><img src="img/admin/index-full.webp" alt="The home page lists everything you can manage, grouped by topic. Add creates a new item, and Change or View opens the list." width="1300" height="2054"></a><figcaption>The home page lists everything you can manage, grouped by topic. Add creates a new item, and Change or View opens the list.</figcaption></figure>
 <div class="tablewrap"><table>
 <tr><th>Group</th><th>Contains</th><th>In this manual</th></tr>
 <tr><td><strong>Projects</strong></td><td>Projects, with their protocol and members</td><td><a href="#projects">Projects</a></td></tr>
 <tr><td><strong>Transects</strong></td><td>Transects, transect sections and route proposals</td><td><a href="#transects">Transects</a>, <a href="#proposals">Route proposals</a></td></tr>
 <tr><td><strong>Surveys</strong></td><td>Survey visits</td><td><a href="#visits">Reviewing visits</a></td></tr>
 <tr><td><strong>Observations</strong></td><td>Butterfly observations and photos</td><td><a href="#records">Records from the field</a></td></tr>
-<tr><td><strong>Resources</strong></td><td>Habitat features and plant records (read-only)</td><td><a href="#records">Records from the field</a></td></tr>
+<tr><td><strong>Resources</strong></td><td>Plant records, and habitat features (read-only)</td><td><a href="#records">Records from the field</a></td></tr>
+<tr><td><strong>Mobility</strong></td><td>Focal follow sessions: the paths of single butterflies</td><td><a href="#follows">Focal follows</a></td></tr>
+<tr><td><strong>Environment</strong></td><td>Sensor station links: the project's weather stations</td><td><a href="#stations">Sensor stations and weather</a></td></tr>
 <tr><td><strong>Validation</strong></td><td>The validation queue, and every decision made (Validation events)</td><td><a href="#validation">Validation</a></td></tr>
 <tr><td><strong>Sync</strong></td><td>Sync conflicts</td><td><a href="#conflicts">Sync conflicts</a></td></tr>
-<tr><td><strong>Catalogues</strong></td><td>Taxons, taxon list versions, plant taxons, habitat and management types</td><td><a href="#catalogues">Catalogues</a></td></tr>
+<tr><td><strong>Catalogues</strong></td><td>Taxons, taxon list versions, plant taxons, taxon host plants, habitat and management types</td><td><a href="#catalogues">Catalogues</a></td></tr>
 <tr><td><strong>Accounts</strong></td><td>Users</td><td><a href="#users">Users</a></td></tr>
 <tr><td><strong>Auth Token</strong></td><td>Personal tokens for OGC access</td><td><a href="#ogc-token">Create a token</a></td></tr>
-<tr><td><strong>Reports</strong></td><td>Transect indicators, species phenology and behaviour counts</td><td><a href="#reports">Reports</a></td></tr>
+<tr><td><strong>Reports</strong></td><td>Eight summary tables: figures per transect, flight periods, behaviour, habitats, host plants and more</td><td><a href="#reports">Reports</a></td></tr>
 </table></div>
 <p>At the top right are <span class="btn">Change password</span>, <span class="btn">Log out</span> and a switch for light and dark colours. <span class="btn">View site</span> leads nowhere useful, because the system has no public website, so ignore it.</p>
 
@@ -286,7 +316,7 @@
 <div class="box note"><span class="tag">Good to know</span>History is read-only, and you cannot go back to an old version with one click. Reverting would bypass the system that keeps phones up to date. To undo a change, make the correction by hand and give a reason.</div>
 
 <h3 id="tour-readonly">Pages you can only view</h3>
-<p>Some pages have no save button. Plant records, habitat features, photos, route proposals, validation events, the reports and locked visits can only be viewed, and resolved conflicts are closed. On the home page most of these show <span class="btn">View</span> instead of <span class="btn">Change</span>. Route proposals show <span class="btn">Change</span> because their list has two actions, but a proposal's own page is read-only.</p>
+<p>Some pages have no save button. Habitat features, the photo list, taxon host plants, route proposals, validation events, the reports, and locked visits with their records can only be viewed, and resolved conflicts are closed. On the home page most of these show <span class="btn">View</span> instead of <span class="btn">Change</span>. Route proposals show <span class="btn">Change</span> because their list has two actions, but a proposal's own page is read-only.</p>
 
 <h2 id="users">Users</h2>
 <p>There is no sign-up form. You create every account.</p>
@@ -393,7 +423,7 @@
 <p>Fields often have no signal, so the phones' normal background map, which comes from the internet, may be missing there. A project can have one <strong>offline basemap</strong>: a map file that phones download together with the project and draw on every map, over the online map.</p>
 <figure class="wide"><a href="img/admin/project-basemap.webp"><img src="img/admin/project-basemap.webp" alt="The Basemap field on the project page." width="1300" height="92"></a><figcaption>The Basemap field on the project page.</figcaption></figure>
 <ol class="steps">
-  <li>Make an <strong>MBTiles</strong> file of the study area, for example in QGIS. <code>docs/setup/basemap.md</code> in the project's files explains how, step by step.</li>
+  <li>Make an <strong>MBTiles</strong> file of the study area. <a href="#basemap-make">Make an offline map in QGIS</a> explains how, step by step. A researcher who knows QGIS can also make it and send it to you.</li>
   <li>Open the project, click <span class="btn">Choose File</span> next to <span class="btn">Basemap</span>, pick the file and click <span class="btn">Save</span>.</li>
   <li>The project's card on each phone now says <strong>Outdated</strong>. Researchers tap <span class="btn">Update</span>, and the button shows the file's size, for example <em>Update (48 MB)</em>, so they can wait for Wi-Fi.</li>
 </ol>
@@ -401,8 +431,97 @@
   <li><strong>What is accepted:</strong> a raster MBTiles file (PNG, JPG or WebP tiles), at most 200 MB. Anything else is refused with a message when you save.</li>
   <li><strong>To replace it,</strong> upload a new file. <strong>To remove it,</strong> tick <span class="btn">Clear</span> and save. Phones follow at their next <span class="btn">Update</span>.</li>
   <li><strong>Where it shows:</strong> outside the file's area, and beyond its zoom levels, phones show the normal online map, or a plain background offline.</li>
+  <li><strong>To test it,</strong> update the project on one phone, turn on airplane mode, open the map and zoom in on a transect.</li>
+  <li><strong>On the phone</strong> the researcher can turn the offline map off and on, with <em>Offline tiles</em> on the visit map or in Layers on the project map.</li>
 </ul>
 <div class="box warn"><span class="tag">Careful</span><strong>Only use map data you may copy.</strong> An OpenStreetMap extract that you style yourself is fine (credit "© OpenStreetMap contributors"), as is an orthophoto whose licence allows offline copies. Tiles saved from Google, Bing or OpenStreetMap's own tile servers are not allowed.</div>
+
+<h3 id="basemap-make">Make an offline map in QGIS</h3>
+<p>You take free map <em>data</em>, give it colours in QGIS, and let QGIS cut it into small pictures (<em>tiles</em>) in one <code>.mbtiles</code> file. You need a computer with <a href="https://qgis.org">QGIS</a>, which is free, and an internet connection for the download. The names below are those of QGIS 4.4. Other recent versions are nearly the same.</p>
+
+<h4>Which map may I use?</h4>
+<div class="tablewrap"><table>
+<tr><th>Source</th><th>Allowed offline?</th></tr>
+<tr><td>OpenStreetMap <strong>data</strong>, for example from Geofabrik, that you style yourself</td><td><strong>Yes.</strong> Credit "© OpenStreetMap contributors".</td></tr>
+<tr><td>An aerial photo (orthophoto) from a public body</td><td><strong>Only if its licence allows offline copies.</strong> Read it or ask, and write the credit in the project's <span class="btn">Description</span>.</td></tr>
+<tr><td>The ready-made OpenStreetMap background in QGIS (<em>XYZ Tiles → OpenStreetMap</em>)</td><td><strong>No.</strong> The data is free, but the <a href="https://operations.osmfoundation.org/policies/tiles/">rules of the tile server</a> forbid offline use and saving many tiles.</td></tr>
+<tr><td>Google, Bing and similar maps</td><td><strong>No.</strong></td></tr>
+</table></div>
+<div class="box warn"><span class="tag">Careful</span>The tool in step 5 saves <strong>everything you can see</strong> in QGIS. If the online OpenStreetMap or Google layer is switched on, it is copied too, and that is not allowed. You may use it to find your way, but remove it before step 5.</div>
+
+<h4>Step 1: download the map data</h4>
+<ol class="steps">
+  <li>Open <a href="https://download.geofabrik.de/europe/serbia.html">download.geofabrik.de/europe/serbia.html</a>, or the page of your own country.</li>
+  <li>Download <code>serbia-latest-free.gpkg.zip</code> (about 480 MB). It is the whole country, and you can use it for all your projects.</li>
+  <li>Unzip it. You get the file <code>serbia.gpkg</code> (about 1 GB).</li>
+</ol>
+
+<div class="box tip"><span class="tag">Tip</span><strong>Shortcut: use the ready map style.</strong> You can skip steps 2 and 3.
+<ol>
+  <li>Download <a href="files/offline-map.qgz" download>offline-map.qgz</a> and put it <strong>in the same folder</strong> as <code>serbia.gpkg</code>.</li>
+  <li>Double-click <code>offline-map.qgz</code>. QGIS opens the map at Fruška Gora, with all colours, paths and names in place.</li>
+  <li>Go to your study area: drag in your GeoJSON or KML file, right-click it in the <strong>Layers</strong> panel and choose <span class="btn">Zoom to Layer(s)</span>. Untick it again, and continue with step 4. In step 5, use the background colour <code>#f7f5ee</code>.</li>
+</ol>
+For another country, rename its file to <code>serbia.gpkg</code> first, because the style looks for that name. <strong>Is the page empty?</strong> Then you are looking at a place without data: right-click <em>Place names</em> and choose <span class="btn">Zoom to Layer(s)</span>. If QGIS asks where the data is, the two files are not in the same folder. The style was made with QGIS 4.4, and an older version may show a warning when it opens.</div>
+<figure class="wide"><a href="img/admin/offline-map-style.webp"><img src="img/admin/offline-map-style.webp" alt="The ready style: forest, water, roads, and paths and tracks as dashed lines. Map data © OpenStreetMap contributors." width="1024" height="600"></a><figcaption>The ready style: forest, water, roads, and paths and tracks as dashed lines. Map data © OpenStreetMap contributors.</figcaption></figure>
+<h4>Step 2: open it in QGIS</h4>
+<ol class="steps">
+  <li>Start a new project in QGIS and drag the <code>.gpkg</code> file into the window.</li>
+  <li>Choose the layers you need: those with <em>landuse</em>, <em>natural</em>, <em>water</em>, <em>waterways</em>, <em>roads</em> and <em>buildings</em> in their name, and <em>places</em> for the names of villages.</li>
+  <li>Add your study area too, so you can find it. Open your project's <a href="#export-gpkg">GeoPackage</a> and add <code>transects</code>, or drag in the GeoJSON or KML file of the study area.</li>
+  <li>Right-click that layer in the <strong>Layers</strong> panel and choose <span class="btn">Zoom to Layer(s)</span>.</li>
+</ol>
+<div class="box tip"><span class="tag">Tip</span>Is QGIS slow? Zoom in to the study area before you add the big layers, so it does not have to draw the whole country.</div>
+
+<h4>Step 3: make it look like a map</h4>
+<ol class="steps">
+  <li><strong>Order:</strong> drag the layers in the <strong>Layers</strong> panel so that places, roads and buildings are at the top, then water, and land use at the bottom.</li>
+  <li><strong>Colours by type:</strong> double-click a layer, open <strong>Symbology</strong>, change <em>Single Symbol</em> to <span class="btn">Categorized</span>, choose <code>fclass</code> as <span class="btn">Value</span> and click <span class="btn">Classify</span>. The column <code>fclass</code> holds the type, such as <em>forest</em>, <em>meadow</em> or <em>track</em>.</li>
+  <li><strong>Useful colours:</strong> pale green for forest, lighter green for meadow, light yellow for fields, blue for water, white or orange for roads, a thin dashed brown line for paths and tracks.</li>
+  <li><strong>Names:</strong> in the same window, open <strong>Labels</strong>, choose <span class="btn">Single Labels</span> and the column <code>name</code>.</li>
+  <li><strong>Hide your own layers.</strong> Untick the transects and the study area. The app draws them itself, on top of the map.</li>
+  <li><strong>Save the QGIS project,</strong> so you can use the same colours for the next study area.</li>
+</ol>
+<div class="box tip"><span class="tag">Tip</span>Keep the colours pale. The app's own colours for sections, plants and butterflies are strong, and must stand out in bright sunlight. Paths and tracks matter most to someone walking, so make them easy to see.</div>
+
+<h4>Step 4: check the look when zoomed in</h4>
+<p>Zoom in as far as you would in the field, about 1:2000. Are the paths visible, and the names readable? Correct it now, because the file is a set of pictures and cannot be changed afterwards.</p>
+
+<h4>Step 5: make the MBTiles file</h4>
+<ol class="steps">
+  <li>Open <strong>Processing → Toolbox</strong>, and under <strong>Raster tools</strong> double-click <span class="btn">Generate XYZ tiles (MBTiles)</span>. You can also type <em>mbtiles</em> in the toolbox's search box.</li>
+  <li>Fill in the fields below.</li>
+  <li>Click <span class="btn">Run</span> and wait until it says that the algorithm has finished.</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th>Field</th><th>What to enter</th></tr>
+<tr><td><span class="btn">Extent</span></td><td>The study area with some space around it. Click the arrow beside the field and choose <em>Calculate from Layer</em> with your study area, or <em>Draw on Map Canvas</em>. Never leave it at the whole country.</td></tr>
+<tr><td><span class="btn">Minimum zoom</span></td><td><strong>12</strong>. The whole area is visible at once.</td></tr>
+<tr><td><span class="btn">Maximum zoom</span></td><td><strong>18</strong>. Single paths are clear. <strong>QGIS starts with 12 here, so do change it,</strong> or the map will be blurred or missing when researchers zoom in.</td></tr>
+<tr><td><span class="btn">DPI</span></td><td>Leave 96.</td></tr>
+<tr><td><span class="btn">Background color</span></td><td>A light solid colour, such as very pale beige. If it stays transparent, the online map shows through in empty places.</td></tr>
+<tr><td><span class="btn">Tile format</span></td><td><strong>PNG</strong> for a drawn map, <strong>JPG</strong> for an aerial photo, which gives a much smaller file.</td></tr>
+<tr><td><span class="btn">Output</span></td><td>Click <span class="btn">…</span>, choose <em>Save to File</em> and a name that ends in <code>.mbtiles</code>, for example <code>fruska-gora-2026.mbtiles</code>.</td></tr>
+</table></div>
+<p>Leave the other fields as they are.</p>
+<div class="box note"><span class="tag">Good to know</span><strong>How big will it be?</strong> A drawn map of about 3 × 3 km with the ready style is about 7 MB. A bigger area, many details or an aerial photo give much more. Each extra zoom level has up to four times as many tiles as the one before, so the last one makes up most of the file. If the file is over 200 MB, the server refuses it. Use a smaller extent, or maximum zoom 17.</div>
+
+<h4>Step 6: check the file, then upload it</h4>
+<ol class="steps">
+  <li>Start a new, empty QGIS project and drag the <code>.mbtiles</code> file into it. Zoom in and out over the whole study area.</li>
+  <li>Upload it as described in <a href="#basemap">Offline basemap</a>. If you are a researcher, send the file to your admin.</li>
+  <li>Test it on one phone in airplane mode before everyone goes to the field.</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td><em>The basemap is larger than 200 MB.</em></td><td>Make it again with a smaller extent or maximum zoom 17.</td></tr>
+<tr><td><em>The tile format is 'pbf'. Only raster basemaps (png, jpg, webp) work.</em></td><td>That is a vector tile file from another tool. Use the QGIS tool above, which makes pictures.</td></tr>
+<tr><td><em>The basemap must be a .mbtiles file.</em></td><td>You chose another file, for example the <code>.gpkg</code>.</td></tr>
+<tr><td>The map disappears on the phone when you zoom in</td><td>The maximum zoom was too low. Make it again with 18.</td></tr>
+<tr><td>The map is empty or white</td><td>The layers were switched off, or the extent was in another place. Look at the file in QGIS first.</td></tr>
+<tr><td>The phone still shows the old map</td><td>The researcher has to tap <span class="btn">Update</span> on the project's card.</td></tr>
+</table></div>
+<div class="box note"><span class="tag">Good to know</span>For one project, make the map once. Paths and meadows change slowly, so a new file every year or two is enough.</div>
 
 <h3 id="close">Close and reopen a project</h3>
 <p>When a project is finished, close it. A closed project accepts <strong>no new and no changed data</strong> from phones: no new visits, butterflies, plants, habitat features, route proposals or photos, and no edits or deletes. Nothing is deleted, the members stay, and the data can still be reviewed, validated, locked and exported.</p>
@@ -502,6 +621,67 @@
 <p>Tick one or more pending proposals, choose <span class="btn">Reject…</span>, write a <span class="btn">Reason</span> of at least 10 characters and click <span class="btn">Reject</span>. The researcher sees the reason on their phone.</p>
 <figure class="wide"><a href="img/admin/proposal-reject.webp"><img src="img/admin/proposal-reject.webp" alt="Rejecting a proposal. The reason is shown to the researcher." width="1300" height="531"></a><figcaption>Rejecting a proposal. The reason is shown to the researcher.</figcaption></figure>
 <p>A proposal that has been accepted or rejected cannot change any more, on the phone or here.</p>
+
+<h2 id="stations">Sensor stations and weather</h2>
+<p>A project can have <strong>sensor stations</strong>, which give temperature, humidity, wind and sunlight. Researchers see them on the map, see their values during a walk, and can fill in the weather from them. The project can also have a <strong>walk forecast</strong>. All of this is optional.</p>
+
+<h3 id="weather-sources">Which weather is real?</h3>
+<div class="tablewrap"><table>
+<tr><th>What</th><th>Real or simulated?</th><th>Used for</th></tr>
+<tr><td>Weather the observer enters</td><td><strong>Real</strong></td><td>Deciding whether a visit is valid. The main source for analysis</td></tr>
+<tr><td>Walk forecast</td><td><strong>Real</strong>, from ECMWF, the European weather centre</td><td>Planning a walk in the app. Never stored on a visit</td></tr>
+<tr><td>Sensor stations</td><td><strong>Simulated.</strong> A program computes the values</td><td>Auto-fill, the values shown during a walk, station snapshots</td></tr>
+<tr><td>Weather grid</td><td><strong>Simulated</strong>, by the same program</td><td>Auto-fill when there is no station, grid snapshots</td></tr>
+</table></div>
+<div class="box warn"><span class="tag">Careful</span>Never use simulated values in a study as if they were measured. Everything simulated is marked: <em>Simulated station</em> and <em>Simulated data</em> in the app, <strong>Is simulated</strong> in the web admin and the <code>is_simulated</code> column in exports. If a researcher used auto-fill, the visit's <span class="btn">Weather source start</span> and <span class="btn">Weather source end</span> fields say so.</div>
+
+<h3 id="station-add">Add a sensor station</h3>
+<ol class="steps">
+  <li>On the home page, click <span class="btn">Add</span> next to <strong>Environment → Sensor station links</strong>.</li>
+  <li>Choose the <span class="btn">Project</span>. Its transects then appear on the map, and its habitat polygons and transects in the lists below.</li>
+  <li>Enter a short <span class="btn">Code</span>, such as S01, and a <span class="btn">Name</span>.</li>
+  <li>Click the station's place on the map.</li>
+  <li>Under <strong>Habitat and transects</strong>, choose the <span class="btn">Habitat type</span>, or a <span class="btn">Habitat feature</span> the station stands in. An empty habitat type is then filled in from the feature.</li>
+  <li>Move the <span class="btn">Transects</span> this station describes to the right-hand box.</li>
+  <li>Click <span class="btn">Save</span>, then <a href="#station-register">register it in FROST</a>.</li>
+</ol>
+<figure class="wide"><a href="img/admin/station-change.webp"><img src="img/admin/station-change.webp" alt="A station. The part at the bottom is filled in by the server." width="1300" height="2238"></a><figcaption>A station. The part at the bottom is filled in by the server.</figcaption></figure>
+<div class="box note"><span class="tag">Good to know</span><strong>Which station does a walk use?</strong> First, one that is linked to the transect and has the same habitat as most of the transect. Then the nearest linked one. Without a link, the nearest station within 5 km. So link each transect to the station that describes it best.</div>
+<p>To stop using a station, untick <span class="btn">Active</span>. It stays on the map in grey. If it should not exist at all, <a href="#tour-delete">soft delete</a> it.</p>
+
+<h3 id="station-register">Register it in FROST</h3>
+<p><strong>FROST</strong> is the part of the server that keeps the sensor values. It must know a station before it can store anything for it.</p>
+<figure class="wide"><a href="img/admin/station-list.webp"><img src="img/admin/station-list.webp" alt="The station list. Registered shows whether FROST knows the station." width="1300" height="467"></a><figcaption>The station list. Registered shows whether FROST knows the station.</figcaption></figure>
+<ol class="steps">
+  <li>On the station list, tick the station and choose <span class="btn">Register in FROST</span>. Click <span class="btn">Go</span>.</li>
+  <li>The message says <em>FROST is up to date</em>, and <strong>Registered</strong> has a tick.</li>
+  <li><strong>Do this again after every change to the station,</strong> such as its name or position. Running it twice does no harm.</li>
+</ol>
+<p><span class="btn">Check FROST status</span> tells you whether FROST still has everything for the station. If something is missing, register it again.</p>
+
+<h3 id="station-copy">Copy a station to another project</h3>
+<p>A saved station stays in its project. To use the same place in another project, tick <strong>one</strong> station, choose <span class="btn">Copy to another project…</span>, then the project and a code.</p>
+<figure class="wide"><a href="img/admin/station-copy.webp"><img src="img/admin/station-copy.webp" alt="Copying a station." width="1300" height="382"></a><figcaption>Copying a station.</figcaption></figure>
+<p>The copy has no habitat feature and no transects, because those belong to the old project. Choose new ones, save, and register the copy.</p>
+
+<h3 id="forecast">The walk forecast</h3>
+<p>The app shows the coming two days for each transect. See <a href="researcher.html#forecast">Walk forecast</a> in the researcher manual. The server has to fetch the forecast first. On the server, run this with your <a href="#export-how">project's ID</a>:</p>
+<pre><code>docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml exec -u $(id -u) -e HOME=/tmp django python manage.py fetch_weather_forecast --project PROJECT_ID</code></pre>
+<ul>
+  <li><strong>The project needs a <a href="#area">study area</a> or transects,</strong> so the server knows the place.</li>
+  <li><strong>How often:</strong> every 6 hours is best. A new forecast comes out that often, and an old one soon has no future hours left. <code>docs/setup/weather-forecast.md</code> shows how to make the computer do it by itself.</li>
+  <li><strong>If it fails,</strong> for example without internet, the last forecast stays. Each run downloads about 50 MB.</li>
+</ul>
+<div class="box today"><span class="tag">For now</span>The server holds the forecast for <strong>one project at a time</strong>. Fetching it for another project replaces it, and the first project's researchers then see <em>No forecast for this project</em>, unless the two areas are close together.</div>
+
+<h3 id="simulator">Values for simulated stations</h3>
+<p>Until real instruments are connected, a program called <code>sensor-sim</code> writes values for the registered stations of one project. That project is set in the server's <code>.env</code> file. To make a new value every 10 minutes:</p>
+<pre><code># Start
+docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml --profile live up -d --build sensor-sim
+
+# Stop
+docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml stop sensor-sim</code></pre>
+<p>If it is not running, the app says <em>No new values for …</em> or <em>No values in the last 30 minutes</em>. To fill in past months, see <code>docs/setup/sensor-simulator.md</code>. Real instruments can send their values through MQTT, as described in <code>docs/setup/mqtt.md</code>.</p>
 
 <h2 id="catalogues">Catalogues</h2>
 <p>Catalogues are the lists researchers choose from: butterflies, plants, habitat types and management types. They are shared by all projects. Changes reach phones at the next sync.</p>
@@ -607,11 +787,19 @@
 <figure class="wide"><a href="img/admin/visit-change-top.webp"><img src="img/admin/visit-change-top.webp" alt="The top of a visit&#x27;s page." width="1300" height="1589"></a><figcaption>The top of a visit's page.</figcaption></figure>
 <figure class="wide"><a href="img/admin/visit-route.webp"><img src="img/admin/visit-route.webp" alt="The route: the track as recorded, with the transect dashed. The caption says how many track points there are and gives the route coverage." width="1300" height="528"></a><figcaption>The route: the track as recorded, with the transect dashed. The caption says how many track points there are and gives the route coverage.</figcaption></figure>
 <figure class="wide"><a href="img/admin/visit-observations.webp"><img src="img/admin/visit-observations.webp" alt="The butterfly records of the visit. Change opens one." width="1300" height="309"></a><figcaption>The butterfly records of the visit. Change opens one.</figcaption></figure>
-<figure class="wide"><a href="img/admin/visit-snapshots.webp"><img src="img/admin/visit-snapshots.webp" alt="The environmental snapshots, derived from the weather the observer entered. They are read-only." width="1300" height="298"></a><figcaption>The environmental snapshots, derived from the weather the observer entered. They are read-only.</figcaption></figure>
+<figure class="wide"><a href="img/admin/visit-snapshots.webp"><img src="img/admin/visit-snapshots.webp" alt="The environmental snapshots of a visit, from the observer and from a station." width="1300" height="583"></a><figcaption>The environmental snapshots of a visit, from the observer and from a station. They are read-only. The long raw values are shortened in this picture.</figcaption></figure>
+<p><strong>Environmental snapshots</strong> put the weather from several sources side by side. When a finished visit arrives, the server adds them by itself:</p>
+<div class="tablewrap"><table>
+<tr><th>Source type</th><th>Where it comes from</th></tr>
+<tr><td>Manual</td><td>What the observer entered at the start and the end</td></tr>
+<tr><td>Sensorthings</td><td>The transect's <a href="#stations">station</a>: at the start, at the end, and the mean of the visit</td></tr>
+<tr><td>Edr</td><td>The simulated weather grid, for visits in the months it covers</td></tr>
+</table></div>
+<p>If the station's values are missing, for example because its server was off, tick the visit on the list and choose <span class="btn">Fetch station weather (SensorThings)</span>. It also works on locked visits, because it does not change the visit itself. Only the observer's weather decides whether a visit is valid.</p>
 <p>What to look for when you review:</p>
 <ul>
   <li><strong>Route:</strong> does it follow the dashed transect from end to end? <span class="btn">Route coverage pct</span> and the caption under the map give the share covered, and parts of the transect the route missed are drawn in orange. Below the protocol's minimum (80 % by default) the visit is not valid.</li>
-  <li><strong>Weather:</strong> is it believable, and within the limits? <span class="btn">Weather suitable</span> shows the result of the check, and <span class="btn">Weather missing reason</span> holds any reason.</li>
+  <li><strong>Weather:</strong> is it believable, and within the limits? <span class="btn">Weather suitable</span> shows the result of the check, and <span class="btn">Weather missing reason</span> holds any reason. <span class="btn">Weather source start</span> and <span class="btn">Weather source end</span> show whether the observer used auto-fill.</li>
   <li><strong>True zero:</strong> a visit with <span class="btn">Zero observation confirmed</span> should have a route covering the transect. The example below is such a visit.</li>
   <li><strong>Time:</strong> are the date and duration sensible? Remember that times are in UTC.</li>
   <li><strong>Records:</strong> do the number and species seem plausible? Are unusual records in the validation queue?</li>
@@ -673,7 +861,7 @@
 
 <h2 id="records">Records from the field</h2>
 <h3 id="observations">Butterfly observations</h3>
-<p>All butterfly records are under <strong>Butterfly observations</strong>. Records come from phones, so there is no Add button. You can search by species, by recorder's email and in the notes, and filter by project, validation status, source, confidence and <a href="#flags">flag</a>.</p>
+<p>All butterfly records are under <strong>Butterfly observations</strong>. Most come from phones, and you can also <a href="#observation-add">add one yourself</a>. You can search by species, by recorder's email and in the notes, and filter by project, validation status, source, confidence and <a href="#flags">flag</a>.</p>
 <figure class="wide"><a href="img/admin/observation-list.webp"><img src="img/admin/observation-list.webp" alt="The observation list, filtered to one project." width="1300" height="902"></a><figcaption>The observation list, filtered to one project.</figcaption></figure>
 <figure class="wide"><a href="img/admin/observation-change.webp"><img src="img/admin/observation-change.webp" alt="A record&#x27;s page. The validation fields are read-only here. Validation happens in the queue." width="1300" height="1589"></a><figcaption>A record's page. The validation fields are read-only here. Validation happens in the queue.</figcaption></figure>
 <p><strong>Correcting a record.</strong> For an unlocked visit you can change the species, count, section, position, details and notes. The same rules apply as on the phone. To check a species, use the <a href="#validation">validation queue</a> instead: a validator's decision keeps the observer's original entry next to it, while an edit here overwrites it.</p>
@@ -687,16 +875,56 @@
 </ul>
 <div class="box note"><span class="tag">Good to know</span>A record's <strong>section</strong> comes from the phone, or else from the nearest section within the protocol's distance. Phone GPS has an error of 5 to 15 m, so records near a boundary can land in the neighbouring section.</div>
 
+<h4 id="observation-add">Add a butterfly to a visit</h4>
+<p>Use this when a researcher forgot a butterfly, or wrote it on paper.</p>
+<ol class="steps">
+  <li>Click <span class="btn">Add</span> next to <strong>Butterfly observations</strong>.</li>
+  <li>Choose the <span class="btn">Survey visit</span>. Only visits that can take a record are offered, so no locked or cancelled ones. The visit's transect then appears on the map.</li>
+  <li>Leave <span class="btn">Recorded by</span> empty for the visit's own researcher.</li>
+  <li>Choose the <span class="btn">Taxon</span>, the <span class="btn">Count</span> and the time in <span class="btn">Observed at</span>. <strong>The time is in UTC.</strong></li>
+  <li>Click the place on the map. The section is worked out from it if you leave it empty.</li>
+  <li>If the visit was confirmed as a true zero, tick <span class="btn">Clear the visit's zero-observation flag</span>. Otherwise the record is refused.</li>
+  <li>Add a photo, a host plant or other details if you have them, and save.</li>
+</ol>
+<figure class="wide"><a href="img/admin/observation-add.webp"><img src="img/admin/observation-add.webp" alt="Adding a butterfly. After you choose the visit, its transect is drawn on the map." width="1300" height="1330"></a><figcaption>Adding a butterfly. After you choose the visit, its transect is drawn on the map.</figcaption></figure>
+<p>The researcher gets the new record at their next sync.</p>
+
 <h3 id="plant-records">Plant records and habitat features</h3>
-<p>Under <strong>Resources</strong>, these two lists show what researchers recorded. You can view them on a map, but not change them. Soft deleting isn't available here either, so ask the researcher to change or delete their own record in the app. The only actions on these lists are the two <a href="#export-admin">export actions</a>.</p>
+<p>Under <strong>Resources</strong>, these two lists show what researchers recorded.</p>
+<p><strong>Plant records</strong> can be added, corrected, soft deleted and restored here, for example to enter a paper form.</p>
+<figure class="wide"><a href="img/admin/plant-change.webp"><img src="img/admin/plant-change.webp" alt="Correcting a plant record: its shape on the map, and its photos below." width="1300" height="934"></a><figcaption>Correcting a plant record: its shape on the map, and its photos below.</figcaption></figure>
+<ul>
+  <li><strong>To add one,</strong> click <span class="btn">Add</span> next to <strong>Plant resource observations</strong>. Choose the project and, in <span class="btn">Created by</span>, the researcher who found the plant. They must be a member of the project, and the record then counts as theirs in the app.</li>
+  <li><strong>To move it,</strong> drag the point, or the corners of the patch.</li>
+  <li><strong>To change a point into a patch,</strong> or the other way round, click <span class="btn">Delete all Features</span> under the map, choose the shape and draw it again.</li>
+  <li><strong>If you have exact coordinates,</strong> paste them in <span class="btn">Exact coordinates (GeoJSON)</span>. They replace the shape on the map.</li>
+  <li><strong>A record cannot be changed</strong> when its visit is locked. It cannot be soft deleted while a butterfly record is linked to it. The message says so.</li>
+</ul>
+<p><strong>Habitat features</strong> can only be viewed and exported. Ask the researcher to change or delete theirs in the app.</p>
 <figure class="wide"><a href="img/admin/plant-list.webp"><img src="img/admin/plant-list.webp" alt="Plant records." width="1300" height="902"></a><figcaption>Plant records.</figcaption></figure>
 <figure class="wide"><a href="img/admin/plant-record.webp"><img src="img/admin/plant-record.webp" alt="A plant record drawn as a patch, with its area worked out by the server." width="1300" height="1589"></a><figcaption>A plant record drawn as a patch, with its area worked out by the server.</figcaption></figure>
 <figure class="wide"><a href="img/admin/habitat-list.webp"><img src="img/admin/habitat-list.webp" alt="Habitat features." width="1300" height="902"></a><figcaption>Habitat features.</figcaption></figure>
 <figure class="wide"><a href="img/admin/habitat-record.webp"><img src="img/admin/habitat-record.webp" alt="A habitat feature." width="1300" height="1589"></a><figcaption>A habitat feature.</figcaption></figure>
-<div class="box later"><span class="tag">Coming later</span>Admins will be able to <strong>add and correct plant records on a map</strong>, for example from a paper form.</div>
+
+<h3 id="follows">Focal follows</h3>
+<p>In a focal follow, a researcher follows <strong>one</strong> butterfly and records its path and what it does. See <a href="researcher.html#follow">the researcher manual</a>. They are under <strong>Mobility → Focal follow sessions</strong>. You can search by species, label and notes, and filter by project and by how positions were taken.</p>
+<figure class="wide"><a href="img/admin/follow-session.webp"><img src="img/admin/follow-session.webp" alt="A focal follow: its details, its path on the map and its events." width="1300" height="2427"></a><figcaption>A focal follow: its details, its path on the map and its events.</figcaption></figure>
+<ul>
+  <li><strong>Position method</strong> tells you what the path is. <em>Manual estimate</em> is where the researcher tapped the butterfly on the map. <em>Observer GPS</em> is where the <strong>researcher</strong> walked, so treat it as a rough path only. <em>Mixed</em> has both.</li>
+  <li><strong>Trajectory events</strong> are what the butterfly did. A tick under <strong>Derived</strong> means the server worked it out: a rest of 30 seconds or more within 15 m, or a flight into another mapped habitat.</li>
+  <li><strong>You can change</strong> the label, <span class="btn">Lost sight</span> and the notes. The path and the events cannot be edited, and there is no Add or delete here. The researcher can delete their own follow in the app.</li>
+  <li><strong>Each follow also has a butterfly record</strong> with a count of 1. It is not part of the standard count of a visit, so it does not change the <a href="#report-indicators">transect indicators</a>.</li>
+  <li><strong>To see it move,</strong> <a href="#ogc-animate">animate it in QGIS</a>.</li>
+</ul>
 
 <h3 id="photos">Photos</h3>
-<p><strong>Photos</strong> lists all uploaded pictures. The list and pages are view-only. A thumbnail opens the original. Photos also appear on their record's page, where they are easier to work with. The <span class="btn">Upload status</span> filter finds photos still waiting. A photo with status Pending has been announced by a phone but has not arrived yet.</p>
+<p><strong>Photos</strong> lists all uploaded pictures. This list is view-only. A thumbnail opens the original. Photos also appear on their record's page, where they are easier to work with. The <span class="btn">Upload status</span> filter finds photos still waiting. A photo with status Pending has been announced by a phone but has not arrived yet.</p>
+<p><strong>To add or remove photos,</strong> open the butterfly or plant record they belong to.</p>
+<ul>
+  <li><strong>Add:</strong> under <strong>Add photos</strong>, choose a <span class="btn">File</span> and save. JPEG and PNG up to 15 MB each are accepted. Add large ones one at a time.</li>
+  <li><strong>Choose the main photo:</strong> tick <span class="btn">Make primary</span> on one photo and save. Lists and the app show this one first.</li>
+  <li><strong>Remove:</strong> tick <span class="btn">Soft delete</span> and save.</li>
+</ul>
 <figure class="wide"><a href="img/admin/photo-list.webp"><img src="img/admin/photo-list.webp" alt="The photo list." width="1300" height="699"></a><figcaption>The photo list.</figcaption></figure>
 
 <h2 id="validation">Validation</h2>
@@ -778,7 +1006,7 @@
 </table></div>
 <p>The researcher's <span class="btn">Unsynced data</span> screen shows the result and your note at their next sync. If the page warns that <em>the record has changed since this conflict was recorded</em>, open the record with <span class="btn">Open the record</span> and check the latest values before you decide.</p>
 <h2 id="reports">Reports</h2>
-<p>The <strong>Reports</strong> group on the home page has three ready-made summary tables, always up to date. They are read-only. Filter them by project and year, sort by clicking a column heading, and download them with <span class="btn">Export selected as CSV</span> or <span class="btn">… GeoJSON</span>. Statistical modelling is left to R or Python.</p>
+<p>The <strong>Reports</strong> group on the home page has eight ready-made summary tables, always up to date. They are read-only. Filter them by project and year, sort by clicking a column heading, and download them with <span class="btn">Export selected as CSV</span> or <span class="btn">… GeoJSON</span>. Statistical modelling is left to R or Python.</p>
 <div class="box note"><span class="tag">Good to know</span>Years and weeks are counted in the protocol's <span class="btn">Time zone</span>, so a visit late on 31 December UTC can belong to January at the site. The species used is the validated one if there is one, otherwise the observer's. Records marked unconfirmed or undeterminable still count, so check the validation queue first.</div>
 
 <h3 id="report-indicators">Transect indicators</h3>
@@ -805,6 +1033,64 @@
 <p>One row per project, year and behaviour: how many records note that behaviour. A record with two behaviours counts in both rows. The extra row <code>reproductive</code> counts records with courtship, mating or egg-laying, or of an egg, larva or pupa.</p>
 <figure class="wide"><a href="img/admin/report-behaviour.webp"><img src="img/admin/report-behaviour.webp" alt="Behaviour counts." width="1300" height="902"></a><figcaption>Behaviour counts.</figcaption></figure>
 
+<h3 id="report-spatial">Habitat, host plant and map reports</h3>
+<p>These five tables answer questions about <strong>where</strong> butterflies are and why.</p>
+<figure class="wide"><a href="img/admin/report-habitat.webp"><img src="img/admin/report-habitat.webp" alt="Habitat richness for the example project." width="1300" height="580"></a><figcaption>Habitat richness for the example project.</figcaption></figure>
+<div class="tablewrap"><table>
+<tr><th>Report</th><th>Question it answers</th><th>One row per</th></tr>
+<tr><td><strong>Habitat richness</strong></td><td>Which habitat has the most species and butterflies per km walked?</td><td>Project, habitat and year</td></tr>
+<tr><td><strong>Transect profile</strong></td><td>Where along the transect are the butterflies? Pieces with none are listed with 0.</td><td>Transect, year and piece of 50 m</td></tr>
+<tr><td><strong>Specialists and host plants</strong></td><td>Are species with few food plants found where those plants grow? Counts recorded host plants within 50 m of each section.</td><td>Section and year</td></tr>
+<tr><td><strong>Reproductive microhabitat</strong></td><td>In which mapped habitat do they court, mate and lay eggs? <em>Jacobs' D</em> goes from −1 (avoided) through 0 (no preference) to +1 (preferred).</td><td>Project and habitat type</td></tr>
+<tr><td><strong>Observation hexagons</strong></td><td>Where are the hot spots? The map is divided into hexagons with sides of 100 m.</td><td>Hexagon</td></tr>
+</table></div>
+<ul>
+  <li><strong>See the hexagons on a map:</strong> add the collection <code>observation-hexgrid</code> <a href="#ogc-qgis">in QGIS</a> and colour it by the number of observations.</li>
+  <li><strong>Reproductive microhabitat needs mapped habitat polygons.</strong> Without them it is empty.</li>
+  <li><strong>Which plant feeds which butterfly</strong> comes from <strong>Catalogues → Taxon host plants</strong>. You can view that list, not change it.</li>
+</ul>
+<div class="box warn"><span class="tag">Careful</span>These tables describe your records. They do not prove a cause. A habitat that was walked more often has more species, so compare the figures per km, and look at the effort columns first. The host plant list still has to be checked against the literature.</div>
+<div class="box today"><span class="tag">For now</span><strong>Transect profile</strong> is slow, and on a server with a lot of data it may end in a <em>504 Gateway Time-out</em> page.</div>
+
+<h2 id="privacy">Privacy and sensitive species</h2>
+<p>The system stores data about people and about exact places. Some of it can do harm in the wrong hands, for example when collectors learn where a rare butterfly lives.</p>
+<h3 id="privacy-what">What the system knows about people</h3>
+<div class="tablewrap"><table>
+<tr><th>What</th><th>Who can see it</th></tr>
+<tr><td>Name, email and organisation of each user</td><td>Admins. Project members see each other's names on records</td></tr>
+<tr><td>Password</td><td>Nobody. Only a scrambled form is stored</td></tr>
+<tr><td>GPS route of each visit: where the researcher was, minute by minute</td><td>The researcher and the admins</td></tr>
+<tr><td>Records, with place, time and photos</td><td>All members of the project, and the admins</td></tr>
+<tr><td>Names of other observers, and notes</td><td>For visits, the researcher and the admins. They are in the exports</td></tr>
+</table></div>
+<ul>
+  <li><strong>Tell researchers before they start</strong> what is recorded and who sees it. The researcher manual has a <a href="researcher.html#privacy">short version</a> for them.</li>
+  <li><strong>Ask before you photograph people.</strong> Photos are for butterflies, plants and habitats.</li>
+  <li><strong>Give the admin role to as few people as possible.</strong> Admins see every project.</li>
+  <li><strong>Backups contain everything.</strong> Keep them in a safe place and <a href="#server-backup">encrypt them</a>.</li>
+  <li><strong>Check which rules apply to you.</strong> In Serbia that is the Law on Personal Data Protection, and in the EU the GDPR. If you are not sure, ask the person responsible for data protection in your organisation.</li>
+</ul>
+<h3 id="privacy-species">Hiding the place of a rare species</h3>
+<div class="box warn"><span class="tag">Careful</span><strong>The system has no setting that hides or blurs a place.</strong> Every member of a project sees the exact position of every butterfly and plant in it, on the phone too, and also without a connection.</div>
+<ol class="steps">
+  <li><strong>Decide before the season</strong> which species are sensitive. Think of protected, rare and collected species, and of the plants their caterpillars need.</li>
+  <li><strong>Make a separate project</strong> for a sensitive site, and add only people who may know the place.</li>
+  <li><strong>Remove members</strong> who no longer take part. What was already on their phone stays there until they remove it, so ask them to do so.</li>
+</ol>
+<h3 id="privacy-share">Before you share data</h3>
+<p>Check every file that leaves the project: for a report, a website, a colleague or a publication.</p>
+<div class="tablewrap"><table>
+<tr><th>What gives something away</th><th>What to do</th></tr>
+<tr><td><code>observer_names</code>, <code>notes</code>, <code>validation_comment</code></td><td>Delete the columns. Notes often contain names and places.</td></tr>
+<tr><td><code>observer_id</code>, <code>recorded_by_id</code>, <code>decided_by_id</code></td><td>Delete them, or replace them with A, B, C.</td></tr>
+<tr><td><code>exported_by</code> in <code>metadata.json</code></td><td>This is your email. Delete it if you do not want to share it.</td></tr>
+<tr><td><code>recorded_by_name</code> in the <a href="#ogc">OGC API</a></td><td>The person's full name. Delete the column.</td></tr>
+<tr><td><code>lon</code>, <code>lat</code>, <code>geometry_wkt</code></td><td>For sensitive species, round to 1 decimal (about 10 km) or give only the region. Two decimals still show the place to about 1 km.</td></tr>
+<tr><td><code>transect_id</code>, <code>section_code</code>, <code>survey_visit_id</code></td><td>Delete these too for sensitive species. They lead back to the exact line in the other files.</td></tr>
+<tr><td><code>track_points</code></td><td>Do not share them. They show the site and the person's movements.</td></tr>
+<tr><td>Photos</td><td>The phone app removes the hidden GPS position from a photo. A photo you <a href="#photos">add in the web admin</a> is stored as it is, so the position may still be in it. A recognisable background also shows the place.</td></tr>
+<tr><td>Maps and screenshots</td><td>Zoom out until the place cannot be recognised.</td></tr>
+</table></div>
 <h2 id="exports">Exports</h2>
 <p>Exports give you the data as files for R, Python, QGIS or a spreadsheet. Only admins can export. The simplest way is the web admin. For date filters and other options, use the API, as described further down.</p>
 
@@ -840,10 +1126,12 @@
 <tr><td><code>habitat_features</code></td><td>Habitat features</td><td>Yes</td></tr>
 <tr><td><code>transects</code></td><td>Transects</td><td>Yes</td></tr>
 <tr><td><code>transect_sections</code></td><td>Sections with habitat and management</td><td>Yes</td></tr>
-<tr><td><code>environmental_snapshots</code></td><td>Weather at the start and end of visits</td><td>Yes</td></tr>
+<tr><td><code>environmental_snapshots</code></td><td>Weather of the visits from each <a href="#review-visit">source</a>. Use <code>source_type</code> and <code>is_simulated</code> to keep them apart</td><td>Yes</td></tr>
 <tr><td><code>validation_history</code></td><td>Every validation decision</td><td>Yes</td></tr>
 <tr><td><code>track_points</code></td><td>Every GPS point. This can be very large</td><td>Only when asked for</td></tr>
 </table></div>
+
+<p>The paths of focal follows, the stations and the sensor values are not in the exports. Get them through the <a href="#ogc-weather">open data services</a>.</p>
 
 <h3 id="export-how">Step 1: find the project's ID</h3>
 <p>Open the project in the web admin. The ID is the long code in the page's address: <code>/admin/projects/project/<strong>4a9089c9-2cd1-48c6-8b7a-1ccd297d53ca</strong>/change/</code>.</p>
@@ -894,6 +1182,116 @@
   <li><strong>Lists</strong> such as behaviours are joined with <code>;</code> in CSV.</li>
 </ul>
 
+<p><strong>What does a column or a code mean?</strong> Look it up in the <a href="data-dictionary.html">data dictionary</a>. It explains every column of every file and report.</p>
+
+<h3 id="export-example">Example: when does a species fly?</h3>
+<p>This example goes from the export to a finished chart. It shows how many butterflies of one species were seen per km walked, week by week. Use the version for the program you know. Both give the same numbers.</p>
+<ol class="steps">
+  <li>Open the project and click <span class="btn">Export project bundle (ZIP)</span>. Unzip it into a folder called <code>project</code>.</li>
+  <li>Save <a href="files/flight_period.py" download>flight_period.py</a> or <a href="files/flight_period.R" download>flight_period.R</a> beside that folder.</li>
+  <li>Open the script and change the species at the top. Use the scientific name, as in the app.</li>
+  <li>Run it in that folder: <code>python flight_period.py</code> or <code>Rscript flight_period.R</code>. In RStudio, first choose <strong>Session → Set Working Directory → To Source File Location</strong>.</li>
+  <li>You get a table, <code>flight_period.csv</code>, and a chart, <code>flight_period.png</code>.</li>
+</ol>
+<figure class="wide"><a href="img/admin/flight-period.webp"><img src="img/admin/flight-period.webp" alt="The result for a simulated season of 29 visits. There was no visit in week 24, so the line only joins its neighbours there." width="1200" height="600"></a><figcaption>The result for a <strong>simulated</strong> season of 29 visits. There was no visit in week 24, so the line only joins its neighbours there.</figcaption></figure>
+<p><strong>What the script does, and why:</strong></p>
+<ul>
+  <li><strong>It keeps only valid visits.</strong> A walk in bad weather or over half the route finds fewer butterflies, and would make the species look rarer than it is.</li>
+  <li><strong>It uses only records of the walk</strong> (<code>source</code> is <code>transect</code>). Free observations and focal follows have no distance to divide by.</li>
+  <li><strong>It uses the effective species,</strong> so corrections by a validator count.</li>
+  <li><strong>It counts zeros.</strong> A visit where the species was not seen is not in the butterfly file, so the script adds it with 0. Leaving these out is the most common mistake, and it makes the numbers much too high.</li>
+  <li><strong>It divides by the distance walked,</strong> so weeks with one visit and weeks with five can be compared.</li>
+</ul>
+<div class="box warn"><span class="tag">Careful</span>Look at the <code>visits</code> column before you believe a peak. A week with one or two visits says little: one large group of butterflies on one day is enough for a high point. For trends over years, use a proper method, such as a generalised abundance index.</div>
+<details>
+<summary>Show the Python script</summary>
+<pre><code># When does a species fly? Butterflies per km walked, week by week.
+# Needs Python with pandas and matplotlib:  pip install pandas matplotlib
+import pandas as pd
+import matplotlib.pyplot as plt
+
+SPECIES = "Pyrgus armoricanus"   # change this
+FOLDER = "project"               # the unzipped project bundle
+
+visits = pd.read_csv(f"{FOLDER}/survey_visits.csv")
+records = pd.read_csv(f"{FOLDER}/butterfly_observations.csv")
+
+# 1. Keep the valid visits: finished, good weather (or a reason), enough of the route walked.
+finished = visits["status"].isin(["completed", "synced", "reviewed", "locked"])
+weather = (visits["weather_suitable"].astype(str).str.lower() == "true") | visits["weather_missing_reason"].notna()
+covered = visits["route_coverage_pct"] &gt;= 80   # your protocol's minimum
+valid = visits[finished &amp; weather &amp; covered].copy()
+
+# 2. Count the species on each of those visits. Only records of the standard walk.
+own = records[(records["source"] == "transect") &amp; (records["effective_taxon_scientific_name"] == SPECIES)]
+counts = own.groupby("survey_visit_id")["count"].sum()
+
+# 3. Join them. A visit without the species is a real zero, not a missing value.
+valid["butterflies"] = valid["id"].map(counts).fillna(0)
+valid["km"] = valid["distance_walked_m"] / 1000
+
+# 4. Add up per week, then divide by the km walked in that week.
+valid["week"] = pd.to_datetime(valid["started_at"], format="ISO8601", utc=True).dt.isocalendar().week
+weeks = valid.groupby("week").agg(visits=("id", "size"), km=("km", "sum"), butterflies=("butterflies", "sum"))
+weeks["per_km"] = (weeks["butterflies"] / weeks["km"]).round(2)
+print(weeks.round(2))
+weeks.to_csv("flight_period.csv")
+
+# 5. Draw it.
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.plot(weeks.index, weeks["per_km"], color="#2a78d6", linewidth=2, marker="o", markersize=8,
+        markeredgecolor="white", markeredgewidth=2, clip_on=False)
+ax.set_title(f"{SPECIES}: butterflies per km walked", loc="left")
+ax.set_xlabel("Week of the year")
+ax.set_ylim(bottom=0)
+ax.grid(axis="y", color="#e1e0d9", linewidth=1)
+ax.set_axisbelow(True)
+ax.spines[["top", "right", "left"]].set_visible(False)
+ax.tick_params(length=0)
+fig.tight_layout()
+fig.savefig("flight_period.png", dpi=150)</code></pre>
+</details>
+<details>
+<summary>Show the R script</summary>
+<pre><code># When does a species fly? Butterflies per km walked, week by week.
+# Plain R, no packages needed.
+species &lt;- "Pyrgus armoricanus"   # change this
+folder  &lt;- "project"              # the unzipped project bundle
+
+visits  &lt;- read.csv(file.path(folder, "survey_visits.csv"), na.strings = c("NA", ""))
+records &lt;- read.csv(file.path(folder, "butterfly_observations.csv"), na.strings = c("NA", ""))
+
+# 1. Keep the valid visits: finished, good weather (or a reason), enough of the route walked.
+finished &lt;- visits$status %in% c("completed", "synced", "reviewed", "locked")
+weather  &lt;- tolower(visits$weather_suitable) %in% "true" | !is.na(visits$weather_missing_reason)
+covered  &lt;- !is.na(visits$route_coverage_pct) &amp; visits$route_coverage_pct &gt;= 80   # your protocol's minimum
+valid    &lt;- visits[finished &amp; weather &amp; covered, ]
+
+# 2. Count the species on each of those visits. Only records of the standard walk.
+own    &lt;- records[records$source == "transect" &amp; records$effective_taxon_scientific_name == species, ]
+counts &lt;- tapply(own$count, own$survey_visit_id, sum)
+
+# 3. Join them. A visit without the species is a real zero, not a missing value.
+valid$butterflies &lt;- as.numeric(counts[valid$id])
+valid$butterflies[is.na(valid$butterflies)] &lt;- 0
+valid$km &lt;- valid$distance_walked_m / 1000
+
+# 4. Add up per week, then divide by the km walked in that week.
+valid$week &lt;- as.integer(format(as.Date(substr(valid$started_at, 1, 10)), "%V"))
+weeks &lt;- aggregate(cbind(butterflies, km) ~ week, data = valid, FUN = sum)
+weeks$visits &lt;- as.integer(table(valid$week)[as.character(weeks$week)])
+weeks$per_km &lt;- round(weeks$butterflies / weeks$km, 2)
+print(weeks)
+write.csv(weeks, "flight_period.csv", row.names = FALSE)
+
+# 5. Draw it.
+png("flight_period.png", width = 1200, height = 600, res = 150)
+plot(weeks$week, weeks$per_km, type = "o", pch = 16, lwd = 2, col = "#2a78d6",
+     ylim = c(0, max(weeks$per_km)), xlab = "Week of the year", ylab = "", bty = "n", las = 1,
+     main = paste0(species, ": butterflies per km walked"))
+dev.off()</code></pre>
+</details>
+
 <h2 id="ogc">OGC API: QGIS, R and Python</h2>
 <p>The system also publishes data live through <strong>OGC API – Features</strong>, an open standard that GIS tools understand. It always shows the current data, and it is read-only. Only admins can reach it.</p>
 <div class="tablewrap"><table>
@@ -903,17 +1301,24 @@
 <tr><td><code>butterfly-observations</code></td><td>Butterfly records, with the recorded and the validated species</td></tr>
 <tr><td><code>plant-resources</code></td><td>Plants as points or patches</td></tr>
 <tr><td><code>habitat-features</code></td><td>Habitat features as points, lines or polygons</td></tr>
+<tr><td><code>observation-hexgrid</code></td><td>Butterfly records counted in hexagons, for a density map</td></tr>
+<tr><td><code>sensor-stations</code></td><td>The sensor stations</td></tr>
+<tr><td><code>focal-follow-points</code></td><td>The positions of focal follows, each with its time</td></tr>
+<tr><td><code>sta-datastreams</code></td><td>What each station measures, read from the sensor server</td></tr>
+<tr><td><code>weather-stations</code></td><td>Values of the stations over time (EDR, simulated)</td></tr>
+<tr><td><code>weather-grid</code></td><td>Weather for every place in the area (EDR, simulated)</td></tr>
+<tr><td><code>weather-forecast</code></td><td>The real ECMWF forecast (EDR)</td></tr>
 </table></div>
 <h3 id="ogc-browser">Look at it in a browser</h3>
 <p>Open <code>/ogc/</code>, for example <code>http://localhost:8080/ogc/</code>. The browser asks for a login, so enter your admin email and password.</p>
 <div class="shots">
 <figure style="flex:1 1 420px"><a href="img/admin/ogc-landing.webp"><img src="img/admin/ogc-landing.webp" alt="The start page of the service." width="1215" height="1290"></a><figcaption>The start page of the service.</figcaption></figure>
-<figure style="flex:1 1 420px"><a href="img/admin/ogc-collections.webp"><img src="img/admin/ogc-collections.webp" alt="The five collections." width="1300" height="902"></a><figcaption>The five collections.</figcaption></figure>
+<figure style="flex:1 1 420px"><a href="img/admin/ogc-collections.webp"><img src="img/admin/ogc-collections.webp" alt="The list of collections." width="1300" height="902"></a><figcaption>The list of collections. This picture is from November, and today there are more.</figcaption></figure>
 </div>
 <figure class="wide"><a href="img/admin/ogc-items.webp"><img src="img/admin/ogc-items.webp" alt="The records of a collection, on a map and in a table." width="1300" height="1153"></a><figcaption>The records of a collection, on a map and in a table.</figcaption></figure>
 
 <h3 id="ogc-token">Create a token</h3>
-<p>Tools such as QGIS need a key. A personal token works for this, and only for this: it opens the OGC API and nothing else.</p>
+<p>Tools such as QGIS need a key. A personal token works for this. It opens the OGC API, the sensor and movement services below, and the list of stations. It does not open the web admin or the exports.</p>
 <ol class="steps">
   <li>In the web admin, click <span class="btn">Add</span> next to <strong>Auth Token → Tokens</strong>.</li>
   <li>Pick your user and save. Each user has one token.</li>
@@ -937,12 +1342,12 @@
 <tr><th>Filter</th><th>Example</th></tr>
 <tr><td>By project</td><td><code>?project_id=PROJECT_ID</code></td></tr>
 <tr><td>By species</td><td><code>?effective_scientific_name=Maniola jurtina</code></td></tr>
-<tr><td>By time (observations, plants, habitat)</td><td><code>?datetime=2026-06-01/2026-07-31</code></td></tr>
+<tr><td>By time (when it was observed or recorded)</td><td><code>?datetime=2026-06-01/2026-07-31</code></td></tr>
 <tr><td>By area</td><td><code>?bbox=19.82,45.15,19.86,45.17</code> (west, south, east, north)</td></tr>
 <tr><td>Number of results</td><td><code>?limit=100&amp;offset=100</code></td></tr>
 <tr><td>Format</td><td><code>?f=json</code> or <code>?f=csv</code></td></tr>
 </table></div>
-<p>Any column of a collection can be used as a filter in the same way. Combine filters with <code>&amp;</code>.</p>
+<p>Any column of a collection can be used as a filter in the same way. Combine filters with <code>&amp;</code>. For transects, sections and stations, the time filter means the time they were created.</p>
 
 <h3 id="ogc-python">Python and R</h3>
 <pre><code>import requests
@@ -956,6 +1361,32 @@ r = requests.get(
 r.raise_for_status()
 features = r.json()["features"]</code></pre>
 <p>For R with <code>sf</code> or <code>httr2</code>, and for GDAL, see <code>docs/setup/ogc-access.md</code> in the project's files.</p>
+
+<h3 id="ogc-animate">Animate a focal follow in QGIS</h3>
+<p>You can watch a butterfly's path appear point by point.</p>
+<ol class="steps">
+  <li>Find the follow's ID: open it in the web admin and copy the field <strong>Id</strong>.</li>
+  <li><a href="#ogc-qgis">Connect QGIS</a> and add the collection <code>focal-follow-points</code>.</li>
+  <li>Right-click the layer, choose <span class="btn">Filter…</span> and enter <code>"session_id" = 'FOLLOW_ID'</code>. Then right-click again and choose <span class="btn">Zoom to Layer(s)</span>.</li>
+  <li>Double-click the layer and open <strong>Temporal</strong>. Tick <span class="btn">Dynamic Temporal Control</span>, choose <em>Single Field with Date/Time</em> and the field <code>recorded_at</code>.</li>
+  <li>Tick <span class="btn">Accumulate features over time</span>, so the earlier points stay. Click <span class="btn">OK</span>.</li>
+  <li>Open <strong>View → Panels → Temporal Controller</strong> and click the button for <em>animated temporal navigation</em>.</li>
+  <li>Click the round arrows to use the layer's full time range, set the step to <strong>5 seconds</strong>, and press play.</li>
+</ol>
+
+<h3 id="ogc-weather">Weather, sensors and movement</h3>
+<p>Three more open standards are available for people who write scripts. All need an admin's token or login, as above.</p>
+<div class="tablewrap"><table>
+<tr><th>Standard</th><th>Address</th><th>What you get</th></tr>
+<tr><td>OGC API – EDR</td><td><code>/ogc/collections/weather-forecast</code>, <code>weather-grid</code>, <code>weather-stations</code></td><td>The weather at a point, in an area or over time</td></tr>
+<tr><td>SensorThings API</td><td><code>/sta/v1.1/</code></td><td>The stations and every value they sent</td></tr>
+<tr><td>OGC API – Moving Features</td><td><code>/api/v1/mf/</code></td><td>The paths of focal follows (<code>focal-follows</code>) and the walked routes (<code>observer-routes</code>), with speed over time</td></tr>
+</table></div>
+<p>For example, the forecast for one point:</p>
+<pre><code>curl -H "Authorization: Token YOUR_KEY" \
+  "http://localhost:8080/ogc/collections/weather-forecast/position?coords=POINT(19.84%2045.16)&amp;f=json"</code></pre>
+<div class="box warn"><span class="tag">Careful</span><strong>SensorThings is not read-only.</strong> With an admin's token, a script can also change or delete stations and values there. Use only GET requests unless you know exactly what you are doing. Changes to stations belong in the <a href="#stations">web admin</a>.</div>
+<p>More examples are in <code>docs/setup/edr.md</code> and <code>docs/setup/ogc-access.md</code> in the project's files.</p>
 
 <h3 id="ogc-limits">Limits</h3>
 <ul>
@@ -977,6 +1408,9 @@ features = r.json()["features"]</code></pre>
 <tr><td><code>db</code></td><td>The PostgreSQL database with PostGIS.</td></tr>
 <tr><td><code>minio</code></td><td>Stores the photos.</td></tr>
 <tr><td><code>pygeoapi</code></td><td>The OGC API.</td></tr>
+<tr><td><code>frost</code></td><td>Keeps the values of the sensor stations.</td></tr>
+<tr><td><code>frost-users</code></td><td>Sets the sensor server's passwords at each start, then ends. <em>Exited (0)</em> is normal.</td></tr>
+<tr><td><code>sensor-sim</code></td><td>Optional. Makes values for <a href="#simulator">simulated stations</a>.</td></tr>
 </table></div>
 
 <h3 id="server-start">Start and stop</h3>
@@ -984,7 +1418,7 @@ features = r.json()["features"]</code></pre>
 <pre><code># Start, or restart after changes
 docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml up -d --build
 
-# See whether everything runs. All five should say "healthy"
+# See whether everything runs. The six main services should say "healthy"
 docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml ps
 
 # Read the application's log
@@ -993,14 +1427,16 @@ docker compose --project-directory . -f infrastructure/compose.yaml -f infrastru
 # Stop. Your data is kept
 docker compose --project-directory . -f infrastructure/compose.yaml -f infrastructure/compose.dev.yaml down</code></pre>
 <div class="box warn"><span class="tag">Careful</span><strong>Never add <code>-v</code> to the <code>down</code> command.</strong> <code>down -v</code> deletes the database and all photos.</div>
+<p><strong>If pages answer <em>502 Bad Gateway</em></strong> after an update, restart the front door: run the same long command with <code>restart nginx</code> at the end.</p>
 <p><strong>Quick health check:</strong> open <code>http://localhost:8080/api/v1/health/</code>. It should answer <code>{"status":"ok","db":true,"storage":true}</code>. If <code>storage</code> is false, see <code>docs/setup/minio.md</code>.</p>
 
 <h3 id="server-backup">Back up and restore</h3>
 <p>There is no automatic schedule. Back up before demos and after field sessions.</p>
 <pre><code>scripts/backup.sh /path/to/backup-disk/butterfly-backups</code></pre>
-<p>This creates a dated folder with the database, all photos and a small description file. The newest 7 backups in that folder are kept, and <strong>older ones in the same folder are deleted</strong>. Keep the folder on a separate disk. The backup can also be encrypted, as described in <code>docs/setup/backup.md</code>.</p>
+<p>This creates a dated folder with the database, the sensor values, all photos and a small description file. The newest 7 backups in that folder are kept, and <strong>older ones in the same folder are deleted</strong>. Keep the folder on a separate disk. The backup can also be encrypted, as described in <code>docs/setup/backup.md</code>.</p>
 <pre><code>scripts/restore.sh /path/to/backup-disk/butterfly-backups/butterfly-&lt;time&gt;</code></pre>
 <div class="box warn"><span class="tag">Careful</span><strong>Restore deletes all current data</strong> and replaces it with the backup. It asks you to type <code>restore</code> first. Changes made after the backup are lost from the server, unless phones still hold them and sync them again.</div>
+<p>The weather forecast is not in the backup. After a restore, <a href="#forecast">fetch it again</a>. The restore also needs the sensor server's passwords in the <code>.env</code> file, and says so if they are missing.</p>
 
 <h3 id="server-phones">Connecting phones and computers</h3>
 <p>Phones reach the server through its address, set in the app's <strong>Settings → URL</strong>. Today there are two ways. The app has a button for each that fills in the address:</p>
@@ -1018,7 +1454,7 @@ docker compose --project-directory . -f infrastructure/compose.yaml -f infrastru
 <div class="box warn"><span class="tag">Careful</span>When updating a phone that holds data, do not uninstall the old version first. That deletes all its local data. Install over it with <code>adb install -r app-debug.apk</code> or by opening the new APK on the phone.</div>
 
 <h3 id="server-demo">Example data</h3>
-<p>For a new development setup, four commands fill the database with a butterfly list, plants, habitat types and a demo project. See <code>docs/setup/seed-data.md</code>. They are for development and demonstrations, not for real projects.</p>
+<p>For a new development setup, a few commands fill the database with a butterfly list, plants, host plants, habitat types and a demo project. See <code>docs/setup/seed-data.md</code>. They are for development and demonstrations, not for real projects.</p>
 
 <h2 id="onboard">Getting a new researcher started</h2>
 <ol class="steps">
@@ -1026,9 +1462,21 @@ docker compose --project-directory . -f infrastructure/compose.yaml -f infrastru
   <li><a href="#members">Add them to the project</a>.</li>
   <li>Send them the link to the app. <em>For now, this means sending the APK file and the server address.</em></li>
   <li>Send them their email and password in a safe way, and a link to the <a href="researcher.html">researcher manual</a> (<code>/manual/</code> on your server).</li>
-  <li>Ask them to log in, download the project, and walk a short test visit.</li>
+  <li>Send them the <a href="quick-start.html">quick start</a> page, and the <a href="field-card.html">field card</a> to print.</li>
+  <li>Ask them to log in, download the project, and walk a short test visit, best as the <a href="#practice-project">practice exercise</a>. If the project has an offline map, let them check it in airplane mode.</li>
   <li>Check that their visit appears under <a href="#visits">Survey visits</a>, with a route on the map.</li>
   <li>If it was only a test, <a href="#tour-delete">soft delete</a> it.</li>
+</ol>
+
+<h3 id="practice-project">Set up a practice project</h3>
+<p>New researchers learn best when nothing can go wrong. Make one project for practice and keep it, so that test visits never mix with real data.</p>
+<ol class="steps">
+  <li><a href="#project-create">Create a project</a> called, for example, <em>Practice</em>.</li>
+  <li><a href="#transect-add">Add a transect</a> of 200 to 300 m that is easy to reach, for example in a park. Generate 3 sections.</li>
+  <li>In the <a href="#protocol">protocol</a>, set the season to the whole year, so that people can also practise in winter.</li>
+  <li><a href="#members">Add the new researcher</a> and ask them to do the <a href="researcher.html#practice">practice exercise</a>.</li>
+  <li>Check their visit together, with the table at the end of the exercise.</li>
+  <li>Then add them to the real project.</li>
 </ol>
 
 <h2 id="faq">Problems and answers</h2>
@@ -1049,10 +1497,10 @@ docker compose --project-directory . -f infrastructure/compose.yaml -f infrastru
 <h4>A section is refused when I save.</h4>
 <p>The section must lie within 5 m of the transect line along its whole length. Redraw it, or use <a href="#generate-sections">Generate N equal sections</a>.</p>
 <h4>A researcher recorded something by mistake.</h4>
-<p>They can correct butterfly records themselves until the visit is locked. To remove one, <a href="#observations">soft delete it</a>. They can delete their own plant and habitat records in the app.</p>
+<p>They can correct butterfly records themselves until the visit is locked. To remove one, <a href="#observations">soft delete it</a>. They can delete their own plant records, habitat features and focal follows in the app.</p>
 <h4>A researcher wants to add a forgotten butterfly to a finished visit.</h4>
 <p>The researcher can do it in the app: on their own finished visit, <strong>Add observation</strong> in the visit detail lets them pick a time inside the visit and place the point on the map. It stays a transect observation on that visit, and its <code>created_at</code> is after the visit's end, so the app marks it <em>added after the visit</em>. If the visit was finished as a true zero, the app clears the true-zero confirmation in the same step.</p>
-<p>It does not work on a <strong>locked</strong> visit. Unlock it first if the researcher must add something. The web admin has no Add for butterfly observations yet. It is planned, so for now ask the researcher to add it, or note it in the visit's notes.</p>
+<p>You can also <a href="#observation-add">add it yourself</a> in the web admin. Neither works on a <strong>locked</strong> visit, so unlock it first.</p>
 <h4>The times look wrong.</h4>
 <p>The web admin and exports use UTC, and the phone uses local time. See <a href="#tour-times">Times are in UTC</a>.</p>
 <h4>The OGC API asks for a login over and over, or answers 403.</h4>
@@ -1066,7 +1514,13 @@ docker compose --project-directory . -f infrastructure/compose.yaml -f infrastru
 <h4>I created a transect from a proposal, but researchers cannot walk it.</h4>
 <p>A transect made from a proposal starts inactive. Cut its sections, tick <span class="btn">Active</span> and save. Phones get it at their next sync.</p>
 <h4>The basemap upload is refused.</h4>
-<p>The message says why. The file must end in <code>.mbtiles</code>, hold PNG, JPG or WebP tiles with a <code>name</code> and <code>format</code> in its metadata, and be at most 200 MB. See <code>docs/setup/basemap.md</code>.</p>
+<p>The message says why. The file must end in <code>.mbtiles</code>, hold PNG, JPG or WebP tiles with a <code>name</code> and <code>format</code> in its metadata, and be at most 200 MB. See <a href="#basemap-make">Make an offline map in QGIS</a>.</p>
+<h4>Researchers see "No forecast for this project".</h4>
+<p>The server holds no forecast for that area. <a href="#forecast">Fetch it</a> for the project. If they see <em>The forecast has no values for the next 48 hours</em>, it is too old: fetch it again.</p>
+<h4>A station shows no values in the app.</h4>
+<p>Check that the station is <strong>Active</strong> and <strong>Registered</strong>, and run <a href="#station-register">Register in FROST</a> again. For a simulated station, check that the <a href="#simulator">simulator</a> is running for that project.</p>
+<h4>A researcher sees records they did not make.</h4>
+<p>That is normal. Members of a project see each other's records, but can only change their own.</p>
 <h4>A researcher's change was refused because the project is closed.</h4>
 <p>The phone made the change after you closed the project. If it should count, <a href="#close">reopen the project</a> and ask them to tap Retry under Errors on the <em>Unsynced data</em> screen. Otherwise they can discard it.</p>
 <h4>A researcher's phone is lost or broken.</h4>
@@ -1076,10 +1530,7 @@ docker compose --project-directory . -f infrastructure/compose.yaml -f infrastru
 <p>These features are planned. Plans can change as the project develops.</p>
 <div class="tablewrap"><table>
 <tr><th>Feature</th><th>What it will do</th></tr>
-<tr><td>Edit plant records</td><td>Add and correct plant records on a map in the web admin.</td></tr>
-<tr><td>Shared plants and habitat</td><td>Project members see each other's plant and habitat records.</td></tr>
 <tr><td>Public server and download page</td><td>A permanent server address and a website to download the app.</td></tr>
-<tr><td>Second phase</td><td>Microclimate stations through the OGC SensorThings API, weather through OGC API – EDR, and butterfly movement tracks through OGC API – Moving Features.</td></tr>
 </table></div>
 <p class="credits">Example data only. Map data © OpenStreetMap contributors. Photo credits are on the <a href="index.html#credits">start page</a>.</p>
 </main>
